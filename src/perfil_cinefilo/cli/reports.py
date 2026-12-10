@@ -7,7 +7,7 @@ from perfil_cinefilo.analysis.calibration import UNTITLED, CalibrationResult
 from perfil_cinefilo.analysis.config import AnalysisConfig
 from perfil_cinefilo.analysis.engine import Profile
 from perfil_cinefilo.analysis.population import Population
-from perfil_cinefilo.domain.library import Mode, RawLibrary
+from perfil_cinefilo.domain.library import RawLibrary
 from perfil_cinefilo.domain.locale import Locale
 from perfil_cinefilo.enrich.films import FilmLoadReport
 from perfil_cinefilo.texts.findings import render_finding
@@ -193,7 +193,7 @@ def axes_report(
             )
         )
     else:
-        lines.append(messages.render("cli.axes.no_population", mode=Mode.QUICK.value))
+        lines.append(messages.render("cli.axes.no_population"))
     lines.append("")
     ordered = sorted(readings, key=lambda reading: -(reading.strength or -1.0))
     for reading in ordered:

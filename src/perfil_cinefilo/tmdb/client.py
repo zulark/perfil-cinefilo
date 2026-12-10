@@ -1,6 +1,6 @@
 import asyncio
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
 
 import httpx
 
@@ -37,8 +37,18 @@ class TmdbClient:
         self.request_count = 0
 
     async def movie_details(self, movie_id: int) -> MoviePayload | None:
-        url = f"{API_BASE_URL}/movie/{movie_id}"
         params = {"append_to_response": DETAILS_APPENDIX, "language": "en-US"}
+        return await self._get(f"{API_BASE_URL}/movie/{movie_id}", params)
+
+    async def search_movies(self, query: str, **filters: int) -> list[MoviePayload]:
+        params = {"query": query, "include_adult": "false"} | {
+            name: str(value) for name, value in filters.items()
+        }
+        payload = await self._get(f"{API_BASE_URL}/search/movie", params)
+        results = cast(list[Any], (payload or {}).get("results") or [])
+        return [cast(MoviePayload, result) for result in results if isinstance(result, dict)]
+
+    async def _get(self, url: str, params: dict[str, str]) -> MoviePayload | None:
         for attempt in range(1, self._max_attempts + 1):
             await self._rate_limiter.acquire()
             self.request_count += 1

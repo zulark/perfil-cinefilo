@@ -7,7 +7,7 @@ import respx
 
 from perfil_cinefilo.domain.errors import ErrorCode, InputError
 from perfil_cinefilo.domain.library import Mode
-from perfil_cinefilo.ingest.letterboxd_rss import parse_rss, read_rss
+from perfil_cinefilo.ingest.letterboxd_rss import feed_film_slugs, parse_rss, read_rss
 
 FEED = (Path(__file__).parents[1] / "fixtures" / "letterboxd_feed.xml").read_bytes()
 FEED_URL = "https://letterboxd.com/pessoa_teste/rss/"
@@ -108,3 +108,9 @@ def test_invalid_username_is_rejected_without_a_request(username: str):
 
     assert raised.value.code is ErrorCode.USERNAME_INVALID
     assert not route.called
+
+
+def test_feed_film_slugs_pairs_each_slug_with_its_tmdb_id():
+    feed = (Path(__file__).parents[1] / "fixtures" / "letterboxd_feed.xml").read_bytes()
+
+    assert feed_film_slugs(feed) == {"stalker": 1398, "paris-texas": 655}

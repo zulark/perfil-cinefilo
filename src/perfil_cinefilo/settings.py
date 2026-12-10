@@ -39,6 +39,7 @@ class Settings:
     collector_delay_seconds: float
     collector_min_watched_films: int
     collector_max_follower_pages: int
+    collector_max_film_pages: int
     tmdb: TmdbSettings
     wikidata: WikidataSettings
     catalog_path: Path
@@ -63,6 +64,7 @@ def load_settings(path: Path | None = None) -> Settings:
         collector_delay_seconds=float(config["collector"]["delay_seconds"]),
         collector_min_watched_films=int(config["collector"]["min_watched_films"]),
         collector_max_follower_pages=int(config["collector"]["max_follower_pages"]),
+        collector_max_film_pages=int(config["collector"]["max_film_pages"]),
         tmdb=TmdbSettings(
             read_token=_environment_value(TMDB_TOKEN_VARIABLE),
             requests_per_second=float(tmdb["requests_per_second"]),

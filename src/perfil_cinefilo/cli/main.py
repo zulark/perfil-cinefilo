@@ -1,7 +1,8 @@
 import asyncio
 import json
 import sys
-from datetime import timedelta
+from collections.abc import Callable
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Annotated, NoReturn
 
@@ -23,14 +24,16 @@ from perfil_cinefilo.cli.reports import (
     library_summary,
     profile_report,
 )
-from perfil_cinefilo.domain.errors import InputError
+from perfil_cinefilo.domain.errors import ErrorCode, InputError
 from perfil_cinefilo.domain.library import Library, Mode, RawLibrary
 from perfil_cinefilo.enrich.films import FilmLoadReport, load_films
 from perfil_cinefilo.enrich.library import build_library
+from perfil_cinefilo.enrich.matching import MatchReport, MatchRequest, match_films
 from perfil_cinefilo.ingest.feed_collector import append_usernames, collect_feeds, feed_path, read_usernames
 from perfil_cinefilo.ingest.letterboxd_export import read_export
+from perfil_cinefilo.ingest.letterboxd_films import Throttle, download_film_list, read_film_list
 from perfil_cinefilo.ingest.letterboxd_members import fetch_followers
-from perfil_cinefilo.ingest.letterboxd_rss import parse_rss, read_rss
+from perfil_cinefilo.ingest.letterboxd_rss import feed_film_slugs, parse_rss, read_rss
 from perfil_cinefilo.settings import Settings, load_settings
 from perfil_cinefilo.texts.locale_resolution import resolve_locale
 from perfil_cinefilo.texts.messages import Messages, load_messages
@@ -38,6 +41,8 @@ from perfil_cinefilo.tmdb.client import TmdbAuthenticationError, TmdbClient
 from perfil_cinefilo.tmdb.rate_limiter import RateLimiter
 
 USER_AGENT = f"perfil-cinefilo/{__version__} (projeto pessoal)"
+PROGRESS_EVERY = 500
+LETTERBOXD_FAILURES_BEFORE_STOPPING = 3
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 LocaleOption = Annotated[str, typer.Option("--locale", help="pt-BR ou en")]
@@ -210,6 +215,149 @@ def enrich_samples(
         typer.echo(messages.render("cli.explore.wikidata_failed"))
 
 
+@app.command(
+    "collect-films",
+    help="Baixa a lista pública de filmes de cada perfil da amostra, casa com o TMDB e enriquece o catálogo. "
+    "Pode ser interrompido com Ctrl+C e rodado de novo: continua de onde parou.",
+)
+def collect_films(
+    usernames: Annotated[
+        list[str] | None, typer.Argument(help="Perfis; sem nenhum, usa data/samples/usernames.txt")
+    ] = None,
+    locale: LocaleOption = "pt-BR",
+    skip_download: Annotated[
+        bool, typer.Option("--skip-download", help="Só casa e enriquece o que já foi baixado")
+    ] = False,
+    skip_wikidata: Annotated[bool, typer.Option("--skip-wikidata")] = False,
+) -> None:
+    messages = load_messages(resolve_locale(locale))
+    settings = load_settings()
+    if not settings.tmdb.read_token:
+        _fail(messages.render("cli.tokens.tmdb_missing"))
+    if usernames:
+        names = [name.lower() for name in usernames]
+    else:
+        path = settings.samples_directory / "usernames.txt"
+        if not path.is_file():
+            _fail(messages.render("cli.collect.usernames_missing", path=path))
+        names = read_usernames(path)
+    directory = settings.samples_directory / "films"
+    if not skip_download:
+        _download_film_lists(names, directory, settings, messages)
+
+    requests: dict[str, MatchRequest] = {}
+    for username in names:
+        for entry in read_film_list(directory, username):
+            requests.setdefault(entry.slug, MatchRequest(entry.slug, entry.title, entry.year))
+    typer.echo(messages.render("cli.films.matching", films=len(requests)))
+    try:
+        match_report = asyncio.run(
+            _match_films(list(requests.values()), settings, _progress_printer(messages))
+        )
+        typer.echo(
+            messages.render(
+                "cli.films.matched",
+                matched=len(match_report.matched),
+                total=len(requests),
+                searched=match_report.searched,
+                failed=len(match_report.failed),
+            )
+        )
+        movie_ids = sorted(set(match_report.matched.values()))
+        typer.echo(messages.render("cli.films.enriching", films=len(movie_ids)))
+        report, tmdb_requests = asyncio.run(
+            _load_films(movie_ids, settings, skip_wikidata, _progress_printer(messages))
+        )
+    except TmdbAuthenticationError:
+        _fail(messages.render("cli.tokens.tmdb_invalid"))
+    typer.echo(
+        messages.render(
+            "cli.explore.coverage",
+            found=len(report.films),
+            total=len(movie_ids),
+            unavailable=len(report.unavailable),
+            failed=len(report.failed),
+        )
+    )
+    typer.echo(messages.render("cli.explore.requests", tmdb=tmdb_requests, wikidata=report.wikidata_checked))
+    if report.wikidata_failed:
+        typer.echo(messages.render("cli.explore.wikidata_failed"))
+    typer.echo(messages.render("cli.films.done"))
+
+
+def _download_film_lists(names: list[str], directory: Path, settings: Settings, messages: Messages) -> None:
+    throttle = Throttle(settings.collector_delay_seconds)
+    unavailable_in_a_row = 0
+    with _letterboxd_client(settings) as client:
+        for index, username in enumerate(names, start=1):
+            try:
+                download = download_film_list(
+                    username, directory, client, throttle, settings.collector_max_film_pages
+                )
+            except InputError as error:
+                typer.echo(
+                    messages.render(
+                        "cli.films.profile_failed",
+                        index=index,
+                        total=len(names),
+                        username=username,
+                        reason=messages.render_error(error),
+                    )
+                )
+                unavailable = error.code is ErrorCode.LETTERBOXD_UNAVAILABLE
+                unavailable_in_a_row = unavailable_in_a_row + 1 if unavailable else 0
+                if unavailable_in_a_row >= LETTERBOXD_FAILURES_BEFORE_STOPPING:
+                    # Várias recusas seguidas indicam bloqueio; insistir só piora
+                    typer.echo(messages.render("cli.films.blocked"))
+                    return
+                continue
+            unavailable_in_a_row = 0
+            typer.echo(
+                messages.render(
+                    "cli.films.profile",
+                    index=index,
+                    total=len(names),
+                    username=username,
+                    pages=download.pages,
+                    fetched=download.fetched,
+                )
+            )
+
+
+async def _match_films(
+    requests: list[MatchRequest], settings: Settings, on_progress: Callable[[int, int], None]
+) -> MatchReport:
+    token = settings.tmdb.read_token
+    assert token is not None
+    seeds: dict[str, int | None] = {}
+    for feed in sorted((settings.samples_directory / "rss").glob("*.xml")):
+        try:
+            seeds.update(feed_film_slugs(feed.read_bytes()))
+        except InputError:
+            continue
+    store = CatalogStore.open(settings.catalog_path)
+    try:
+        # Os pares vindos do RSS já estão confirmados e não gastam busca
+        store.save_film_matches(seeds, datetime.now(UTC))
+        async with httpx.AsyncClient(timeout=settings.tmdb.timeout_seconds) as http:
+            tmdb = TmdbClient(
+                http, token, RateLimiter(settings.tmdb.requests_per_second), settings.tmdb.max_attempts
+            )
+            return await match_films(
+                requests, store, tmdb, settings.tmdb.concurrency, on_progress=on_progress
+            )
+    finally:
+        store.close()
+
+
+def _progress_printer(messages: Messages) -> Callable[[int, int], None]:
+    def report(done: int, total: int) -> None:
+        if done % PROGRESS_EVERY == 0 or done == total:
+            typer.echo(messages.render("cli.films.progress", done=done, total=total))
+
+    return report
+
+
 @app.command("calibrate-quick", help="Recalcula a população do modo rápido com os feeds e o catálogo locais.")
 def calibrate_quick(locale: LocaleOption = "pt-BR") -> None:
     messages = load_messages(resolve_locale(locale))
@@ -292,11 +440,7 @@ def _enriched_library(
     library = build_library(raw, report.films)
     minimum = settings.analysis.minimum_distinct_films[library.mode]
     if len(library.films) < minimum:
-        _fail(
-            messages.render(
-                "cli.axes.too_few_films", count=len(library.films), mode=library.mode.value, minimum=minimum
-            )
-        )
+        _fail(messages.render("cli.axes.too_few_films", count=len(library.films), minimum=minimum))
     return library
 
 
@@ -320,7 +464,10 @@ def _library_from_rss(username: str, settings: Settings, messages: Messages) -> 
 
 
 async def _load_films(
-    movie_ids: list[int], settings: Settings, skip_wikidata: bool
+    movie_ids: list[int],
+    settings: Settings,
+    skip_wikidata: bool,
+    on_progress: Callable[[int, int], None] | None = None,
 ) -> tuple[FilmLoadReport, int]:
     token = settings.tmdb.read_token
     assert token is not None
@@ -342,6 +489,7 @@ async def _load_films(
                 settings.tmdb.concurrency,
                 settings.wikidata.batch_size,
                 retry_not_found_after=timedelta(days=settings.tmdb.retry_not_found_days),
+                on_progress=on_progress,
             )
             return report, tmdb.request_count
     finally:

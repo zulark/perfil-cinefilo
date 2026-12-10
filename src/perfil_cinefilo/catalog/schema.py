@@ -93,5 +93,10 @@ CREATE TABLE IF NOT EXISTS movement_country (
     country_code TEXT NOT NULL,
     PRIMARY KEY (qid, country_code)
 );
+CREATE TABLE IF NOT EXISTS letterboxd_film (
+    slug TEXT PRIMARY KEY,
+    tmdb_id INTEGER,
+    checked_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS catalog_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 """

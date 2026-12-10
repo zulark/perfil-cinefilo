@@ -285,3 +285,46 @@ def test_analyze_prints_title_findings_and_the_explanation(isolated_environment:
     assert "Todas as observações candidatas" in result.output
     assert english.exit_code == 0, english.output
     assert english.output.splitlines()[0] == "Cinematheque Soul · in the blockbuster line"
+
+
+def test_collect_films_downloads_matches_and_enriches(isolated_environment: Path, monkeypatch):
+    from support.letterboxd_pages import film_list_page, grid_item
+
+    samples = isolated_environment / "samples"
+    (samples / "rss").mkdir(parents=True)
+    (samples / "rss" / "pessoa_teste.xml").write_bytes(FEED)
+    (samples / "usernames.txt").write_text("pessoa_teste\n", encoding="utf-8")
+    monkeypatch.setenv("TMDB_READ_TOKEN", "token")
+    page = film_list_page(
+        [grid_item("stalker", "Stalker (1979)", rating=8), grid_item("solaris", "Solaris (1972)")]
+    )
+    with respx.mock(assert_all_called=False) as router:
+        router.get("https://letterboxd.com/pessoa_teste/films/page/1/").mock(
+            return_value=httpx.Response(200, text=page)
+        )
+        search = router.get("https://api.themoviedb.org/3/search/movie").mock(
+            return_value=httpx.Response(
+                200,
+                json={
+                    "results": [
+                        {"id": 593, "title": "Solaris", "release_date": "1972-03-20", "vote_count": 900}
+                    ]
+                },
+            )
+        )
+        for movie_id in (1398, 593):
+            router.get(f"https://api.themoviedb.org/3/movie/{movie_id}").mock(
+                return_value=httpx.Response(200, json=movie_payload(movie_id))
+            )
+        router.post(SPARQL_ENDPOINT).mock(return_value=httpx.Response(200, json=sparql_response([])))
+        result = runner.invoke(app, ["collect-films"])
+        again = runner.invoke(app, ["collect-films"])
+
+    assert result.exit_code == 0, result.output
+    assert "[1/1] pessoa_teste: 1 páginas (1 baixadas agora)" in result.output
+    assert "Reconhecidos: 2 de 2 · Buscas nesta execução: 1" in result.output
+    assert "Filmes no catálogo: 2 de 2" in result.output
+    assert search.call_count == 1
+    assert again.exit_code == 0, again.output
+    assert "(0 baixadas agora)" in again.output
+    assert "Buscas nesta execução: 0" in again.output

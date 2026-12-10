@@ -224,6 +224,29 @@ class CatalogStore:
                         [(entity.qid, country) for country in movement.countries],
                     )
 
+    def film_matches(self, slugs: Iterable[str]) -> dict[str, int | None]:
+        # Slug do Letterboxd para id do TMDB; None guarda uma busca que não achou par
+        wanted = sorted(set(slugs))
+        matches: dict[str, int | None] = {}
+        for start in range(0, len(wanted), SQLITE_PARAMETER_CHUNK):
+            chunk = wanted[start : start + SQLITE_PARAMETER_CHUNK]
+            placeholders = ", ".join("?" * len(chunk))
+            for slug, tmdb_id in self._connection.execute(
+                f"SELECT slug, tmdb_id FROM letterboxd_film WHERE slug IN ({placeholders})", chunk
+            ):
+                matches[slug] = tmdb_id
+        return matches
+
+    def save_film_match(self, slug: str, tmdb_id: int | None, checked_at: datetime) -> None:
+        self.save_film_matches({slug: tmdb_id}, checked_at)
+
+    def save_film_matches(self, matches: Mapping[str, int | None], checked_at: datetime) -> None:
+        with self._connection as connection:
+            connection.executemany(
+                "INSERT OR REPLACE INTO letterboxd_film (slug, tmdb_id, checked_at) VALUES (?, ?, ?)",
+                [(slug, tmdb_id, checked_at.isoformat()) for slug, tmdb_id in matches.items()],
+            )
+
     def films(self, movie_ids: Iterable[int]) -> dict[int, Film]:
         films: dict[int, Film] = {}
         for chunk in _chunks(movie_ids):

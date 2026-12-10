@@ -11,6 +11,7 @@ from perfil_cinefilo.domain.film import Film
 from perfil_cinefilo.tmdb.client import TmdbAuthenticationError, TmdbClient
 
 Clock = Callable[[], datetime]
+Progress = Callable[[int, int], None]
 
 
 @dataclass(frozen=True, slots=True)
@@ -32,11 +33,12 @@ async def load_films(
     wikidata_batch_size: int,
     clock: Clock = lambda: datetime.now(UTC),
     retry_not_found_after: timedelta | None = None,
+    on_progress: Progress | None = None,
 ) -> FilmLoadReport:
     wanted = sorted(set(movie_ids))
     cutoff = clock() - retry_not_found_after if retry_not_found_after is not None else None
     missing = sorted(set(wanted) - store.known_ids(wanted, retry_not_found_before=cutoff))
-    failed = await _fetch_missing(missing, store, tmdb, concurrency, clock)
+    failed = await _fetch_missing(missing, store, tmdb, concurrency, clock, on_progress)
 
     available = set(store.films(wanted))
     wikidata_checked = 0
@@ -71,12 +73,25 @@ async def load_films(
 
 
 async def _fetch_missing(
-    missing: list[int], store: CatalogStore, tmdb: TmdbClient, concurrency: int, clock: Clock
+    missing: list[int],
+    store: CatalogStore,
+    tmdb: TmdbClient,
+    concurrency: int,
+    clock: Clock,
+    on_progress: Progress | None,
 ) -> set[int]:
     semaphore = asyncio.Semaphore(concurrency)
     failed: set[int] = set()
+    done = 0
 
     async def fetch(movie_id: int) -> None:
+        nonlocal done
+        await save(movie_id)
+        done += 1
+        if on_progress is not None:
+            on_progress(done, len(missing))
+
+    async def save(movie_id: int) -> None:
         async with semaphore:
             try:
                 payload = await tmdb.movie_details(movie_id)

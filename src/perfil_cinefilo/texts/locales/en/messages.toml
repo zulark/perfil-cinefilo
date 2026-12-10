@@ -41,6 +41,16 @@ usernames_missing = "Usernames file not found: {path}. One username per line; # 
 [cli.enrich]
 profiles = "Feeds read: {profiles}"
 
+[cli.films]
+profile = "[{index}/{total}] {username}: {pages} pages ({fetched} downloaded now)"
+profile_failed = "[{index}/{total}] {username}: {reason}"
+blocked = "Letterboxd refused several pages in a row. Stopped downloading; run it again later and it picks up where it left off."
+matching = "Matching {films} films with TMDB (anything matched before is not searched again)…"
+progress = "  {done} of {total}"
+matched = "Recognized: {matched} of {total} · Searches this run: {searched} · Failures: {failed} (retried next time)"
+enriching = "Fetching details for {films} films from TMDB and movements from Wikidata…"
+done = "Done. Run it again whenever you like: only what is missing gets fetched."
+
 [cli.followers]
 summary = "Followers read: {members} · With {min_films} films or more: {active} · New on the list: {added}"
 header = "followers of {username} with {min_films} films or more"
@@ -65,11 +75,11 @@ empty = "(none)"
 
 [cli.axes]
 title = "Axes for {username} (population {version}, {profiles} profiles)"
-no_population = "There is no {mode} population yet. Run calibrate --mode {mode} first; axes are shown without percentiles."
+no_population = "There is no calibrated population yet. Run calibration first; axes are shown without percentiles."
 reading = "{name}: {value} · percentile {percentile} · {pole} (strength {strength})"
 small_sample = "{name}: no value (sample of {sample}, minimum {minimum})"
 not_calibrated = "{name}: {value} · no population to compare with"
-too_few_films = "Only {count} films recognized; the minimum for {mode} mode is {minimum}."
+too_few_films = "Only {count} films recognized; the analysis needs at least {minimum}."
 
 [cli.calibrate]
 summary = "Profiles used: {used} of {feeds} (left out: {skipped} with fewer than {minimum} films)"
@@ -105,7 +115,7 @@ eligible = "Eligible findings per profile: median {median}; short profiles (RN-5
 title = "{title}"
 title_with_complement = "{title} · {complement}"
 untitled = "No Label"
-short = "Short profile: only {count} findings cleared the bar. The full history would go deeper."
+short = "Short profile: only {count} findings cleared the bar."
 provisional = "No calibrated population: surprises are provisional."
 explain_title = "Every candidate finding (surprise · confidence · score)"
 explain_line = "{mark} {detector}: {surprise} · {confidence} · {score} · {text}"

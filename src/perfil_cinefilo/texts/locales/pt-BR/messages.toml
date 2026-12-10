@@ -41,6 +41,16 @@ usernames_missing = "Arquivo de usuários não encontrado: {path}. Um usuário p
 [cli.enrich]
 profiles = "Feeds lidos: {profiles}"
 
+[cli.films]
+profile = "[{index}/{total}] {username}: {pages} páginas ({fetched} baixadas agora)"
+profile_failed = "[{index}/{total}] {username}: {reason}"
+blocked = "O Letterboxd recusou várias páginas seguidas. Parei de baixar; rode de novo mais tarde que continua de onde parou."
+matching = "Casando {films} filmes com o TMDB (o que já foi casado antes não é buscado de novo)…"
+progress = "  {done} de {total}"
+matched = "Reconhecidos: {matched} de {total} · Buscas nesta execução: {searched} · Falhas: {failed} (ficam para a próxima)"
+enriching = "Buscando detalhes de {films} filmes no TMDB e movimentos no Wikidata…"
+done = "Pronto. Pode rodar de novo quando quiser: só o que falta é buscado."
+
 [cli.followers]
 summary = "Seguidores lidos: {members} · Com {min_films} filmes ou mais: {active} · Novos na lista: {added}"
 header = "seguidores de {username} com {min_films} filmes ou mais"
@@ -65,11 +75,11 @@ empty = "(nada)"
 
 [cli.axes]
 title = "Eixos de {username} (população {version}, {profiles} perfis)"
-no_population = "Ainda não há população do modo {mode}. Rode calibrate --mode {mode} primeiro; os eixos aparecem sem percentil."
+no_population = "Ainda não há população calibrada. Rode a calibração primeiro; os eixos aparecem sem percentil."
 reading = "{name}: {value} · percentil {percentile} · {pole} (força {strength})"
 small_sample = "{name}: sem valor (amostra de {sample}, mínimo {minimum})"
 not_calibrated = "{name}: {value} · sem população para comparar"
-too_few_films = "Só {count} filmes reconhecidos; o mínimo do modo {mode} é {minimum}."
+too_few_films = "Só {count} filmes reconhecidos; a análise precisa de pelo menos {minimum}."
 
 [cli.calibrate]
 summary = "Perfis usados: {used} de {feeds} (fora: {skipped} com menos de {minimum} filmes)"
@@ -105,7 +115,7 @@ eligible = "Observações elegíveis por perfil: mediana {median}; perfis curtos
 title = "{title}"
 title_with_complement = "{title} · {complement}"
 untitled = "Sem Rótulo"
-short = "Perfil curto: só {count} observações passaram na régua. Com o histórico completo dá para ir mais fundo."
+short = "Perfil curto: só {count} observações passaram na régua."
 provisional = "Sem população calibrada: as surpresas são provisórias."
 explain_title = "Todas as observações candidatas (surpresa · confiança · pontuação)"
 explain_line = "{mark} {detector}: {surprise} · {confidence} · {score} · {text}"

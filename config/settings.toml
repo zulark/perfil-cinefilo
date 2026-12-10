@@ -12,6 +12,8 @@ letterboxd_timeout_seconds = 10
 delay_seconds = 2.5
 min_watched_films = 200
 max_follower_pages = 20
+# Lista de filmes: 72 por página
+max_film_pages = 200
 
 [tmdb]
 requests_per_second = 30

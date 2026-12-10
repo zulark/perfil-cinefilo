@@ -16,6 +16,7 @@ from perfil_cinefilo.domain.library import (
 from perfil_cinefilo.ingest.parsing import parse_date, parse_rating
 
 RSS_URL = "https://letterboxd.com/{username}/rss/"
+FILM_LINK_PATTERN = re.compile(r"/film/([^/]+)/")
 USERNAME_PATTERN = re.compile(r"[A-Za-z0-9_]{2,15}")
 LETTERBOXD_NAMESPACE_HINT = "letterboxd"
 TMDB_NAMESPACE_HINT = "themoviedb"
@@ -40,13 +41,7 @@ def fetch_rss(username: str, client: httpx.Client) -> bytes:
 
 
 def parse_rss(feed: bytes, username: str) -> RawLibrary:
-    try:
-        root = fromstring(feed)
-    except (ParseError, ValueError) as error:
-        raise InputError(ErrorCode.FEED_INVALID) from error
-    channel = root.find("channel")
-    if root.tag != "rss" or channel is None:
-        raise InputError(ErrorCode.FEED_INVALID)
+    channel = _channel(feed)
 
     viewings: list[RawViewing] = []
     liked: dict[int, FilmReference] = {}
@@ -77,6 +72,28 @@ def parse_rss(feed: bytes, username: str) -> RawLibrary:
         favorites=(),
         unresolved_favorites=0,
     )
+
+
+def feed_film_slugs(feed: bytes) -> dict[str, int]:
+    # O link de cada item traz o slug do filme, e o item traz o id do TMDB: é um par já confirmado
+    slugs: dict[str, int] = {}
+    for item in _channel(feed).iter("item"):
+        tmdb_id = _child_text(item, TMDB_NAMESPACE_HINT, "movieId")
+        link = FILM_LINK_PATTERN.search(item.findtext("link") or "")
+        if tmdb_id.isdigit() and link:
+            slugs[link.group(1)] = int(tmdb_id)
+    return slugs
+
+
+def _channel(feed: bytes) -> Element:
+    try:
+        root = fromstring(feed)
+    except (ParseError, ValueError) as error:
+        raise InputError(ErrorCode.FEED_INVALID) from error
+    channel = root.find("channel")
+    if root.tag != "rss" or channel is None:
+        raise InputError(ErrorCode.FEED_INVALID)
+    return channel
 
 
 def _viewing_from_item(item: Element) -> RawViewing | None:

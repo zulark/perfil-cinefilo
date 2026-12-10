@@ -73,5 +73,25 @@ CREATE TABLE IF NOT EXISTS movie_award (
     award_qid TEXT NOT NULL REFERENCES wikidata_entity (qid),
     PRIMARY KEY (movie_id, award_qid)
 );
+CREATE TABLE IF NOT EXISTS person_wikidata (
+    person_id INTEGER PRIMARY KEY,
+    wikidata_id TEXT,
+    checked_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS person_movement (
+    person_id INTEGER NOT NULL,
+    movement_qid TEXT NOT NULL REFERENCES wikidata_entity (qid),
+    PRIMARY KEY (person_id, movement_qid)
+);
+CREATE TABLE IF NOT EXISTS movement_period (
+    qid TEXT PRIMARY KEY REFERENCES wikidata_entity (qid),
+    start_year INTEGER,
+    end_year INTEGER
+);
+CREATE TABLE IF NOT EXISTS movement_country (
+    qid TEXT NOT NULL REFERENCES wikidata_entity (qid),
+    country_code TEXT NOT NULL,
+    PRIMARY KEY (qid, country_code)
+);
 CREATE TABLE IF NOT EXISTS catalog_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 """

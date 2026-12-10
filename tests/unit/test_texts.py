@@ -83,3 +83,11 @@ def test_stars_use_half_symbol():
 )
 def test_rn64_rn68_duration_format(minutes: int, locale: Locale, expected: str):
     assert format_duration(minutes, locale) == expected
+
+
+def test_rn67_country_names_exist_in_both_languages():
+    portuguese, english = load_messages(Locale.PORTUGUESE), load_messages(Locale.ENGLISH)
+
+    assert portuguese.render("countries.SU") == "União Soviética"
+    assert english.render("countries.SU") == "Soviet Union"
+    assert portuguese.render("countries.HK") == english.render("countries.HK") == "Hong Kong"

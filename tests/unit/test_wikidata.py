@@ -66,3 +66,45 @@ def test_unavailable_service_is_reported():
 
 def test_batches_are_sorted_and_unique():
     assert batches([5, 3, 3, 1, 9], 2) == [[1, 3], [5, 9]]
+
+
+def test_director_facts_keep_film_movements_with_their_widest_period():
+    rows = [
+        {
+            "tmdb": "3776",
+            "person": f"{ENTITY}Q53001",
+            "value": f"{ENTITY}Q193541",
+            "labelEnglish": "French New Wave",
+            "start": "1958-01-01T00:00:00Z",
+            "end": "1960-01-01T00:00:00Z",
+        },
+        {
+            "tmdb": "3776",
+            "person": f"{ENTITY}Q53001",
+            "value": f"{ENTITY}Q193541",
+            "labelEnglish": "French New Wave",
+            "start": "1959-01-01T00:00:00Z",
+            "end": "1962-01-01T00:00:00Z",
+        },
+        {"tmdb": "488", "person": f"{ENTITY}Q8877"},
+    ]
+
+    async def run():
+        async with httpx.AsyncClient() as http:
+            return await WikidataClient(http, "teste").director_facts([3776, 488, 1])
+
+    with respx.mock(assert_all_called=False) as router:
+        route = router.post(SPARQL_ENDPOINT).mock(
+            return_value=httpx.Response(200, json=sparql_response(rows))
+        )
+        facts = asyncio.run(run())
+        query = route.calls.last.request.content.decode()
+
+    godard = facts[3776]
+    assert godard.wikidata_id == "Q53001"
+    assert [(item.entity.qid, item.start_year, item.end_year) for item in godard.movements] == [
+        ("Q193541", 1958, 1962)
+    ]
+    assert facts[488].movements == ()
+    assert facts[1].wikidata_id is None
+    assert "Q3001152" in query.replace("%3A", ":")

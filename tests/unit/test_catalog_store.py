@@ -98,3 +98,18 @@ def test_person_in_two_roles_is_saved_once_per_role():
     store.save_film(film, NOW)
 
     assert store.films([1398])[1398] == film
+
+
+def test_director_movements_reach_the_films_they_directed():
+    from perfil_cinefilo.catalog.store import DirectorFacts
+    from perfil_cinefilo.domain.film import DatedMovement
+
+    store = CatalogStore.in_memory()
+    store.save_film(stalker(), NOW)
+    movement = DatedMovement(WikidataEntity("Q1", "Cinema Poético", "Poetic Cinema"), 1960, 1985)
+
+    assert store.director_ids([1398]) == {100}
+    store.save_director_facts({100: DirectorFacts("Q2", (movement,)), 101: DirectorFacts(None, ())}, NOW)
+
+    assert store.films([1398])[1398].director_movements == (movement,)
+    assert store.directors_unchecked([100, 101, 102]) == {102}

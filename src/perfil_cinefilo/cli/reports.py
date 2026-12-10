@@ -1,7 +1,12 @@
 from collections import Counter
+from collections.abc import Sequence
 
+from perfil_cinefilo.analysis.axes import Absence, AxisReading, Pole
 from perfil_cinefilo.analysis.breakdowns import Breakdown, top
-from perfil_cinefilo.domain.library import RawLibrary
+from perfil_cinefilo.analysis.config import AnalysisConfig
+from perfil_cinefilo.analysis.population import Population
+from perfil_cinefilo.domain.library import Mode, RawLibrary
+from perfil_cinefilo.domain.locale import Locale
 from perfil_cinefilo.enrich.films import FilmLoadReport
 from perfil_cinefilo.texts.formatting import (
     format_date,
@@ -132,7 +137,13 @@ def exploration_report(
         messages.render("cli.explore.decades"),
         [(f"{decade}s", value) for decade, value in sorted(film_breakdown.decades.items())],
     )
-    lines += section(messages.render("cli.explore.countries"), top(film_breakdown.countries, limit))
+    lines += section(
+        messages.render("cli.explore.countries"),
+        [
+            (messages.entries.get(f"countries.{code}", code), value)
+            for code, value in top(film_breakdown.countries, limit)
+        ],
+    )
     lines += section(messages.render("cli.explore.languages"), top(film_breakdown.languages, limit))
     lines += section(
         messages.render("cli.explore.directors"),
@@ -148,4 +159,107 @@ def exploration_report(
         messages.render("cli.explore.awards"),
         [(entity.label(locale), value) for entity, value in top(film_breakdown.awards, limit)],
     )
+    return "\n".join(lines)
+
+
+def format_metric(metric: str, value: float, locale: Locale) -> str:
+    match metric:
+        case "median_release_year":
+            return str(round(value))
+        case "median_runtime":
+            return format_duration(round(value), locale)
+        case "non_english_share" | "tender_share" | "adrenaline_share" | "director_loyalty_share":
+            return f"{format_decimal(value * 100, locale, places=0)}%"
+        case "median_log_votes":
+            return format_integer(round(10**value - 1), locale)
+        case "mean_rating":
+            return f"{format_decimal(value, locale, places=2)}★"
+        case _:
+            return format_decimal(value, locale, places=2)
+
+
+def axes_report(
+    username: str, readings: Sequence[AxisReading], population: Population | None, messages: Messages
+) -> str:
+    locale = messages.locale
+    lines: list[str] = []
+    if population is not None:
+        lines.append(
+            messages.render(
+                "cli.axes.title", username=username, version=population.version, profiles=population.profiles
+            )
+        )
+    else:
+        lines.append(messages.render("cli.axes.no_population", mode=Mode.QUICK.value))
+    lines.append("")
+    ordered = sorted(readings, key=lambda reading: -(reading.strength or -1.0))
+    for reading in ordered:
+        name = messages.render(f"axes.{reading.axis}.name")
+        value = reading.measurement.value
+        if reading.absence is Absence.SMALL_SAMPLE or value is None:
+            lines.append(
+                messages.render(
+                    "cli.axes.small_sample",
+                    name=name,
+                    sample=reading.measurement.sample_size,
+                    minimum=reading.minimum,
+                )
+            )
+        elif reading.percentile is None or reading.pole is None or reading.strength is None:
+            lines.append(
+                messages.render(
+                    "cli.axes.not_calibrated", name=name, value=format_metric(reading.metric, value, locale)
+                )
+            )
+        else:
+            lines.append(
+                messages.render(
+                    "cli.axes.reading",
+                    name=name,
+                    value=format_metric(reading.metric, value, locale),
+                    percentile=round(reading.percentile * 100),
+                    pole=messages.render(f"axes.{reading.axis}.{reading.pole.value}"),
+                    strength=format_decimal(reading.strength, locale, places=2),
+                )
+            )
+    return "\n".join(lines)
+
+
+def calibration_report(
+    population: Population,
+    config: AnalysisConfig,
+    tally: Counter[tuple[str, Pole]],
+    messages: Messages,
+) -> str:
+    locale = messages.locale
+    lines = ["", messages.render("cli.calibrate.axis_title")]
+    for definition in config.axes:
+        distribution = population.metrics.get(definition.metric)
+        name = messages.render(f"axes.{definition.axis}.name")
+        if distribution is None:
+            lines.append(f"  {name}: —")
+            continue
+        quantiles = distribution.quantiles
+        lines.append(
+            "  "
+            + messages.render(
+                "cli.calibrate.axis_line",
+                name=name,
+                sample=distribution.sample_size,
+                p10=format_metric(definition.metric, quantiles[10], locale),
+                p50=format_metric(definition.metric, quantiles[50], locale),
+                p90=format_metric(definition.metric, quantiles[90], locale),
+            )
+        )
+    lines += ["", messages.render("cli.calibrate.poles_title")]
+    for (axis, pole), count in sorted(tally.items(), key=lambda item: (-item[1], item[0])):
+        lines.append(
+            "  "
+            + messages.render(
+                "cli.calibrate.pole_line",
+                pole=messages.render(f"axes.{axis}.{pole.value}"),
+                name=messages.render(f"axes.{axis}.name"),
+                count=count,
+            )
+        )
     return "\n".join(lines)

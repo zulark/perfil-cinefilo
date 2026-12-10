@@ -3,10 +3,12 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
+from perfil_cinefilo.analysis.config import AnalysisConfig, parse_analysis_config
 from perfil_cinefilo.ingest.letterboxd_export import ExportLimits
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG_PATH = PROJECT_ROOT / "config" / "settings.toml"
+ANALYSIS_CONFIG_PATH = PROJECT_ROOT / "config" / "analysis.toml"
 ENVIRONMENT_FILE = PROJECT_ROOT / ".env"
 CONFIG_PATH_VARIABLE = "PERFIL_CINEFILO_CONFIG"
 TMDB_TOKEN_VARIABLE = "TMDB_READ_TOKEN"
@@ -41,6 +43,8 @@ class Settings:
     wikidata: WikidataSettings
     catalog_path: Path
     samples_directory: Path
+    population_directory: Path
+    analysis: AnalysisConfig
 
 
 def load_settings(path: Path | None = None) -> Settings:
@@ -73,7 +77,14 @@ def load_settings(path: Path | None = None) -> Settings:
         ),
         catalog_path=data_directory / "catalog.sqlite",
         samples_directory=data_directory / "samples",
+        population_directory=data_directory / "population",
+        analysis=load_analysis_config(),
     )
+
+
+def load_analysis_config(path: Path = ANALYSIS_CONFIG_PATH) -> AnalysisConfig:
+    with path.open("rb") as config_file:
+        return parse_analysis_config(tomllib.load(config_file))
 
 
 def _environment_value(name: str) -> str | None:

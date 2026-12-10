@@ -52,7 +52,7 @@ def run_load(
 
 
 def empty_wikidata() -> list[httpx.Response]:
-    return [httpx.Response(200, json=sparql_response([])) for _ in range(3)]
+    return [httpx.Response(200, json=sparql_response([])) for _ in range(4)]
 
 
 def test_first_load_fetches_only_what_is_missing_and_sorts_out_failures():

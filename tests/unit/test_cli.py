@@ -189,3 +189,82 @@ def test_enrich_samples_loads_the_films_of_every_saved_feed(isolated_environment
     assert "Feeds lidos: 2" in result.output
     assert "2 de 2" in result.output
     assert tmdb.call_count == 2
+
+
+def save_catalog_and_feeds(data_directory: Path, profiles: int) -> None:
+    # Perfis sintéticos: cada um com 12 filmes de anos diferentes, já no catálogo local
+    from datetime import UTC, datetime
+
+    from perfil_cinefilo.catalog.store import CatalogStore
+    from perfil_cinefilo.catalog.tmdb_payload import film_from_payload
+
+    feeds = data_directory / "samples" / "rss"
+    feeds.mkdir(parents=True, exist_ok=True)
+    store = CatalogStore.open(data_directory / "catalog.sqlite")
+    for profile in range(profiles):
+        items = []
+        for index in range(12):
+            movie_id = profile * 100 + index + 1
+            film = film_from_payload(
+                movie_payload(movie_id, release_date=f"{1950 + profile * 5 + index}-01-01")
+            )
+            assert film is not None
+            store.save_film(film, datetime(2026, 12, 10, tzinfo=UTC))
+            items.append(
+                f"<item><letterboxd:filmTitle>Filme {movie_id}</letterboxd:filmTitle>"
+                f"<tmdb:movieId>{movie_id}</tmdb:movieId></item>"
+            )
+        (feeds / f"perfil_{profile}.xml").write_text(
+            '<rss xmlns:letterboxd="https://letterboxd.com" xmlns:tmdb="https://themoviedb.org"><channel>'
+            + "".join(items)
+            + "</channel></rss>",
+            encoding="utf-8",
+        )
+    store.close()
+
+
+def test_calibrate_quick_writes_the_same_population_twice_without_network(isolated_environment: Path):
+    save_catalog_and_feeds(isolated_environment, profiles=5)
+    (isolated_environment / "samples" / "rss" / "lista.xml").write_text(
+        '<rss xmlns:letterboxd="https://letterboxd.com"><channel></channel></rss>', encoding="utf-8"
+    )
+    population_file = isolated_environment / "population" / "quick.json"
+
+    with respx.mock:
+        first = runner.invoke(app, ["calibrate-quick"])
+        written = population_file.read_bytes()
+        second = runner.invoke(app, ["calibrate-quick"])
+
+    assert first.exit_code == 0, first.output
+    assert "Perfis usados: 5 de 6" in first.output
+    assert "Máquina do tempo: 5" in first.output
+    assert second.exit_code == 0
+    assert population_file.read_bytes() == written
+    assert b"perfil_" not in written
+
+
+def test_axes_reads_the_population_and_names_the_poles(isolated_environment: Path, monkeypatch):
+    save_catalog_and_feeds(isolated_environment, profiles=5)
+    monkeypatch.setenv("TMDB_READ_TOKEN", "token")
+    with respx.mock:
+        runner.invoke(app, ["calibrate-quick"])
+        result = runner.invoke(app, ["axes", "perfil_0"])
+        english = runner.invoke(app, ["axes", "perfil_4", "--locale", "en"])
+
+    assert result.exit_code == 0, result.output
+    assert "Máquina do tempo: 1956" in result.output
+    assert "Alma de Cinemateca" in result.output
+    assert "Do contra: sem valor (amostra de 0, mínimo 10)" in result.output
+    assert "Opening Night Regular" in english.output
+
+
+def test_axes_refuses_profiles_with_too_few_films(isolated_environment: Path, monkeypatch):
+    prepare_exploration(isolated_environment, monkeypatch, token="token")
+    with respx.mock as router:
+        router.get(url__regex=r"https://api\.themoviedb\.org/3/movie/(?P<movie_id>\d+)").mock(
+            side_effect=lambda request, movie_id: httpx.Response(200, json=movie_payload(int(movie_id)))
+        )
+        result = runner.invoke(app, ["axes", "pessoa_teste"])
+
+    assert result.exit_code == 1
+    assert "Só 2 filmes reconhecidos" in result.output

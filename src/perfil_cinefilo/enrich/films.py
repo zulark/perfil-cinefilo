@@ -51,6 +51,14 @@ async def load_films(
                 break
             store.save_wikidata(facts, clock())
             wikidata_checked += len(batch)
+        directors = store.directors_unchecked(store.director_ids(available))
+        for batch in [] if wikidata_failed else batches(directors, wikidata_batch_size):
+            try:
+                director_facts = await wikidata.director_facts(batch)
+            except InputError:
+                wikidata_failed = True
+                break
+            store.save_director_facts(director_facts, clock())
 
     return FilmLoadReport(
         films=store.films(wanted),

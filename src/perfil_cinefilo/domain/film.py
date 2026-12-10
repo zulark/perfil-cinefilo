@@ -47,6 +47,15 @@ class WikidataEntity:
 
 
 @dataclass(frozen=True, slots=True)
+class DatedMovement:
+    # Movimento de um diretor, com o período em que o Wikidata o situa (anos podem faltar)
+    entity: WikidataEntity
+    start_year: int | None
+    end_year: int | None
+    countries: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
 class Film:
     tmdb_id: int
     original_title: str
@@ -71,6 +80,7 @@ class Film:
     wikidata_id: str | None = None
     movements: tuple[WikidataEntity, ...] = ()
     awards: tuple[WikidataEntity, ...] = ()
+    director_movements: tuple[DatedMovement, ...] = ()
 
     @property
     def is_feature(self) -> bool:

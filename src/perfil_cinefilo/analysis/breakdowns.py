@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from collections.abc import Hashable, Iterable, Sequence
 from dataclasses import dataclass
 
+from perfil_cinefilo.analysis.movements import MovementRule, movements_of
 from perfil_cinefilo.domain.film import Film, Person, WikidataEntity
 
 
@@ -44,7 +45,7 @@ def decade_of(year: int) -> int:
     return year - year % 10
 
 
-def breakdown(films: Iterable[Film]) -> Breakdown:
+def breakdown(films: Iterable[Film], movement_rule: MovementRule | None = None) -> Breakdown:
     all_films = list(films)
     # RN-21: distribuições usam só longas
     features = [film for film in all_films if film.is_feature]
@@ -64,7 +65,9 @@ def breakdown(films: Iterable[Film]) -> Breakdown:
             for person, count in presence_counts(film.directors for film in features).items()
             if count >= 2
         },
-        movements=presence_counts(film.movements for film in all_films),
+        movements=presence_counts(
+            movements_of(film, movement_rule) if movement_rule else film.movements for film in all_films
+        ),
         awards=presence_counts(film.awards for film in all_films),
         with_wikidata=sum(1 for film in all_films if film.wikidata_id),
     )

@@ -7,7 +7,15 @@ from pathlib import Path
 from typing import Any
 
 from perfil_cinefilo.catalog.schema import SCHEMA
-from perfil_cinefilo.domain.film import CreditRole, Film, Gender, NamedEntity, Person, WikidataEntity
+from perfil_cinefilo.domain.film import (
+    CreditRole,
+    DatedMovement,
+    Film,
+    Gender,
+    NamedEntity,
+    Person,
+    WikidataEntity,
+)
 
 SQLITE_PARAMETER_CHUNK = 500
 NAMED_LINKS = (("keyword", "movie_keyword", "keyword_id"), ("company", "movie_company", "company_id"))
@@ -23,6 +31,12 @@ class WikidataFacts:
     wikidata_id: str | None
     movements: tuple[WikidataEntity, ...]
     awards: tuple[WikidataEntity, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class DirectorFacts:
+    wikidata_id: str | None
+    movements: tuple[DatedMovement, ...]
 
 
 class CatalogStore:
@@ -159,6 +173,57 @@ class CatalogStore:
                         [(movie_id, entity.qid) for entity in entities],
                     )
 
+    def director_ids(self, movie_ids: Iterable[int]) -> set[int]:
+        found: set[int] = set()
+        for chunk in _chunks(movie_ids):
+            found.update(
+                row[0]
+                for row in self._select(
+                    "SELECT DISTINCT person_id FROM movie_person "
+                    "WHERE role = 'director' AND movie_id IN ({ids})",
+                    chunk,
+                )
+            )
+        return found
+
+    def directors_unchecked(self, person_ids: Iterable[int]) -> set[int]:
+        wanted = set(person_ids)
+        return wanted - self._ids_in("person_wikidata", "person_id", wanted)
+
+    def save_director_facts(self, facts: Mapping[int, DirectorFacts], checked_at: datetime) -> None:
+        with self._connection as connection:
+            for person_id, person_facts in facts.items():
+                connection.execute(
+                    "INSERT INTO person_wikidata (person_id, wikidata_id, checked_at) VALUES (?, ?, ?) "
+                    "ON CONFLICT (person_id) DO UPDATE SET wikidata_id = excluded.wikidata_id, "
+                    "checked_at = excluded.checked_at",
+                    [person_id, person_facts.wikidata_id, checked_at.isoformat()],
+                )
+                connection.execute("DELETE FROM person_movement WHERE person_id = ?", [person_id])
+                for movement in person_facts.movements:
+                    entity = movement.entity
+                    connection.execute(
+                        "INSERT INTO wikidata_entity (qid, label_portuguese, label_english) VALUES (?, ?, ?) "
+                        "ON CONFLICT (qid) DO UPDATE SET label_portuguese = excluded.label_portuguese, "
+                        "label_english = excluded.label_english",
+                        [entity.qid, entity.label_portuguese, entity.label_english],
+                    )
+                    connection.execute(
+                        "INSERT INTO movement_period (qid, start_year, end_year) VALUES (?, ?, ?) "
+                        "ON CONFLICT (qid) DO UPDATE SET start_year = excluded.start_year, "
+                        "end_year = excluded.end_year",
+                        [entity.qid, movement.start_year, movement.end_year],
+                    )
+                    connection.execute(
+                        "INSERT OR IGNORE INTO person_movement (person_id, movement_qid) VALUES (?, ?)",
+                        [person_id, entity.qid],
+                    )
+                    connection.execute("DELETE FROM movement_country WHERE qid = ?", [entity.qid])
+                    connection.executemany(
+                        "INSERT OR IGNORE INTO movement_country (qid, country_code) VALUES (?, ?)",
+                        [(entity.qid, country) for country in movement.countries],
+                    )
+
     def films(self, movie_ids: Iterable[int]) -> dict[int, Film]:
         films: dict[int, Film] = {}
         for chunk in _chunks(movie_ids):
@@ -197,6 +262,7 @@ class CatalogStore:
         keywords, companies = (self._named_links(chunk, *link) for link in NAMED_LINKS)
         credits = self._credits(chunk)
         wikidata = self._wikidata_facts(chunk)
+        director_movements = self._director_movements(chunk)
 
         films: dict[int, Film] = {}
         for row in self._select(
@@ -231,6 +297,8 @@ class CatalogStore:
                 film = replace(
                     film, wikidata_id=facts.wikidata_id, movements=facts.movements, awards=facts.awards
                 )
+            if movie_id in director_movements:
+                film = replace(film, director_movements=tuple(director_movements[movie_id].values()))
             films[movie_id] = film
         return films
 
@@ -260,6 +328,37 @@ class CatalogStore:
                 Person(tmdb_id=person_id, name=name, gender=Gender(gender))
             )
         return credits
+
+    def _director_movements(self, chunk: Sequence[int]) -> defaultdict[int, dict[str, DatedMovement]]:
+        movements: defaultdict[int, dict[str, DatedMovement]] = defaultdict(dict)
+        for movie_id, qid, label_portuguese, label_english, start_year, end_year in self._select(
+            "SELECT DISTINCT movie_person.movie_id, wikidata_entity.qid, wikidata_entity.label_portuguese, "
+            "wikidata_entity.label_english, movement_period.start_year, movement_period.end_year "
+            "FROM movie_person "
+            "JOIN person_movement ON person_movement.person_id = movie_person.person_id "
+            "JOIN wikidata_entity ON wikidata_entity.qid = person_movement.movement_qid "
+            "LEFT JOIN movement_period ON movement_period.qid = wikidata_entity.qid "
+            "WHERE movie_person.role = 'director' AND movie_person.movie_id IN ({ids}) "
+            "ORDER BY movie_person.movie_id, wikidata_entity.qid",
+            chunk,
+        ):
+            entity = WikidataEntity(qid, label_portuguese, label_english)
+            movements[movie_id].setdefault(qid, DatedMovement(entity, start_year, end_year))
+        countries: defaultdict[str, list[str]] = defaultdict(list)
+        for qid, country in self._connection.execute(
+            "SELECT qid, country_code FROM movement_country ORDER BY qid, country_code"
+        ):
+            countries[qid].append(country)
+        return defaultdict(
+            dict,
+            {
+                movie_id: {
+                    qid: replace(movement, countries=tuple(countries.get(qid, ())))
+                    for qid, movement in by_qid.items()
+                }
+                for movie_id, by_qid in movements.items()
+            },
+        )
 
     def _wikidata_facts(self, chunk: Sequence[int]) -> dict[int, WikidataFacts]:
         identifiers = dict(

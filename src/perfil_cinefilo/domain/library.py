@@ -1,6 +1,9 @@
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
 from enum import StrEnum
+
+from perfil_cinefilo.domain.film import Film
 
 
 class Mode(StrEnum):
@@ -62,3 +65,33 @@ class RawLibrary:
 
 def is_valid_rating(value: float) -> bool:
     return 0.5 <= value <= 5.0 and (value * 2).is_integer()
+
+
+@dataclass(frozen=True, slots=True)
+class Viewing:
+    film_id: int
+    watched_on: date | None
+    rating: float | None
+    rewatch: bool
+
+
+@dataclass(frozen=True, slots=True)
+class Library:
+    # Biblioteca já casada com o catálogo: só filmes reconhecidos, um registro por filme distinto (RN-20)
+    mode: Mode
+    username: str | None
+    films: Mapping[int, Film]
+    ratings: Mapping[int, float]
+    liked: frozenset[int]
+    viewings: tuple[Viewing, ...]
+    unmatched_count: int
+
+    def feature_films(self) -> list[Film]:
+        return [film for _, film in sorted(self.films.items()) if film.is_feature]
+
+    def rated_features(self) -> list[tuple[Film, float]]:
+        return [
+            (film, self.ratings[film.tmdb_id])
+            for film in self.feature_films()
+            if film.tmdb_id in self.ratings
+        ]

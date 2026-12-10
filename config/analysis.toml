@@ -1,0 +1,63 @@
+# Pesos e limiares da análise. Valores (inicial) das regras de negócio, ajustados na calibração.
+
+[library]
+# RN-06: mínimo de filmes distintos reconhecidos por modo
+minimum_distinct_films = { quick = 10, complete = 50 }
+
+[world_rating]
+# RN-24: a nota do mundo só vale com esse número de votos no TMDB
+minimum_votes = 50
+
+[tenderness]
+genres = [18, 10749, 16, 10751]
+minimum_rating = 4.0
+
+[adrenaline]
+genres = [28, 27, 53, 878]
+
+[loyalty]
+director_minimum_films = 3
+
+# Seção 6: métrica de cada eixo e amostra mínima por modo
+[axes.contrarian]
+metric = "rating_disagreement"
+minimum = { quick = 10, complete = 20 }
+
+[axes.era]
+metric = "median_release_year"
+minimum = { quick = 10, complete = 30 }
+
+[axes.patience]
+metric = "median_runtime"
+minimum = { quick = 10, complete = 30 }
+
+[axes.passport]
+metric = "non_english_share"
+minimum = { quick = 10, complete = 30 }
+
+[axes.tenderness]
+metric = "tender_share"
+minimum = { quick = 10, complete = 20 }
+
+[axes.adrenaline]
+metric = "adrenaline_share"
+minimum = { quick = 10, complete = 30 }
+
+[axes.obscurity]
+metric = "median_log_votes"
+minimum = { quick = 10, complete = 30 }
+
+[axes.severity]
+metric = "mean_rating"
+minimum = { quick = 10, complete = 20 }
+
+[axes.loyalty]
+metric = "director_loyalty_share"
+minimum = { quick = 20, complete = 50 }
+
+# Movimento deduzido pelo diretor: só vale para filmes do período e do país do movimento
+[movements]
+years_before_start = 2
+years_after_end = 5
+# Movimento sem data de fim no Wikidata: período considerado a partir do início
+open_period_years = 10

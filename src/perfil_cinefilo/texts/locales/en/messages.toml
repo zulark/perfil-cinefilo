@@ -76,8 +76,9 @@ summary = "Profiles used: {used} of {feeds} (left out: {skipped} with fewer than
 written = "Population {version} written to {path}"
 axis_title = "Distribution per axis (n · p10 · p50 · p90)"
 axis_line = "{name}: {sample} · {p10} · {p50} · {p90}"
-poles_title = "Strongest pole of each profile"
-pole_line = "{pole} ({name}): {count}"
+titles_title = "Titles in the population ({profiles} profiles; RN-46 target: up to 12% each, No Label up to 8%)"
+detectors_title = "Fire rate per detector (RN-58 target: between 0.5% and 50%)"
+eligible = "Eligible findings per profile: median {median}; short profiles (RN-59): {short} of {profiles}"
 
 [genres]
 28 = "Action"
@@ -99,6 +100,35 @@ pole_line = "{pole} ({name}): {count}"
 53 = "Thriller"
 10752 = "War"
 37 = "Western"
+
+[cli.analyze]
+title = "{title}"
+title_with_complement = "{title} · {complement}"
+untitled = "No Label"
+short = "Short profile: only {count} findings cleared the bar. The full history would go deeper."
+provisional = "No calibrated population: surprises are provisional."
+explain_title = "Every candidate finding (surprise · confidence · score)"
+explain_line = "{mark} {detector}: {surprise} · {confidence} · {score} · {text}"
+
+[findings]
+director_never_disappoints = "Never gave {director} less than {lowest}. {count} films, zero letdowns."
+director_grudge = "{count} films by {director}, averaging {average}. And you keep watching."
+women_directors = "{share} of your films are directed by women ({count} of {total})."
+deepest_cut = "Your deepest cut: {film}. Only {votes} people rated it on TMDB."
+hidden_treasure = "{film} has {votes} votes on TMDB and {rating} from you. Someone has to spread the word."
+obscure_share = "{share} of your films have fewer than a thousand votes on TMDB."
+personal_canon = "The film only you love: {film}. Your {rating} against the world's {world}."
+personal_heresy = "{rating} for {film}, which the world rates {world}. Someone had to be brave."
+country_count = "{count} countries in {total} films. You've been around the world."
+language_count = "Your films speak {count} languages. Subtitles were never a problem."
+oldest_film = "Your oldest film is from {year}: {film}."
+silent_era = "{count} silent films, starting with {film}. You hear what nobody says."
+longest_film = "{film}, {runtime}. Respect."
+movement_passport = "You've been through {count} film movements, from {first} to {second}."
+highbrow_lowbrow = "{highbrow}, 5 stars. {lowbrow}, 5 stars. You contain multitudes."
+
+[titles]
+untitled = "No Label"
 
 [countries]
 AD = "Andorra"
@@ -357,43 +387,61 @@ ZW = "Zimbabwe"
 name = "Contrarian"
 low = "Voice of the People"
 high = "Dissenting Vote"
+low_complement = "with the voice of the people"
+high_complement = "with a dissenting vote"
 
 [axes.era]
 name = "Time machine"
 low = "Cinematheque Soul"
 high = "Opening Night Regular"
+low_complement = "with a cinematheque soul"
+high_complement = "with an eye on opening night"
 
 [axes.patience]
 name = "Patience"
 low = "90-Minute Show"
 high = "Marathoner"
+low_complement = "who keeps it short"
+high_complement = "with marathon lungs"
 
 [axes.passport]
 name = "Passport"
 low = "Card-Carrying Hollywood"
 high = "Stamped Passport"
+low_complement = "with a Hollywood membership card"
+high_complement = "with a stamped passport"
 
 [axes.tenderness]
 name = "Soft heart"
 low = "Heart of Stone"
 high = "Tissues in Hand"
+low_complement = "with a heart of stone"
+high_complement = "with tissues in hand"
 
 [axes.adrenaline]
 name = "Adrenaline"
 low = "Peace of Mind"
 high = "Racing Pulse"
+low_complement = "at peace"
+high_complement = "with a racing pulse"
 
 [axes.obscurity]
 name = "Digging"
 low = "B-Side"
 high = "Blockbuster Line"
+low_complement = "from the B-side"
+high_complement = "in the blockbuster line"
 
 [axes.severity]
 name = "Strictness"
 low = "High Bar"
 high = "Easy Five Stars"
+low_complement = "with a high bar"
+high_complement = "with easy five stars"
 
 [axes.loyalty]
 name = "Loyalty"
 low = "Channel Surfer"
 high = "Fan Club"
+low_complement = "who channel surfs"
+high_complement = "of the fan club"

@@ -9,16 +9,20 @@ import httpx
 import typer
 
 from perfil_cinefilo import __version__
-from perfil_cinefilo.analysis.axes import measure_axes, population_values, read_axes, strongest_poles
+from perfil_cinefilo.analysis.axes import read_axes
 from perfil_cinefilo.analysis.breakdowns import breakdown
-from perfil_cinefilo.analysis.population import (
-    build_population,
-    population_from_mapping,
-    population_to_mapping,
-)
+from perfil_cinefilo.analysis.calibration import calibrate
+from perfil_cinefilo.analysis.engine import build_profile
+from perfil_cinefilo.analysis.population import Population, population_from_mapping, population_to_mapping
 from perfil_cinefilo.catalog.store import CatalogStore
 from perfil_cinefilo.catalog.wikidata import WikidataClient
-from perfil_cinefilo.cli.reports import axes_report, calibration_report, exploration_report, library_summary
+from perfil_cinefilo.cli.reports import (
+    axes_report,
+    calibration_report,
+    exploration_report,
+    library_summary,
+    profile_report,
+)
 from perfil_cinefilo.domain.errors import InputError
 from perfil_cinefilo.domain.library import Library, Mode, RawLibrary
 from perfil_cinefilo.enrich.films import FilmLoadReport, load_films
@@ -227,15 +231,13 @@ def calibrate_quick(locale: LocaleOption = "pt-BR") -> None:
                 libraries.append(library)
     finally:
         store.close()
-    population = build_population(
-        Mode.QUICK, len(libraries), population_values(measure_axes(library, config) for library in libraries)
-    )
+    result = calibrate(libraries, config, Mode.QUICK)
+    population = result.population
     destination = settings.population_directory / f"{Mode.QUICK.value}.json"
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(
         json.dumps(population_to_mapping(population), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    tally = strongest_poles(read_axes(library, config, population) for library in libraries)
     typer.echo(
         messages.render(
             "cli.calibrate.summary",
@@ -246,7 +248,7 @@ def calibrate_quick(locale: LocaleOption = "pt-BR") -> None:
         )
     )
     typer.echo(messages.render("cli.calibrate.written", version=population.version, path=destination))
-    typer.echo(calibration_report(population, config, tally, messages))
+    typer.echo(calibration_report(result, config, messages))
 
 
 @app.command(
@@ -255,12 +257,36 @@ def calibrate_quick(locale: LocaleOption = "pt-BR") -> None:
 def axes(username: str, locale: LocaleOption = "pt-BR") -> None:
     messages = load_messages(resolve_locale(locale))
     settings = load_settings()
+    library = _enriched_library(username, settings, messages, with_wikidata=False)
+    population = _load_population(settings, library.mode)
+    readings = read_axes(library, settings.analysis, population)
+    typer.echo(axes_report(library.username or username, readings, population, messages))
+
+
+@app.command("analyze", help="Gera o perfil de um usuário do Letterboxd pelo RSS público.")
+def analyze(
+    username: str,
+    locale: LocaleOption = "pt-BR",
+    explain: Annotated[
+        bool, typer.Option("--explain", help="Mostra todas as observações candidatas")
+    ] = False,
+) -> None:
+    messages = load_messages(resolve_locale(locale))
+    settings = load_settings()
+    library = _enriched_library(username, settings, messages)
+    profile = build_profile(library, settings.analysis, _load_population(settings, library.mode))
+    typer.echo(profile_report(profile, messages, explain))
+
+
+def _enriched_library(
+    username: str, settings: Settings, messages: Messages, with_wikidata: bool = True
+) -> Library:
     if not settings.tmdb.read_token:
         _fail(messages.render("cli.tokens.tmdb_missing"))
     raw = _library_from_rss(username, settings, messages)
     movie_ids = [film.tmdb_id for film in raw.watched if film.tmdb_id is not None]
     try:
-        report, _ = asyncio.run(_load_films(movie_ids, settings, skip_wikidata=True))
+        report, _ = asyncio.run(_load_films(movie_ids, settings, skip_wikidata=not with_wikidata))
     except TmdbAuthenticationError:
         _fail(messages.render("cli.tokens.tmdb_invalid"))
     library = build_library(raw, report.films)
@@ -271,14 +297,14 @@ def axes(username: str, locale: LocaleOption = "pt-BR") -> None:
                 "cli.axes.too_few_films", count=len(library.films), mode=library.mode.value, minimum=minimum
             )
         )
-    population_file = settings.population_directory / f"{library.mode.value}.json"
-    population = (
-        population_from_mapping(json.loads(population_file.read_text(encoding="utf-8")))
-        if population_file.is_file()
-        else None
-    )
-    readings = read_axes(library, settings.analysis, population)
-    typer.echo(axes_report(library.username or username, readings, population, messages))
+    return library
+
+
+def _load_population(settings: Settings, mode: Mode) -> Population | None:
+    population_file = settings.population_directory / f"{mode.value}.json"
+    if not population_file.is_file():
+        return None
+    return population_from_mapping(json.loads(population_file.read_text(encoding="utf-8")))
 
 
 def _library_from_rss(username: str, settings: Settings, messages: Messages) -> RawLibrary:

@@ -76,8 +76,9 @@ summary = "Perfis usados: {used} de {feeds} (fora: {skipped} com menos de {minim
 written = "População {version} gravada em {path}"
 axis_title = "Distribuição por eixo (n · p10 · p50 · p90)"
 axis_line = "{name}: {sample} · {p10} · {p50} · {p90}"
-poles_title = "Polo mais forte de cada perfil"
-pole_line = "{pole} ({name}): {count}"
+titles_title = "Títulos na população ({profiles} perfis; meta RN-46: até 12% cada, Sem Rótulo até 8%)"
+detectors_title = "Taxa de disparo por detector (meta RN-58: entre 0,5% e 50%)"
+eligible = "Observações elegíveis por perfil: mediana {median}; perfis curtos (RN-59): {short} de {profiles}"
 
 [genres]
 28 = "Ação"
@@ -99,6 +100,35 @@ pole_line = "{pole} ({name}): {count}"
 53 = "Suspense"
 10752 = "Guerra"
 37 = "Faroeste"
+
+[cli.analyze]
+title = "{title}"
+title_with_complement = "{title} · {complement}"
+untitled = "Sem Rótulo"
+short = "Perfil curto: só {count} observações passaram na régua. Com o histórico completo dá para ir mais fundo."
+provisional = "Sem população calibrada: as surpresas são provisórias."
+explain_title = "Todas as observações candidatas (surpresa · confiança · pontuação)"
+explain_line = "{mark} {detector}: {surprise} · {confidence} · {score} · {text}"
+
+[findings]
+director_never_disappoints = "Nunca deu menos de {lowest} pra {director}. {count} filmes, zero decepções."
+director_grudge = "{count} filmes de {director}, média {average}. E você continua vendo."
+women_directors = "{share} dos seus filmes têm direção de mulheres ({count} de {total})."
+deepest_cut = "Seu filme mais lado B: {film}. Só {votes} pessoas avaliaram no TMDB."
+hidden_treasure = "{film} tem {votes} votos no TMDB e {rating} suas. Alguém precisa espalhar a palavra."
+obscure_share = "{share} dos seus filmes têm menos de mil votos no TMDB."
+personal_canon = "O filme que só você ama: {film}. Suas {rating} contra {world} do mundo."
+personal_heresy = "{rating} pra {film}, que o mundo avalia com {world}. Alguém precisava ter coragem."
+country_count = "{count} países em {total} filmes. Você já deu a volta ao mundo."
+language_count = "Seus filmes falam {count} idiomas. Legenda nunca foi problema."
+oldest_film = "Seu filme mais antigo é de {year}: {film}."
+silent_era = "{count} filmes mudos, a começar por {film}. Você escuta o que ninguém fala."
+longest_film = "{film}, {runtime}. Respeito."
+movement_passport = "Passou por {count} movimentos do cinema, de {first} a {second}."
+highbrow_lowbrow = "{highbrow}, 5 estrelas. {lowbrow}, 5 estrelas. Você contém multidões."
+
+[titles]
+untitled = "Sem Rótulo"
 
 [countries]
 AD = "Andorra"
@@ -357,43 +387,61 @@ ZW = "Zimbábue"
 name = "Do contra"
 low = "Voz do Povo"
 high = "Voto Vencido"
+low_complement = "com a voz do povo"
+high_complement = "de voto vencido"
 
 [axes.era]
 name = "Máquina do tempo"
 low = "Alma de Cinemateca"
 high = "Fiscal de Estreia"
+low_complement = "com alma de cinemateca"
+high_complement = "de olho na estreia"
 
 [axes.patience]
 name = "Paciência"
 low = "Sessão de 90 Minutos"
 high = "Maratonista"
+low_complement = "de sessão curta"
+high_complement = "com fôlego de maratona"
 
 [axes.passport]
 name = "Passaporte"
 low = "Hollywood de Carteirinha"
 high = "Passaporte Carimbado"
+low_complement = "com carteirinha de Hollywood"
+high_complement = "de passaporte carimbado"
 
 [axes.tenderness]
 name = "Coração mole"
 low = "Coração de Pedra"
 high = "Lenço na Mão"
+low_complement = "de coração de pedra"
+high_complement = "com o lenço na mão"
 
 [axes.adrenaline]
 name = "Adrenalina"
 low = "Paz de Espírito"
 high = "Pulso Alto"
+low_complement = "em paz de espírito"
+high_complement = "de pulso alto"
 
 [axes.obscurity]
 name = "Garimpo"
 low = "Lado B"
 high = "Fila do Blockbuster"
+low_complement = "do lado B"
+high_complement = "na fila do blockbuster"
 
 [axes.severity]
 name = "Exigência"
 low = "Régua Alta"
 high = "Cinco Estrelas Fácil"
+low_complement = "de régua alta"
+high_complement = "de cinco estrelas fácil"
 
 [axes.loyalty]
 name = "Fidelidade"
 low = "Zapping"
 high = "Fã-Clube"
+low_complement = "no zapping"
+high_complement = "de fã-clube"

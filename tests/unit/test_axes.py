@@ -1,12 +1,14 @@
+import tomllib
 from datetime import date
 
 import pytest
 
-from perfil_cinefilo.analysis.axes import Absence, Pole, read_axes, strongest_poles
+from perfil_cinefilo.analysis.axes import Absence, Pole, read_axes
 from perfil_cinefilo.analysis.config import parse_analysis_config
 from perfil_cinefilo.analysis.population import MetricDistribution, Population
 from perfil_cinefilo.domain.library import FilmReference, Mode, RawLibrary, RawRating, RawViewing
 from perfil_cinefilo.enrich.library import build_library
+from perfil_cinefilo.settings import ANALYSIS_CONFIG_PATH
 from support.libraries import analysis_config, film, library
 
 CONFIG = analysis_config()
@@ -33,17 +35,12 @@ def test_config_lists_the_nine_axes_with_minimums_per_mode():
         "loyalty",
     ]
     assert CONFIG.minimum_distinct_films == {Mode.QUICK: 10, Mode.COMPLETE: 50}
-    assert parse_analysis_config(
-        {
-            "library": {"minimum_distinct_films": {"quick": 1, "complete": 2}},
-            "world_rating": {"minimum_votes": 5},
-            "tenderness": {"genres": [18], "minimum_rating": 4},
-            "adrenaline": {"genres": [27]},
-            "loyalty": {"director_minimum_films": 3},
-            "movements": {"years_before_start": 2, "years_after_end": 5, "open_period_years": 20},
-            "axes": {"era": {"metric": "median_release_year", "minimum": {"quick": 3, "complete": 4}}},
-        }
-    ).axes[0].minimum == {Mode.QUICK: 3, Mode.COMPLETE: 4}
+    with ANALYSIS_CONFIG_PATH.open("rb") as config_file:
+        data = tomllib.load(config_file)
+    data["axes"] = {"era": {"metric": "median_release_year", "minimum": {"quick": 3, "complete": 4}}}
+    assert parse_analysis_config(data).axes[0].minimum == {Mode.QUICK: 3, Mode.COMPLETE: 4}
+    assert CONFIG.title.excluded_axes[Mode.QUICK] == {"loyalty"}
+    assert CONFIG.detectors["director_grudge"].value("minimum_films", Mode.QUICK) == 3
 
 
 def test_rn40_strength_and_pole_come_from_the_percentile():
@@ -83,7 +80,7 @@ def test_rn40_tie_with_the_median_has_no_strength():
 
     assert reading.measurement.value == 0
     assert reading.strength == 0
-    assert strongest_poles([[reading]]) == {("loyalty", Pole.LOW): 1}
+    assert reading.pole is Pole.LOW
 
 
 def test_rn14_rn20_library_keeps_known_distinct_films_and_counts_the_rest():

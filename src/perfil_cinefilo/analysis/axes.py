@@ -1,5 +1,4 @@
-from collections import Counter
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from enum import StrEnum
 
@@ -92,17 +91,3 @@ def population_values(measurements: Iterable[Mapping[str, Measurement]]) -> dict
             if measurement.value is not None:
                 values.setdefault(metric, []).append(measurement.value)
     return values
-
-
-def strongest_poles(profiles: Iterable[Sequence[AxisReading]]) -> Counter[tuple[str, Pole]]:
-    # Relatório de calibração: qual polo seria o mais forte de cada perfil
-    tally: Counter[tuple[str, Pole]] = Counter()
-    for readings in profiles:
-        candidates = [
-            reading for reading in readings if reading.strength is not None and reading.pole is not None
-        ]
-        if candidates:
-            strongest = max(candidates, key=lambda reading: (reading.strength or 0.0, reading.axis))
-            assert strongest.pole is not None
-            tally[(strongest.axis, strongest.pole)] += 1
-    return tally

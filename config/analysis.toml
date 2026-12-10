@@ -61,3 +61,114 @@ years_before_start = 2
 years_after_end = 5
 # Movimento sem data de fim no Wikidata: período considerado a partir do início
 open_period_years = 10
+
+# RN-41a: Garimpo ignora estreias recentes
+[obscurity]
+exclude_recent_years = 2
+
+# RN-42 a RN-44a
+[title]
+minimum_strength = 0.30
+excluded_pairs = [["adrenaline", "tenderness"]]
+quick_excluded_axes = ["loyalty"]
+
+# RN-53 a RN-59
+[scoring]
+specificity_bonus = 1.15
+eligible_surprise = 0.70
+eligible_confidence = 0.50
+strong_surprise = 0.95
+medium_surprise = 0.85
+maximum_findings = 12
+maximum_per_theme = 2
+short_profile_below = 5
+
+# Prêmios que contam como cânone (Wikidata)
+[canon]
+awards = [
+    "Q179808",  # Palma de Ouro
+    "Q154590",  # Urso de Ouro
+    "Q209459",  # Leão de Ouro
+    "Q102427",  # Oscar de melhor filme
+]
+world_rating = 8.0
+maximum_votes = 50000
+
+# Detectores do primeiro lote (RN-58a): limiares absolutos, por modo quando diferem
+[detectors.director_never_disappoints]
+k = 3
+provisional_surprise = 0.85
+minimum_films = { quick = 3, complete = 5 }
+minimum_rating = 4.0
+
+[detectors.director_grudge]
+k = 3
+provisional_surprise = 0.85
+minimum_films = { quick = 3, complete = 4 }
+maximum_average = 2.5
+
+[detectors.women_directors]
+provisional_surprise = 0.80
+minimum_share = 0.25
+minimum_films = { quick = 10, complete = 30 }
+
+# Limiares medidos na primeira calibração rápida (149 perfis), mirando cerca de 30% de disparo
+[detectors.deepest_cut]
+provisional_surprise = 0.75
+maximum_votes = 10
+
+[detectors.hidden_treasure]
+provisional_surprise = 0.80
+minimum_rating = 4.5
+maximum_votes = 50
+
+[detectors.obscure_share]
+provisional_surprise = 0.80
+maximum_votes = 1000
+minimum_share = 0.55
+minimum_films = { quick = 10, complete = 30 }
+
+[detectors.personal_canon]
+provisional_surprise = 0.80
+minimum_votes = 200
+minimum_difference = 3.0
+
+[detectors.personal_heresy]
+provisional_surprise = 0.85
+minimum_world_rating = 7.8
+minimum_votes = 5000
+minimum_difference = 3.0
+
+[detectors.country_count]
+provisional_surprise = 0.75
+minimum_countries = { quick = 13, complete = 30 }
+
+[detectors.language_count]
+provisional_surprise = 0.75
+minimum_languages = { quick = 8, complete = 20 }
+
+[detectors.oldest_film]
+provisional_surprise = 0.80
+before_year = 1940
+
+[detectors.silent_era]
+provisional_surprise = 0.85
+before_year = 1929
+minimum_films = { quick = 2, complete = 5 }
+
+[detectors.longest_film]
+provisional_surprise = 0.85
+minimum_runtime = 200
+
+[detectors.movement_passport]
+k = 1
+provisional_surprise = 0.80
+minimum_movements = { quick = 2, complete = 3 }
+minimum_films_each = { quick = 1, complete = 3 }
+
+[detectors.highbrow_lowbrow]
+k = 2
+provisional_surprise = 0.90
+top_rating = 5.0
+lowbrow_world_rating = 6.0
+lowbrow_minimum_votes = 5000

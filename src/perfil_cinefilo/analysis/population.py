@@ -3,7 +3,7 @@ import json
 import statistics
 from bisect import bisect_left, bisect_right
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from perfil_cinefilo.domain.library import Mode
@@ -40,11 +40,23 @@ class MetricDistribution:
 
 
 @dataclass(frozen=True, slots=True)
+class DetectorDistribution:
+    # RN-52 e RN-58: fração da população em que o detector dispara e as magnitudes de quem disparou
+    fire_rate: float
+    fired: MetricDistribution | None
+
+    def surprise(self, magnitude: float) -> float:
+        position = self.fired.percentile(magnitude) if self.fired is not None else 0.5
+        return (1 - self.fire_rate) + self.fire_rate * position
+
+
+@dataclass(frozen=True, slots=True)
 class Population:
     mode: Mode
     version: str
     profiles: int
     metrics: Mapping[str, MetricDistribution]
+    detectors: Mapping[str, DetectorDistribution] = field(default_factory=lambda: {})
 
 
 def distribution_of(values: Sequence[float]) -> MetricDistribution | None:
@@ -56,17 +68,31 @@ def distribution_of(values: Sequence[float]) -> MetricDistribution | None:
     return MetricDistribution(tuple(round(quantile, 6) for quantile in quantiles), len(values))
 
 
-def build_population(mode: Mode, profiles: int, values: Mapping[str, Sequence[float]]) -> Population:
+def build_population(
+    mode: Mode,
+    profiles: int,
+    values: Mapping[str, Sequence[float]],
+    detector_magnitudes: Mapping[str, Sequence[float]] | None = None,
+) -> Population:
     metrics = {
         name: distribution
         for name in sorted(values)
         if (distribution := distribution_of(values[name])) is not None
     }
+    # Uma magnitude por perfil que disparou (a maior, RN-52); quem não disparou entra só na taxa
+    detectors = {
+        name: DetectorDistribution(
+            fire_rate=round(len(magnitudes) / profiles, 6) if profiles else 0.0,
+            fired=distribution_of(magnitudes),
+        )
+        for name, magnitudes in sorted((detector_magnitudes or {}).items())
+    }
     # A versão nasce do conteúdo: recalibrar com a mesma amostra dá a mesma versão (RN-35)
-    digest = hashlib.sha256(
-        json.dumps(_metrics_mapping(metrics), sort_keys=True).encode("utf-8")
-    ).hexdigest()[:12]
-    return Population(mode=mode, version=f"{mode.value}-{digest}", profiles=profiles, metrics=metrics)
+    content = {"metrics": _metrics_mapping(metrics), "detectors": _detectors_mapping(detectors)}
+    digest = hashlib.sha256(json.dumps(content, sort_keys=True).encode("utf-8")).hexdigest()[:12]
+    return Population(
+        mode=mode, version=f"{mode.value}-{digest}", profiles=profiles, metrics=metrics, detectors=detectors
+    )
 
 
 def population_to_mapping(population: Population) -> dict[str, Any]:
@@ -76,6 +102,7 @@ def population_to_mapping(population: Population) -> dict[str, Any]:
         "version": population.version,
         "profiles": population.profiles,
         "metrics": _metrics_mapping(population.metrics),
+        "detectors": _detectors_mapping(population.detectors),
     }
 
 
@@ -92,7 +119,32 @@ def population_from_mapping(data: Mapping[str, Any]) -> Population:
             )
             for name, metric in data["metrics"].items()
         },
+        detectors={
+            name: DetectorDistribution(
+                fire_rate=float(detector["fire_rate"]),
+                fired=_distribution_from_mapping(detector["fired"]) if detector.get("fired") else None,
+            )
+            for name, detector in data.get("detectors", {}).items()
+        },
     )
+
+
+def _distribution_from_mapping(data: Mapping[str, Any]) -> MetricDistribution:
+    return MetricDistribution(
+        quantiles=tuple(float(value) for value in data["quantiles"]),
+        sample_size=int(data["sample_size"]),
+        provisional=bool(data.get("provisional", False)),
+    )
+
+
+def _detectors_mapping(detectors: Mapping[str, DetectorDistribution]) -> dict[str, Any]:
+    return {
+        name: {
+            "fire_rate": detector.fire_rate,
+            "fired": None if detector.fired is None else _metrics_mapping({"fired": detector.fired})["fired"],
+        }
+        for name, detector in sorted(detectors.items())
+    }
 
 
 def _metrics_mapping(metrics: Mapping[str, MetricDistribution]) -> dict[str, Any]:

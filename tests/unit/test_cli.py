@@ -268,3 +268,20 @@ def test_axes_refuses_profiles_with_too_few_films(isolated_environment: Path, mo
 
     assert result.exit_code == 1
     assert "Só 2 filmes reconhecidos" in result.output
+
+
+def test_analyze_prints_title_findings_and_the_explanation(isolated_environment: Path, monkeypatch):
+    save_catalog_and_feeds(isolated_environment, profiles=5)
+    monkeypatch.setenv("TMDB_READ_TOKEN", "token")
+    with respx.mock(assert_all_called=False) as router:
+        router.post(SPARQL_ENDPOINT).mock(return_value=httpx.Response(200, json=sparql_response([])))
+        runner.invoke(app, ["calibrate-quick"])
+        result = runner.invoke(app, ["analyze", "perfil_0", "--explain"])
+        english = runner.invoke(app, ["analyze", "perfil_0", "--locale", "en"])
+
+    assert result.exit_code == 0, result.output
+    assert result.output.splitlines()[0] == "Alma de Cinemateca · na fila do blockbuster"
+    assert "Perfil curto: só 0 observações" in result.output
+    assert "Todas as observações candidatas" in result.output
+    assert english.exit_code == 0, english.output
+    assert english.output.splitlines()[0] == "Cinematheque Soul · in the blockbuster line"

@@ -1,13 +1,16 @@
 from collections import Counter
 from collections.abc import Sequence
 
-from perfil_cinefilo.analysis.axes import Absence, AxisReading, Pole
+from perfil_cinefilo.analysis.axes import Absence, AxisReading
 from perfil_cinefilo.analysis.breakdowns import Breakdown, top
+from perfil_cinefilo.analysis.calibration import UNTITLED, CalibrationResult
 from perfil_cinefilo.analysis.config import AnalysisConfig
+from perfil_cinefilo.analysis.engine import Profile
 from perfil_cinefilo.analysis.population import Population
 from perfil_cinefilo.domain.library import Mode, RawLibrary
 from perfil_cinefilo.domain.locale import Locale
 from perfil_cinefilo.enrich.films import FilmLoadReport
+from perfil_cinefilo.texts.findings import render_finding
 from perfil_cinefilo.texts.formatting import (
     format_date,
     format_decimal,
@@ -225,13 +228,9 @@ def axes_report(
     return "\n".join(lines)
 
 
-def calibration_report(
-    population: Population,
-    config: AnalysisConfig,
-    tally: Counter[tuple[str, Pole]],
-    messages: Messages,
-) -> str:
+def calibration_report(result: CalibrationResult, config: AnalysisConfig, messages: Messages) -> str:
     locale = messages.locale
+    population = result.population
     lines = ["", messages.render("cli.calibrate.axis_title")]
     for definition in config.axes:
         distribution = population.metrics.get(definition.metric)
@@ -251,15 +250,70 @@ def calibration_report(
                 p90=format_metric(definition.metric, quantiles[90], locale),
             )
         )
-    lines += ["", messages.render("cli.calibrate.poles_title")]
-    for (axis, pole), count in sorted(tally.items(), key=lambda item: (-item[1], item[0])):
-        lines.append(
-            "  "
-            + messages.render(
-                "cli.calibrate.pole_line",
-                pole=messages.render(f"axes.{axis}.{pole.value}"),
-                name=messages.render(f"axes.{axis}.name"),
-                count=count,
+    lines += ["", messages.render("cli.calibrate.titles_title", profiles=population.profiles)]
+    for key, count in sorted(result.titles.items(), key=lambda item: (-item[1], item[0])):
+        share = count / population.profiles
+        label = messages.render("titles.untitled") if key == UNTITLED else messages.render(f"axes.{key}")
+        # RN-46: nenhum título acima de 12%, Sem Rótulo abaixo de 8%
+        limit = 0.08 if key == UNTITLED else 0.12
+        flag = " ⚠" if share > limit else ""
+        lines.append(f"  {label}: {count} ({format_decimal(share * 100, locale, places=0)}%){flag}")
+    lines += ["", messages.render("cli.calibrate.detectors_title")]
+    for detector, distribution in sorted(population.detectors.items(), key=lambda item: -item[1].fire_rate):
+        rate = distribution.fire_rate
+        # RN-58: acima de 50% virou horóscopo, abaixo de 0,5% nunca aparece
+        flag = " ⚠" if rate > 0.5 or rate < 0.005 else ""
+        lines.append(f"  {detector}: {format_decimal(rate * 100, locale, places=1)}%{flag}")
+    lines += [
+        "",
+        messages.render(
+            "cli.calibrate.eligible",
+            median=format_decimal(result.median_eligible, locale),
+            short=sum(1 for count in result.eligible_counts if count < config.scoring.short_profile_below),
+            profiles=population.profiles,
+        ),
+    ]
+    return "\n".join(lines)
+
+
+def title_text(profile: Profile, messages: Messages) -> str:
+    main, complement = profile.title.main, profile.title.complement
+    if main is None:
+        return messages.render("cli.analyze.untitled")
+    name = messages.render(f"axes.{main.axis}.{main.pole.value}")
+    if complement is None:
+        return messages.render("cli.analyze.title", title=name)
+    return messages.render(
+        "cli.analyze.title_with_complement",
+        title=name,
+        complement=messages.render(f"axes.{complement.axis}.{complement.pole.value}_complement"),
+    )
+
+
+def profile_report(profile: Profile, messages: Messages, explain: bool) -> str:
+    locale = messages.locale
+    lines = [title_text(profile, messages), ""]
+    lines += [f"• {render_finding(item.finding, messages)}" for item in profile.selected]
+    if profile.short:
+        eligible = sum(1 for item in profile.candidates if item.eligible)
+        lines += ["", messages.render("cli.analyze.short", count=eligible)]
+    if profile.population_version is None:
+        lines += ["", messages.render("cli.analyze.provisional")]
+    if explain:
+        chosen = {id(item) for item in profile.selected}
+        lines += ["", messages.render("cli.analyze.explain_title")]
+        for item in profile.candidates:
+            mark = "✓" if id(item) in chosen else "·" if item.eligible else "✗"
+            lines.append(
+                "  "
+                + messages.render(
+                    "cli.analyze.explain_line",
+                    mark=mark,
+                    detector=item.finding.detector,
+                    surprise=format_decimal(item.surprise, locale, places=2),
+                    confidence=format_decimal(item.confidence, locale, places=2),
+                    score=format_decimal(item.score, locale, places=2),
+                    text=render_finding(item.finding, messages),
+                )
             )
-        )
     return "\n".join(lines)

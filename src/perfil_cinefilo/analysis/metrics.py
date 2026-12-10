@@ -65,7 +65,14 @@ def adrenaline_share(library: Library, config: AnalysisConfig) -> Measurement:
 
 
 def median_log_votes(library: Library, config: AnalysisConfig) -> Measurement:
-    features = library.feature_films()
+    # RN-41a: estreias recentes ainda estão juntando votos e ficam de fora
+    reference = library.reference_year()
+    cutoff = None if reference is None else reference - config.obscurity_exclude_recent_years + 1
+    features = [
+        film
+        for film in library.feature_films()
+        if cutoff is None or film.release_year is None or film.release_year < cutoff
+    ]
     values = [math.log10(film.vote_count + 1) for film in features]
     return Measurement(statistics.median(values) if values else None, len(values))
 

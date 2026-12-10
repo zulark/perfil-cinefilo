@@ -89,6 +89,14 @@ class Library:
     def feature_films(self) -> list[Film]:
         return [film for _, film in sorted(self.films.items()) if film.is_feature]
 
+    def reference_year(self) -> int | None:
+        # RN-58b: o ano do registro mais recente, senão o maior ano de lançamento; nunca a data de hoje
+        dates = [viewing.watched_on for viewing in self.viewings if viewing.watched_on is not None]
+        if dates:
+            return max(dates).year
+        years = [film.release_year for film in self.films.values() if film.release_year is not None]
+        return max(years, default=None)
+
     def rated_features(self) -> list[tuple[Film, float]]:
         return [
             (film, self.ratings[film.tmdb_id])

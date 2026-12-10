@@ -70,5 +70,5 @@ def test_rn35_rn84_population_is_aggregates_only_and_versioned_by_content():
     mapping = population_to_mapping(population)
 
     assert population.version == same.version != other.version
-    assert set(mapping) == {"mode", "version", "profiles", "metrics"}
+    assert set(mapping) == {"mode", "version", "profiles", "metrics", "detectors"}
     assert population_from_mapping(json.loads(json.dumps(mapping))) == population

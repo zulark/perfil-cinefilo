@@ -38,6 +38,14 @@ not_found_list = "Não encontrados: {usernames}"
 failed_list = "Falhas: {usernames}"
 usernames_missing = "Arquivo de usuários não encontrado: {path}. Um usuário por linha; # para comentários."
 
+[cli.enrich]
+profiles = "Feeds lidos: {profiles}"
+
+[cli.followers]
+summary = "Seguidores lidos: {members} · Com {min_films} filmes ou mais: {active} · Novos na lista: {added}"
+header = "seguidores de {username} com {min_films} filmes ou mais"
+next_step = "Lista atualizada em {path}. Agora rode collect-rss para baixar os feeds."
+
 [cli.explore]
 title = "Exploração de {username}"
 coverage = "Filmes no catálogo: {found} de {total} ({unavailable} indisponíveis, {failed} com falha)"

@@ -74,3 +74,27 @@ def test_store_reads_many_ids_in_chunks():
         store.save_film(stalker(movie_id=movie_id), NOW)
 
     assert len(store.films(range(1, 1_201))) == 1_200
+
+
+def test_old_not_found_entries_are_tried_again_but_adult_films_are_not():
+    store = CatalogStore.in_memory()
+    store.mark_unavailable(1, "not_found", datetime(2026, 1, 1, tzinfo=UTC))
+    store.mark_unavailable(2, "not_found", NOW)
+    store.mark_unavailable(3, "adult", datetime(2026, 1, 1, tzinfo=UTC))
+
+    assert store.known_ids([1, 2, 3]) == {1, 2, 3}
+    assert store.known_ids([1, 2, 3], retry_not_found_before=datetime(2026, 11, 10, tzinfo=UTC)) == {2, 3}
+
+
+def test_person_in_two_roles_is_saved_once_per_role():
+    person = {"id": 100, "name": "Pessoa Completa", "gender": 1}
+    credits = {
+        "cast": [{**person, "order": 0}],
+        "crew": [{**person, "job": "Director"}, {**person, "job": "Screenplay"}, {**person, "job": "Writer"}],
+    }
+    store = CatalogStore.in_memory()
+    film = stalker(credits=credits)
+
+    store.save_film(film, NOW)
+
+    assert store.films([1398])[1398] == film

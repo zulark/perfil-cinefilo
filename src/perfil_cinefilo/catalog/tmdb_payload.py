@@ -40,7 +40,7 @@ def film_from_payload(payload: Payload) -> Film | None:
         cinematographers=crew[CreditRole.CINEMATOGRAPHER],
         composers=crew[CreditRole.COMPOSER],
         writers=crew[CreditRole.WRITER],
-        cast=tuple(_person(member) for member in cast[:CAST_SIZE]),
+        cast=_unique_people(cast)[:CAST_SIZE],
         vote_count=int(payload.get("vote_count") or 0),
         vote_average=_optional_float(payload.get("vote_average")),
         popularity=_optional_float(payload.get("popularity")),
@@ -56,6 +56,15 @@ def _crew_by_role(crew: Iterable[Payload]) -> dict[CreditRole, tuple[Person, ...
             person = _person(member)
             people[role].setdefault(person.tmdb_id, person)
     return {role: tuple(members.values()) for role, members in people.items()}
+
+
+def _unique_people(members: Iterable[Payload]) -> tuple[Person, ...]:
+    # A mesma pessoa pode aparecer mais de uma vez no elenco, uma por personagem
+    people: dict[int, Person] = {}
+    for member in members:
+        person = _person(member)
+        people.setdefault(person.tmdb_id, person)
+    return tuple(people.values())
 
 
 def _person(member: Payload) -> Person:

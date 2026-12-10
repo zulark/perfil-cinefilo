@@ -154,3 +154,38 @@ def test_collect_rss_without_the_list_fails():
     result = runner.invoke(app, ["collect-rss"])
 
     assert result.exit_code == 1
+
+
+def test_collect_followers_appends_active_members(isolated_environment: Path):
+    page = (Path(__file__).parents[1] / "fixtures" / "letterboxd_followers_page.html").read_text(
+        encoding="utf-8"
+    )
+    last_page = page.replace('<a class="next" href="/alguem/followers/page/2/">Next</a>', "")
+
+    with respx.mock(assert_all_called=False) as router:
+        router.get("https://letterboxd.com/alguem/followers/page/1/").mock(
+            return_value=httpx.Response(200, text=last_page)
+        )
+        result = runner.invoke(app, ["collect-followers", "alguem", "--min-films", "100"])
+
+    usernames = (isolated_environment / "samples" / "usernames.txt").read_text(encoding="utf-8")
+    assert result.exit_code == 0, result.output
+    assert "Seguidores lidos: 2" in result.output
+    assert "pessoa_um" in usernames
+    assert "pessoa_dois" not in usernames
+
+
+@respx.mock
+def test_enrich_samples_loads_the_films_of_every_saved_feed(isolated_environment: Path, monkeypatch):
+    prepare_exploration(isolated_environment, monkeypatch, token="token")
+    (isolated_environment / "samples" / "rss" / "quebrado.xml").write_bytes(b"<html>")
+    tmdb = respx.get(url__regex=r"https://api\.themoviedb\.org/3/movie/(?P<movie_id>\d+)").mock(
+        side_effect=lambda request, movie_id: httpx.Response(200, json=movie_payload(int(movie_id)))
+    )
+
+    result = runner.invoke(app, ["enrich-samples", "--skip-wikidata"])
+
+    assert result.exit_code == 0, result.output
+    assert "Feeds lidos: 2" in result.output
+    assert "2 de 2" in result.output
+    assert tmdb.call_count == 2

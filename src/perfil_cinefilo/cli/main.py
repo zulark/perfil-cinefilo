@@ -1,5 +1,6 @@
 import asyncio
 import sys
+from datetime import timedelta
 from pathlib import Path
 from typing import Annotated, NoReturn
 
@@ -14,8 +15,9 @@ from perfil_cinefilo.cli.reports import exploration_report, library_summary
 from perfil_cinefilo.domain.errors import InputError
 from perfil_cinefilo.domain.library import RawLibrary
 from perfil_cinefilo.enrich.films import FilmLoadReport, load_films
-from perfil_cinefilo.ingest.feed_collector import collect_feeds, feed_path, read_usernames
+from perfil_cinefilo.ingest.feed_collector import append_usernames, collect_feeds, feed_path, read_usernames
 from perfil_cinefilo.ingest.letterboxd_export import read_export
+from perfil_cinefilo.ingest.letterboxd_members import fetch_followers
 from perfil_cinefilo.ingest.letterboxd_rss import parse_rss, read_rss
 from perfil_cinefilo.settings import Settings, load_settings
 from perfil_cinefilo.texts.locale_resolution import resolve_locale
@@ -91,6 +93,44 @@ def collect_rss(
 
 
 @app.command(
+    "collect-followers", help="Acrescenta à lista de usuários os seguidores ativos de um perfil público."
+)
+def collect_followers(
+    username: str,
+    locale: LocaleOption = "pt-BR",
+    min_films: Annotated[int | None, typer.Option("--min-films", help="Mínimo de filmes marcados")] = None,
+    max_pages: Annotated[int | None, typer.Option("--max-pages", help="Páginas de 25 seguidores")] = None,
+) -> None:
+    messages = load_messages(resolve_locale(locale))
+    settings = load_settings()
+    minimum = settings.collector_min_watched_films if min_films is None else min_films
+    try:
+        with _letterboxd_client(settings) as client:
+            members = fetch_followers(
+                username,
+                client,
+                max_pages or settings.collector_max_follower_pages,
+                settings.collector_delay_seconds,
+            )
+    except InputError as error:
+        _fail(messages.render_error(error))
+    active = [member.username for member in members if member.watched_count >= minimum]
+    path = settings.samples_directory / "usernames.txt"
+    header = messages.render("cli.followers.header", username=username.lower(), min_films=minimum)
+    added = append_usernames(path, active, header)
+    typer.echo(
+        messages.render(
+            "cli.followers.summary",
+            members=len(members),
+            min_films=minimum,
+            active=len(active),
+            added=len(added),
+        )
+    )
+    typer.echo(messages.render("cli.followers.next_step", path=path))
+
+
+@app.command(
     "explore-rss", help="Enriquece o RSS de um perfil com TMDB e Wikidata e mostra as distribuições."
 )
 def explore_rss(
@@ -122,6 +162,42 @@ def explore_rss(
     )
 
 
+@app.command("enrich-samples", help="Busca no TMDB e no Wikidata todos os filmes dos feeds já coletados.")
+def enrich_samples(
+    locale: LocaleOption = "pt-BR",
+    skip_wikidata: Annotated[bool, typer.Option("--skip-wikidata")] = False,
+) -> None:
+    messages = load_messages(resolve_locale(locale))
+    settings = load_settings()
+    if not settings.tmdb.read_token:
+        _fail(messages.render("cli.tokens.tmdb_missing"))
+    feeds = sorted((settings.samples_directory / "rss").glob("*.xml"))
+    movie_ids: set[int] = set()
+    for feed in feeds:
+        try:
+            library = parse_rss(feed.read_bytes(), feed.stem)
+        except InputError:
+            continue
+        movie_ids.update(film.tmdb_id for film in library.watched if film.tmdb_id is not None)
+    try:
+        report, tmdb_requests = asyncio.run(_load_films(sorted(movie_ids), settings, skip_wikidata))
+    except TmdbAuthenticationError:
+        _fail(messages.render("cli.tokens.tmdb_invalid"))
+    typer.echo(messages.render("cli.enrich.profiles", profiles=len(feeds)))
+    typer.echo(
+        messages.render(
+            "cli.explore.coverage",
+            found=len(report.films),
+            total=len(movie_ids),
+            unavailable=len(report.unavailable),
+            failed=len(report.failed),
+        )
+    )
+    typer.echo(messages.render("cli.explore.requests", tmdb=tmdb_requests, wikidata=report.wikidata_checked))
+    if report.wikidata_failed:
+        typer.echo(messages.render("cli.explore.wikidata_failed"))
+
+
 def _library_from_rss(username: str, settings: Settings, messages: Messages) -> RawLibrary:
     # Usa o feed já coletado, se houver, para não repetir requisições ao Letterboxd
     cached_feed = feed_path(settings.samples_directory / "rss", username)
@@ -150,7 +226,13 @@ async def _load_films(
             )
             wikidata = None if skip_wikidata else WikidataClient(wikidata_http, USER_AGENT)
             report = await load_films(
-                movie_ids, store, tmdb, wikidata, settings.tmdb.concurrency, settings.wikidata.batch_size
+                movie_ids,
+                store,
+                tmdb,
+                wikidata,
+                settings.tmdb.concurrency,
+                settings.wikidata.batch_size,
+                retry_not_found_after=timedelta(days=settings.tmdb.retry_not_found_days),
             )
             return report, tmdb.request_count
     finally:

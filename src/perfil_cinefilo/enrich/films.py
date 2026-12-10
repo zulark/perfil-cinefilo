@@ -1,9 +1,9 @@
 import asyncio
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
-from perfil_cinefilo.catalog.store import CatalogStore
+from perfil_cinefilo.catalog.store import ADULT, NOT_FOUND, CatalogStore
 from perfil_cinefilo.catalog.tmdb_payload import film_from_payload
 from perfil_cinefilo.catalog.wikidata import WikidataClient, batches
 from perfil_cinefilo.domain.errors import InputError
@@ -31,9 +31,11 @@ async def load_films(
     concurrency: int,
     wikidata_batch_size: int,
     clock: Clock = lambda: datetime.now(UTC),
+    retry_not_found_after: timedelta | None = None,
 ) -> FilmLoadReport:
     wanted = sorted(set(movie_ids))
-    missing = sorted(set(wanted) - store.known_ids(wanted))
+    cutoff = clock() - retry_not_found_after if retry_not_found_after is not None else None
+    missing = sorted(set(wanted) - store.known_ids(wanted, retry_not_found_before=cutoff))
     failed = await _fetch_missing(missing, store, tmdb, concurrency, clock)
 
     available = set(store.films(wanted))
@@ -74,11 +76,11 @@ async def _fetch_missing(
                 failed.add(movie_id)
                 return
         if payload is None:
-            store.mark_unavailable(movie_id, "not_found", clock())
+            store.mark_unavailable(movie_id, NOT_FOUND, clock())
             return
         film = film_from_payload(payload)
         if film is None:
-            store.mark_unavailable(movie_id, "adult", clock())
+            store.mark_unavailable(movie_id, ADULT, clock())
         else:
             store.save_film(film, clock())
 

@@ -93,3 +93,15 @@ def test_missing_release_date_gives_no_year():
 
     assert film is not None
     assert film.release_year is None
+
+
+def test_actor_with_two_characters_appears_once_in_the_cast():
+    cast = [
+        {"id": 10, "name": "Atriz Dupla", "gender": 1, "order": 0, "character": "Gêmea A"},
+        {"id": 10, "name": "Atriz Dupla", "gender": 1, "order": 1, "character": "Gêmea B"},
+        {"id": 11, "name": "Outro Ator", "gender": 2, "order": 2},
+    ]
+    film = film_from_payload(movie_payload(credits={"cast": cast, "crew": []}))
+
+    assert film is not None
+    assert [person.name for person in film.cast] == ["Atriz Dupla", "Outro Ator"]

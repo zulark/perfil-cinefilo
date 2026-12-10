@@ -65,3 +65,17 @@ def collect_feeds(
             continue
         report.fetched.append(username)
     return report
+
+
+def append_usernames(path: Path, usernames: Iterable[str], header: str) -> list[str]:
+    # Acrescenta só os nomes que ainda não estão no arquivo, sob um comentário de origem
+    existing: set[str] = set(read_usernames(path)) if path.is_file() else set()
+    added = [
+        username for username in dict.fromkeys(name.lower() for name in usernames) if username not in existing
+    ]
+    if added:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        prefix = "\n" if path.is_file() and path.read_text(encoding="utf-8").strip() else ""
+        with path.open("a", encoding="utf-8") as file:
+            file.write(f"{prefix}# {header}\n" + "".join(f"{username}\n" for username in added))
+    return added

@@ -10,12 +10,15 @@ letterboxd_timeout_seconds = 10
 [collector]
 # Intervalo entre requisições ao Letterboxd, para não ser bloqueado
 delay_seconds = 2.5
+min_watched_films = 200
+max_follower_pages = 20
 
 [tmdb]
 requests_per_second = 30
 concurrency = 8
 max_attempts = 4
 timeout_seconds = 10
+retry_not_found_days = 30
 
 [wikidata]
 batch_size = 150

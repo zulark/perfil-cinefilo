@@ -14,6 +14,10 @@ NAMED_LINKS = (("keyword", "movie_keyword", "keyword_id"), ("company", "movie_co
 WIKIDATA_LINKS = (("movie_movement", "movement_qid"), ("movie_award", "award_qid"))
 
 
+NOT_FOUND = "not_found"
+ADULT = "adult"
+
+
 @dataclass(frozen=True, slots=True)
 class WikidataFacts:
     wikidata_id: str | None
@@ -41,8 +45,22 @@ class CatalogStore:
     def close(self) -> None:
         self._connection.close()
 
-    def known_ids(self, movie_ids: Iterable[int]) -> set[int]:
-        return self._ids_in("movie", "id", movie_ids) | self._ids_in("movie_unavailable", "id", movie_ids)
+    def known_ids(self, movie_ids: Iterable[int], retry_not_found_before: datetime | None = None) -> set[int]:
+        # Um 404 antigo deixa de contar como conhecido: o id pode ter voltado ou sido corrigido no TMDB
+        wanted = set(movie_ids)
+        known = self._ids_in("movie", "id", wanted)
+        for chunk in _chunks(wanted):
+            for movie_id, reason, updated_at in self._select(
+                "SELECT id, reason, updated_at FROM movie_unavailable WHERE id IN ({ids})", chunk
+            ):
+                expired = (
+                    retry_not_found_before is not None
+                    and reason == NOT_FOUND
+                    and datetime.fromisoformat(updated_at) < retry_not_found_before
+                )
+                if not expired:
+                    known.add(movie_id)
+        return known
 
     def unavailable_ids(self, movie_ids: Iterable[int]) -> set[int]:
         return self._ids_in("movie_unavailable", "id", movie_ids)

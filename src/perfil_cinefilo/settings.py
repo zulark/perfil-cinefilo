@@ -21,6 +21,7 @@ class TmdbSettings:
     concurrency: int
     max_attempts: int
     timeout_seconds: float
+    retry_not_found_days: int
 
 
 @dataclass(frozen=True, slots=True)
@@ -34,6 +35,8 @@ class Settings:
     export_limits: ExportLimits
     letterboxd_timeout_seconds: float
     collector_delay_seconds: float
+    collector_min_watched_films: int
+    collector_max_follower_pages: int
     tmdb: TmdbSettings
     wikidata: WikidataSettings
     catalog_path: Path
@@ -54,12 +57,15 @@ def load_settings(path: Path | None = None) -> Settings:
         ),
         letterboxd_timeout_seconds=float(ingest["letterboxd_timeout_seconds"]),
         collector_delay_seconds=float(config["collector"]["delay_seconds"]),
+        collector_min_watched_films=int(config["collector"]["min_watched_films"]),
+        collector_max_follower_pages=int(config["collector"]["max_follower_pages"]),
         tmdb=TmdbSettings(
             read_token=_environment_value(TMDB_TOKEN_VARIABLE),
             requests_per_second=float(tmdb["requests_per_second"]),
             concurrency=int(tmdb["concurrency"]),
             max_attempts=int(tmdb["max_attempts"]),
             timeout_seconds=float(tmdb["timeout_seconds"]),
+            retry_not_found_days=int(tmdb["retry_not_found_days"]),
         ),
         wikidata=WikidataSettings(
             batch_size=int(wikidata["batch_size"]),

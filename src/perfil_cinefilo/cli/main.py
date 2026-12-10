@@ -1,0 +1,166 @@
+import asyncio
+import sys
+from pathlib import Path
+from typing import Annotated, NoReturn
+
+import httpx
+import typer
+
+from perfil_cinefilo import __version__
+from perfil_cinefilo.analysis.breakdowns import breakdown
+from perfil_cinefilo.catalog.store import CatalogStore
+from perfil_cinefilo.catalog.wikidata import WikidataClient
+from perfil_cinefilo.cli.reports import exploration_report, library_summary
+from perfil_cinefilo.domain.errors import InputError
+from perfil_cinefilo.domain.library import RawLibrary
+from perfil_cinefilo.enrich.films import FilmLoadReport, load_films
+from perfil_cinefilo.ingest.feed_collector import collect_feeds, feed_path, read_usernames
+from perfil_cinefilo.ingest.letterboxd_export import read_export
+from perfil_cinefilo.ingest.letterboxd_rss import parse_rss, read_rss
+from perfil_cinefilo.settings import Settings, load_settings
+from perfil_cinefilo.texts.locale_resolution import resolve_locale
+from perfil_cinefilo.texts.messages import Messages, load_messages
+from perfil_cinefilo.tmdb.client import TmdbAuthenticationError, TmdbClient
+from perfil_cinefilo.tmdb.rate_limiter import RateLimiter
+
+USER_AGENT = f"perfil-cinefilo/{__version__} (projeto pessoal)"
+
+app = typer.Typer(no_args_is_help=True, add_completion=False)
+LocaleOption = Annotated[str, typer.Option("--locale", help="pt-BR ou en")]
+
+
+@app.callback()
+def main() -> None:
+    # O console do Windows nem sempre usa UTF-8; estrelas e barras precisam dele
+    for stream in (sys.stdout, sys.stderr):
+        encoding = (getattr(stream, "encoding", "") or "").casefold().replace("-", "")
+        reconfigure = getattr(stream, "reconfigure", None)
+        if encoding != "utf8" and reconfigure is not None:
+            reconfigure(encoding="utf-8")
+
+
+@app.command("inspect-export", help="Lê uma exportação do Letterboxd e mostra um resumo.")
+def inspect_export(path: Path, locale: LocaleOption = "pt-BR") -> None:
+    messages = load_messages(resolve_locale(locale))
+    if not path.is_file():
+        _fail(messages.render("cli.file_not_found", path=path))
+    try:
+        library = read_export(path.read_bytes(), load_settings().export_limits)
+    except InputError as error:
+        _fail(messages.render_error(error))
+    typer.echo(library_summary(library, messages, messages.render("cli.summary.title_export")))
+
+
+@app.command("inspect-rss", help="Lê o RSS público de um usuário do Letterboxd e mostra um resumo.")
+def inspect_rss(username: str, locale: LocaleOption = "pt-BR") -> None:
+    messages = load_messages(resolve_locale(locale))
+    library = _library_from_rss(username, load_settings(), messages)
+    typer.echo(library_summary(library, messages, messages.render("cli.summary.title_feed")))
+
+
+@app.command(
+    "collect-rss", help="Baixa e guarda o RSS de uma lista de perfis públicos, com pausa entre eles."
+)
+def collect_rss(
+    usernames_file: Annotated[Path | None, typer.Argument(help="Um usuário por linha")] = None,
+    locale: LocaleOption = "pt-BR",
+) -> None:
+    messages = load_messages(resolve_locale(locale))
+    settings = load_settings()
+    path = usernames_file or settings.samples_directory / "usernames.txt"
+    if not path.is_file():
+        _fail(messages.render("cli.collect.usernames_missing", path=path))
+    with _letterboxd_client(settings) as client:
+        report = collect_feeds(
+            read_usernames(path), settings.samples_directory / "rss", client, settings.collector_delay_seconds
+        )
+    typer.echo(
+        messages.render(
+            "cli.collect.summary",
+            fetched=len(report.fetched),
+            cached=len(report.cached),
+            not_found=len(report.not_found),
+            invalid=len(report.invalid),
+            failed=len(report.failed),
+        )
+    )
+    if report.not_found:
+        typer.echo(messages.render("cli.collect.not_found_list", usernames=", ".join(report.not_found)))
+    if report.failed:
+        typer.echo(messages.render("cli.collect.failed_list", usernames=", ".join(report.failed)))
+
+
+@app.command(
+    "explore-rss", help="Enriquece o RSS de um perfil com TMDB e Wikidata e mostra as distribuições."
+)
+def explore_rss(
+    username: str,
+    locale: LocaleOption = "pt-BR",
+    limit: Annotated[int, typer.Option("--limit", help="Itens por seção")] = 8,
+    skip_wikidata: Annotated[bool, typer.Option("--skip-wikidata")] = False,
+) -> None:
+    messages = load_messages(resolve_locale(locale))
+    settings = load_settings()
+    if not settings.tmdb.read_token:
+        _fail(messages.render("cli.tokens.tmdb_missing"))
+    library = _library_from_rss(username, settings, messages)
+    movie_ids = [film.tmdb_id for film in library.watched if film.tmdb_id is not None]
+    try:
+        report, tmdb_requests = asyncio.run(_load_films(movie_ids, settings, skip_wikidata))
+    except TmdbAuthenticationError:
+        _fail(messages.render("cli.tokens.tmdb_invalid"))
+    typer.echo(
+        exploration_report(
+            username=library.username or username,
+            total=len(movie_ids),
+            report=report,
+            tmdb_requests=tmdb_requests,
+            film_breakdown=breakdown(report.films.values()),
+            messages=messages,
+            limit=limit,
+        )
+    )
+
+
+def _library_from_rss(username: str, settings: Settings, messages: Messages) -> RawLibrary:
+    # Usa o feed já coletado, se houver, para não repetir requisições ao Letterboxd
+    cached_feed = feed_path(settings.samples_directory / "rss", username)
+    try:
+        if cached_feed.is_file():
+            return parse_rss(cached_feed.read_bytes(), username)
+        with _letterboxd_client(settings) as client:
+            return read_rss(username, client)
+    except InputError as error:
+        _fail(messages.render_error(error))
+
+
+async def _load_films(
+    movie_ids: list[int], settings: Settings, skip_wikidata: bool
+) -> tuple[FilmLoadReport, int]:
+    token = settings.tmdb.read_token
+    assert token is not None
+    store = CatalogStore.open(settings.catalog_path)
+    try:
+        async with (
+            httpx.AsyncClient(timeout=settings.tmdb.timeout_seconds) as tmdb_http,
+            httpx.AsyncClient(timeout=settings.wikidata.timeout_seconds) as wikidata_http,
+        ):
+            tmdb = TmdbClient(
+                tmdb_http, token, RateLimiter(settings.tmdb.requests_per_second), settings.tmdb.max_attempts
+            )
+            wikidata = None if skip_wikidata else WikidataClient(wikidata_http, USER_AGENT)
+            report = await load_films(
+                movie_ids, store, tmdb, wikidata, settings.tmdb.concurrency, settings.wikidata.batch_size
+            )
+            return report, tmdb.request_count
+    finally:
+        store.close()
+
+
+def _letterboxd_client(settings: Settings) -> httpx.Client:
+    return httpx.Client(timeout=settings.letterboxd_timeout_seconds, headers={"User-Agent": USER_AGENT})
+
+
+def _fail(message: str) -> NoReturn:
+    typer.echo(message, err=True)
+    raise typer.Exit(code=1)

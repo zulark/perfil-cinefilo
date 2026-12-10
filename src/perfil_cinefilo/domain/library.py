@@ -1,0 +1,64 @@
+from dataclasses import dataclass
+from datetime import date
+from enum import StrEnum
+
+
+class Mode(StrEnum):
+    QUICK = "quick"
+    COMPLETE = "complete"
+
+
+@dataclass(frozen=True, slots=True)
+class FilmReference:
+    title: str
+    year: int | None
+    letterboxd_uri: str | None = None
+    tmdb_id: int | None = None
+
+    def sort_key(self) -> tuple[str, int, str, int]:
+        return (self.title.casefold(), self.year or 0, self.letterboxd_uri or "", self.tmdb_id or 0)
+
+
+@dataclass(frozen=True, slots=True)
+class RawRating:
+    film: FilmReference
+    rating: float
+
+
+@dataclass(frozen=True, slots=True)
+class RawViewing:
+    film: FilmReference
+    watched_on: date | None
+    rating: float | None
+    rewatch: bool
+
+    def sort_key(self) -> tuple[date, tuple[str, int, str, int], float, bool]:
+        return (self.watched_on or date.min, self.film.sort_key(), self.rating or 0.0, self.rewatch)
+
+
+@dataclass(frozen=True, slots=True)
+class RawReview:
+    film: FilmReference
+    watched_on: date | None
+    text_length: int
+
+    def sort_key(self) -> tuple[date, tuple[str, int, str, int], int]:
+        return (self.watched_on or date.min, self.film.sort_key(), self.text_length)
+
+
+@dataclass(frozen=True, slots=True)
+class RawLibrary:
+    mode: Mode
+    username: str | None
+    watched: tuple[FilmReference, ...]
+    ratings: tuple[RawRating, ...]
+    viewings: tuple[RawViewing, ...]
+    reviews: tuple[RawReview, ...]
+    watchlist: tuple[FilmReference, ...]
+    liked: tuple[FilmReference, ...]
+    favorites: tuple[FilmReference, ...]
+    unresolved_favorites: int
+
+
+def is_valid_rating(value: float) -> bool:
+    return 0.5 <= value <= 5.0 and (value * 2).is_integer()

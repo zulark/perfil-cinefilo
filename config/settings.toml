@@ -1,0 +1,22 @@
+# Configuração de infraestrutura. Limiares da análise ficam em analysis.toml (quando existir)
+
+[ingest]
+# RN-81
+max_compressed_megabytes = 25
+max_uncompressed_megabytes = 200
+max_entries = 500
+letterboxd_timeout_seconds = 10
+
+[collector]
+# Intervalo entre requisições ao Letterboxd, para não ser bloqueado
+delay_seconds = 2.5
+
+[tmdb]
+requests_per_second = 30
+concurrency = 8
+max_attempts = 4
+timeout_seconds = 10
+
+[wikidata]
+batch_size = 150
+timeout_seconds = 60

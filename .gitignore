@@ -1,0 +1,26 @@
+# Documentação interna
+*.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.import_linter_cache/
+dist/
+build/
+*.egg-info/
+
+# Dados (exportações doadas, catálogo); só a população é versionada
+data/*
+!data/population/
+
+# Segredos
+.env
+.env.*
+
+# Editores
+.vscode/
+.idea/

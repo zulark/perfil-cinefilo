@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:letterboxd="https://letterboxd.com" xmlns:tmdb="https://themoviedb.org" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Letterboxd - Pessoa Teste</title>
+    <link>https://letterboxd.com/pessoa_teste/</link>
+    <description>Feed sintético para testes</description>
+    <item>
+      <title>Stalker, 1979 - ★★★★</title>
+      <link>https://letterboxd.com/pessoa_teste/film/stalker/</link>
+      <guid isPermaLink="false">letterboxd-watch-1</guid>
+      <letterboxd:watchedDate>2026-10-01</letterboxd:watchedDate>
+      <letterboxd:rewatch>No</letterboxd:rewatch>
+      <letterboxd:filmTitle>Stalker</letterboxd:filmTitle>
+      <letterboxd:filmYear>1979</letterboxd:filmYear>
+      <letterboxd:memberRating>4.0</letterboxd:memberRating>
+      <letterboxd:memberLike>Yes</letterboxd:memberLike>
+      <tmdb:movieId>1398</tmdb:movieId>
+      <description>texto qualquer</description>
+    </item>
+    <item>
+      <title>Stalker, 1979 - ★★★★★</title>
+      <link>https://letterboxd.com/pessoa_teste/film/stalker/1/</link>
+      <guid isPermaLink="false">letterboxd-watch-2</guid>
+      <letterboxd:watchedDate>2026-11-20</letterboxd:watchedDate>
+      <letterboxd:rewatch>Yes</letterboxd:rewatch>
+      <letterboxd:filmTitle>Stalker</letterboxd:filmTitle>
+      <letterboxd:filmYear>1979</letterboxd:filmYear>
+      <letterboxd:memberRating>5.0</letterboxd:memberRating>
+      <tmdb:movieId>1398</tmdb:movieId>
+    </item>
+    <item>
+      <title>Paris, Texas, 1984</title>
+      <link>https://letterboxd.com/pessoa_teste/film/paris-texas/</link>
+      <guid isPermaLink="false">letterboxd-watch-3</guid>
+      <letterboxd:watchedDate>2026-11-25</letterboxd:watchedDate>
+      <letterboxd:rewatch>No</letterboxd:rewatch>
+      <letterboxd:filmTitle>Paris, Texas</letterboxd:filmTitle>
+      <letterboxd:filmYear>1984</letterboxd:filmYear>
+      <tmdb:movieId>655</tmdb:movieId>
+    </item>
+    <item>
+      <title>Uma lista qualquer</title>
+      <link>https://letterboxd.com/pessoa_teste/list/uma-lista/</link>
+      <guid isPermaLink="false">letterboxd-list-1</guid>
+      <description>itens de lista não têm tmdb:movieId</description>
+    </item>
+  </channel>
+</rss>

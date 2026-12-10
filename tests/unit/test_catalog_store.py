@@ -1,0 +1,76 @@
+from datetime import UTC, datetime
+from typing import Any
+
+from perfil_cinefilo.catalog.store import CatalogStore, WikidataFacts
+from perfil_cinefilo.catalog.tmdb_payload import film_from_payload
+from perfil_cinefilo.domain.film import Film, WikidataEntity
+from support.tmdb_payloads import movie_payload
+
+NOW = datetime(2026, 12, 10, 12, 0, tzinfo=UTC)
+
+
+def stalker(**overrides: Any) -> Film:
+    film = film_from_payload(movie_payload(**overrides))
+    assert film is not None
+    return film
+
+
+def test_saved_film_comes_back_identical():
+    store = CatalogStore.in_memory()
+    film = stalker()
+
+    store.save_film(film, NOW)
+
+    assert store.films([1398]) == {1398: film}
+
+
+def test_saving_again_replaces_genres_and_credits():
+    store = CatalogStore.in_memory()
+    store.save_film(stalker(), NOW)
+
+    store.save_film(stalker(genres=[{"id": 18, "name": "Drama"}], credits={"cast": [], "crew": []}), NOW)
+
+    film = store.films([1398])[1398]
+    assert film.genres == (18,)
+    assert film.directors == ()
+
+
+def test_known_ids_include_unavailable_films():
+    store = CatalogStore.in_memory()
+    store.save_film(stalker(), NOW)
+    store.mark_unavailable(999, "not_found", NOW)
+
+    assert store.known_ids([1398, 999, 5]) == {1398, 999}
+    assert store.unavailable_ids([1398, 999]) == {999}
+    assert store.films([999]) == {}
+
+
+def test_wikidata_facts_are_attached_to_films():
+    store = CatalogStore.in_memory()
+    store.save_film(stalker(), NOW)
+    palme = WikidataEntity("Q179808", "Palma de Ouro", "Palme d'Or")
+
+    store.save_wikidata({1398: WikidataFacts("Q200437", (), (palme,))}, NOW)
+
+    film = store.films([1398])[1398]
+    assert film.wikidata_id == "Q200437"
+    assert film.awards == (palme,)
+    assert store.wikidata_unchecked([1398, 655]) == {655}
+
+
+def test_film_checked_without_wikidata_match_is_not_checked_again():
+    store = CatalogStore.in_memory()
+    store.save_film(stalker(), NOW)
+
+    store.save_wikidata({1398: WikidataFacts(None, (), ())}, NOW)
+
+    assert store.wikidata_unchecked([1398]) == set()
+    assert store.films([1398])[1398].wikidata_id is None
+
+
+def test_store_reads_many_ids_in_chunks():
+    store = CatalogStore.in_memory()
+    for movie_id in range(1, 1_201):
+        store.save_film(stalker(movie_id=movie_id), NOW)
+
+    assert len(store.films(range(1, 1_201))) == 1_200

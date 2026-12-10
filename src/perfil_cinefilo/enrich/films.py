@@ -1,0 +1,92 @@
+import asyncio
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass
+from datetime import UTC, datetime
+
+from perfil_cinefilo.catalog.store import CatalogStore
+from perfil_cinefilo.catalog.tmdb_payload import film_from_payload
+from perfil_cinefilo.catalog.wikidata import WikidataClient, batches
+from perfil_cinefilo.domain.errors import InputError
+from perfil_cinefilo.domain.film import Film
+from perfil_cinefilo.tmdb.client import TmdbAuthenticationError, TmdbClient
+
+Clock = Callable[[], datetime]
+
+
+@dataclass(frozen=True, slots=True)
+class FilmLoadReport:
+    films: dict[int, Film]
+    unavailable: frozenset[int]
+    failed: frozenset[int]
+    fetched_from_tmdb: int
+    wikidata_checked: int
+    wikidata_failed: bool
+
+
+async def load_films(
+    movie_ids: Iterable[int],
+    store: CatalogStore,
+    tmdb: TmdbClient,
+    wikidata: WikidataClient | None,
+    concurrency: int,
+    wikidata_batch_size: int,
+    clock: Clock = lambda: datetime.now(UTC),
+) -> FilmLoadReport:
+    wanted = sorted(set(movie_ids))
+    missing = sorted(set(wanted) - store.known_ids(wanted))
+    failed = await _fetch_missing(missing, store, tmdb, concurrency, clock)
+
+    available = set(store.films(wanted))
+    wikidata_checked = 0
+    wikidata_failed = False
+    if wikidata is not None:
+        for batch in batches(store.wikidata_unchecked(available), wikidata_batch_size):
+            try:
+                facts = await wikidata.facts_for(batch)
+            except InputError:
+                # Movimentos e prêmios são opcionais; o perfil segue sem eles
+                wikidata_failed = True
+                break
+            store.save_wikidata(facts, clock())
+            wikidata_checked += len(batch)
+
+    return FilmLoadReport(
+        films=store.films(wanted),
+        unavailable=frozenset(store.unavailable_ids(wanted)),
+        failed=frozenset(failed),
+        fetched_from_tmdb=len(missing) - len(failed),
+        wikidata_checked=wikidata_checked,
+        wikidata_failed=wikidata_failed,
+    )
+
+
+async def _fetch_missing(
+    missing: list[int], store: CatalogStore, tmdb: TmdbClient, concurrency: int, clock: Clock
+) -> set[int]:
+    semaphore = asyncio.Semaphore(concurrency)
+    failed: set[int] = set()
+
+    async def fetch(movie_id: int) -> None:
+        async with semaphore:
+            try:
+                payload = await tmdb.movie_details(movie_id)
+            except InputError:
+                failed.add(movie_id)
+                return
+        if payload is None:
+            store.mark_unavailable(movie_id, "not_found", clock())
+            return
+        film = film_from_payload(payload)
+        if film is None:
+            store.mark_unavailable(movie_id, "adult", clock())
+        else:
+            store.save_film(film, clock())
+
+    try:
+        async with asyncio.TaskGroup() as group:
+            for movie_id in missing:
+                group.create_task(fetch(movie_id))
+    except* TmdbAuthenticationError as errors:
+        # Token recusado é um erro só, não um por filme
+        raise errors.exceptions[0] from None
+    return failed

@@ -1,0 +1,85 @@
+[project]
+name = "perfil-cinefilo"
+version = "0.1.0"
+description = "Perfil de cinéfilo a partir da exportação e do RSS do Letterboxd."
+requires-python = ">=3.14"
+dependencies = [
+    "defusedxml>=0.7.1",
+    "httpx>=0.28",
+    "typer>=0.16",
+]
+
+[project.scripts]
+perfil-cinefilo = "perfil_cinefilo.cli.main:app"
+
+[build-system]
+requires = ["uv_build>=0.8.24,<0.9.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.130",
+    "import-linter>=2.3",
+    "pyright>=1.1.400",
+    "pytest>=8.4",
+    "respx>=0.22",
+    "ruff>=0.13",
+    "types-defusedxml>=0.7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["perfil_cinefilo", "support"]
+
+[tool.pyright]
+pythonVersion = "3.14"
+include = ["src", "tests"]
+strict = [
+    "src/perfil_cinefilo/domain",
+    "src/perfil_cinefilo/analysis",
+    "src/perfil_cinefilo/texts",
+    "src/perfil_cinefilo/ingest",
+    "src/perfil_cinefilo/tmdb",
+    "src/perfil_cinefilo/enrich",
+]
+
+[tool.importlinter]
+root_package = "perfil_cinefilo"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Núcleo puro: domain, analysis e texts não fazem I/O"
+type = "forbidden"
+source_modules = [
+    "perfil_cinefilo.domain",
+    "perfil_cinefilo.analysis",
+    "perfil_cinefilo.texts",
+]
+forbidden_modules = [
+    "perfil_cinefilo.ingest",
+    "perfil_cinefilo.catalog",
+    "perfil_cinefilo.enrich",
+    "perfil_cinefilo.tmdb",
+    "perfil_cinefilo.cli",
+    "perfil_cinefilo.settings",
+    "httpx",
+    "typer",
+    "defusedxml",
+]
+
+[[tool.importlinter.contracts]]
+name = "Domain não depende de nenhuma outra camada"
+type = "forbidden"
+source_modules = ["perfil_cinefilo.domain"]
+forbidden_modules = ["perfil_cinefilo.analysis", "perfil_cinefilo.texts"]

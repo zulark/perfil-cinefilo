@@ -6,7 +6,6 @@ import pytest
 import respx
 
 from perfil_cinefilo.domain.errors import ErrorCode, InputError
-from perfil_cinefilo.domain.library import Mode
 from perfil_cinefilo.ingest.letterboxd_rss import feed_film_slugs, parse_rss, read_rss
 
 FEED = (Path(__file__).parents[1] / "fixtures" / "letterboxd_feed.xml").read_bytes()
@@ -22,7 +21,6 @@ def expect_parse_error(feed: bytes) -> None:
 def test_parses_the_feed_into_a_quick_library():
     library = parse_rss(FEED, "pessoa_teste")
 
-    assert library.mode is Mode.QUICK
     assert library.username == "pessoa_teste"
     assert [(film.title, film.tmdb_id) for film in library.watched] == [
         ("Paris, Texas", 655),

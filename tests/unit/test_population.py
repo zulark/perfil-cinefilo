@@ -11,7 +11,6 @@ from perfil_cinefilo.analysis.population import (
     population_from_mapping,
     population_to_mapping,
 )
-from perfil_cinefilo.domain.library import Mode
 
 
 def test_rn32_distribution_keeps_101_quantiles_and_the_sample_size():
@@ -63,12 +62,12 @@ def test_percentile_is_always_between_zero_and_one(values: list[float], probe: f
 
 def test_rn35_rn84_population_is_aggregates_only_and_versioned_by_content():
     values = {"median_runtime": [90.0, 100.0, 110.0], "mean_rating": [3.0, 3.5]}
-    population = build_population(Mode.QUICK, 3, values)
-    same = build_population(Mode.QUICK, 3, {name: list(reversed(items)) for name, items in values.items()})
-    other = build_population(Mode.QUICK, 3, {"median_runtime": [90.0, 100.0, 111.0]})
+    population = build_population(3, values)
+    same = build_population(3, {name: list(reversed(items)) for name, items in values.items()})
+    other = build_population(3, {"median_runtime": [90.0, 100.0, 111.0]})
 
     mapping = population_to_mapping(population)
 
     assert population.version == same.version != other.version
-    assert set(mapping) == {"mode", "version", "profiles", "metrics", "detectors"}
+    assert set(mapping) == {"version", "profiles", "metrics", "detectors"}
     assert population_from_mapping(json.loads(json.dumps(mapping))) == population

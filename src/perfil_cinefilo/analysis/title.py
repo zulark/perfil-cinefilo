@@ -3,7 +3,6 @@ from dataclasses import dataclass
 
 from perfil_cinefilo.analysis.axes import AxisReading, Pole
 from perfil_cinefilo.analysis.config import TitleSettings
-from perfil_cinefilo.domain.library import Mode
 
 
 @dataclass(frozen=True, slots=True)
@@ -20,7 +19,7 @@ class Title:
     complement: PoleChoice | None
 
 
-def choose_title(readings: Sequence[AxisReading], settings: TitleSettings, mode: Mode) -> Title:
+def choose_title(readings: Sequence[AxisReading], settings: TitleSettings) -> Title:
     order = {reading.axis: position for position, reading in enumerate(readings)}
     candidates = sorted(
         (
@@ -28,7 +27,7 @@ def choose_title(readings: Sequence[AxisReading], settings: TitleSettings, mode:
             for reading in readings
             if reading.strength is not None
             and reading.pole is not None
-            and reading.axis not in settings.excluded_axes[mode]
+            and reading.axis not in settings.excluded_axes
         ),
         # RN-44: empate segue a ordem fixa dos eixos
         key=lambda choice: (-choice.strength, order[choice.axis]),

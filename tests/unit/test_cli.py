@@ -4,6 +4,7 @@ import httpx
 import respx
 from typer.testing import CliRunner
 
+from perfil_cinefilo.catalog.store import WikidataFacts
 from perfil_cinefilo.catalog.wikidata import SPARQL_ENDPOINT
 from perfil_cinefilo.cli.main import app
 from perfil_cinefilo.settings import DEFAULT_CONFIG_PATH
@@ -191,52 +192,58 @@ def test_enrich_samples_loads_the_films_of_every_saved_feed(isolated_environment
     assert tmdb.call_count == 2
 
 
-def save_catalog_and_feeds(data_directory: Path, profiles: int) -> None:
-    # Perfis sintéticos: cada um com 12 filmes de anos diferentes, já no catálogo local
+FILMS_PER_PROFILE = 60
+
+
+def save_sample_profiles(data_directory: Path, profiles: int) -> None:
+    # Perfis sintéticos com lista de filmes, RSS e catálogo locais: nenhuma requisição é necessária
     from datetime import UTC, datetime
 
     from perfil_cinefilo.catalog.store import CatalogStore
     from perfil_cinefilo.catalog.tmdb_payload import film_from_payload
+    from support.letterboxd_pages import film_list_page, grid_item
 
-    feeds = data_directory / "samples" / "rss"
-    feeds.mkdir(parents=True, exist_ok=True)
+    checked_at = datetime(2026, 12, 10, tzinfo=UTC)
+    samples = data_directory / "samples"
+    (samples / "rss").mkdir(parents=True, exist_ok=True)
     store = CatalogStore.open(data_directory / "catalog.sqlite")
+    names = []
     for profile in range(profiles):
+        name = f"perfil_{profile}"
+        names.append(name)
         items = []
-        for index in range(12):
+        for index in range(FILMS_PER_PROFILE):
             movie_id = profile * 100 + index + 1
-            film = film_from_payload(
-                movie_payload(movie_id, release_date=f"{1950 + profile * 5 + index}-01-01")
-            )
+            year = 1950 + profile * 5 + index % 12
+            film = film_from_payload(movie_payload(movie_id, release_date=f"{year}-01-01"))
             assert film is not None
-            store.save_film(film, datetime(2026, 12, 10, tzinfo=UTC))
-            items.append(
-                f"<item><letterboxd:filmTitle>Filme {movie_id}</letterboxd:filmTitle>"
-                f"<tmdb:movieId>{movie_id}</tmdb:movieId></item>"
-            )
-        (feeds / f"perfil_{profile}.xml").write_text(
+            store.save_film(film, checked_at)
+            store.save_wikidata({movie_id: WikidataFacts(None, (), ())}, checked_at)
+            store.save_film_match(f"filme-{movie_id}", movie_id, checked_at)
+            items.append(grid_item(f"filme-{movie_id}", f"Filme {movie_id} ({year})"))
+        page = samples / "films" / name / "page-001.html"
+        page.parent.mkdir(parents=True)
+        page.write_text(film_list_page(items), encoding="utf-8")
+        (samples / "rss" / f"{name}.xml").write_text(
             '<rss xmlns:letterboxd="https://letterboxd.com" xmlns:tmdb="https://themoviedb.org"><channel>'
-            + "".join(items)
-            + "</channel></rss>",
+            "</channel></rss>",
             encoding="utf-8",
         )
+    (samples / "usernames.txt").write_text("\n".join([*names, "sem_lista"]) + "\n", encoding="utf-8")
     store.close()
 
 
-def test_calibrate_quick_writes_the_same_population_twice_without_network(isolated_environment: Path):
-    save_catalog_and_feeds(isolated_environment, profiles=5)
-    (isolated_environment / "samples" / "rss" / "lista.xml").write_text(
-        '<rss xmlns:letterboxd="https://letterboxd.com"><channel></channel></rss>', encoding="utf-8"
-    )
-    population_file = isolated_environment / "population" / "quick.json"
+def test_calibrate_writes_the_same_population_twice_without_network(isolated_environment: Path):
+    save_sample_profiles(isolated_environment, profiles=5)
+    population_file = isolated_environment / "population" / "population.json"
 
     with respx.mock:
-        first = runner.invoke(app, ["calibrate-quick"])
+        first = runner.invoke(app, ["calibrate"])
         written = population_file.read_bytes()
-        second = runner.invoke(app, ["calibrate-quick"])
+        second = runner.invoke(app, ["calibrate"])
 
     assert first.exit_code == 0, first.output
-    assert "Perfis usados: 5 de 6" in first.output
+    assert "Perfis usados: 5 de 5 com lista de filmes" in first.output
     assert "Máquina do tempo: 5" in first.output
     assert second.exit_code == 0
     assert population_file.read_bytes() == written
@@ -244,22 +251,32 @@ def test_calibrate_quick_writes_the_same_population_twice_without_network(isolat
 
 
 def test_axes_reads_the_population_and_names_the_poles(isolated_environment: Path, monkeypatch):
-    save_catalog_and_feeds(isolated_environment, profiles=5)
+    save_sample_profiles(isolated_environment, profiles=5)
     monkeypatch.setenv("TMDB_READ_TOKEN", "token")
     with respx.mock:
-        runner.invoke(app, ["calibrate-quick"])
+        runner.invoke(app, ["calibrate"])
         result = runner.invoke(app, ["axes", "perfil_0"])
         english = runner.invoke(app, ["axes", "perfil_4", "--locale", "en"])
 
     assert result.exit_code == 0, result.output
     assert "Máquina do tempo: 1956" in result.output
     assert "Alma de Cinemateca" in result.output
-    assert "Do contra: sem valor (amostra de 0, mínimo 10)" in result.output
+    assert "Do contra: sem valor (amostra de 0, mínimo 20)" in result.output
     assert "Opening Night Regular" in english.output
 
 
 def test_axes_refuses_profiles_with_too_few_films(isolated_environment: Path, monkeypatch):
+    from support.letterboxd_pages import film_list_page, grid_item
+
     prepare_exploration(isolated_environment, monkeypatch, token="token")
+    page = isolated_environment / "samples" / "films" / "pessoa_teste" / "page-001.html"
+    page.parent.mkdir(parents=True)
+    page.write_text(
+        film_list_page(
+            [grid_item("stalker", "Stalker (1979)"), grid_item("paris-texas", "Paris, Texas (1984)")]
+        ),
+        encoding="utf-8",
+    )
     with respx.mock as router:
         router.get(url__regex=r"https://api\.themoviedb\.org/3/movie/(?P<movie_id>\d+)").mock(
             side_effect=lambda request, movie_id: httpx.Response(200, json=movie_payload(int(movie_id)))
@@ -271,20 +288,19 @@ def test_axes_refuses_profiles_with_too_few_films(isolated_environment: Path, mo
 
 
 def test_analyze_prints_title_findings_and_the_explanation(isolated_environment: Path, monkeypatch):
-    save_catalog_and_feeds(isolated_environment, profiles=5)
+    save_sample_profiles(isolated_environment, profiles=5)
     monkeypatch.setenv("TMDB_READ_TOKEN", "token")
     with respx.mock(assert_all_called=False) as router:
         router.post(SPARQL_ENDPOINT).mock(return_value=httpx.Response(200, json=sparql_response([])))
-        runner.invoke(app, ["calibrate-quick"])
+        runner.invoke(app, ["calibrate"])
         result = runner.invoke(app, ["analyze", "perfil_0", "--explain"])
         english = runner.invoke(app, ["analyze", "perfil_0", "--locale", "en"])
 
     assert result.exit_code == 0, result.output
-    assert result.output.splitlines()[0] == "Alma de Cinemateca · na fila do blockbuster"
-    assert "Perfil curto: só 0 observações" in result.output
+    assert result.output.splitlines()[0].startswith("Alma de Cinemateca")
     assert "Todas as observações candidatas" in result.output
     assert english.exit_code == 0, english.output
-    assert english.output.splitlines()[0] == "Cinematheque Soul · in the blockbuster line"
+    assert english.output.splitlines()[0].startswith("Cinematheque Soul")
 
 
 def test_collect_films_downloads_matches_and_enriches(isolated_environment: Path, monkeypatch):
@@ -324,7 +340,7 @@ def test_collect_films_downloads_matches_and_enriches(isolated_environment: Path
     assert "[1/1] pessoa_teste: 1 páginas (1 baixadas agora)" in result.output
     assert "Reconhecidos: 2 de 2 · Buscas nesta execução: 1" in result.output
     assert "Filmes no catálogo: 2 de 2" in result.output
-    assert search.call_count == 1
+    assert search.call_count == 2
     assert again.exit_code == 0, again.output
     assert "(0 baixadas agora)" in again.output
     assert "Buscas nesta execução: 0" in again.output

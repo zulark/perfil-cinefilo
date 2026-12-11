@@ -16,7 +16,6 @@ from perfil_cinefilo.analysis.population import (
 from perfil_cinefilo.analysis.scoring import score_finding, select_findings
 from perfil_cinefilo.analysis.title import choose_title
 from perfil_cinefilo.domain.finding import Finding, Intensity, ScoredFinding, Theme
-from perfil_cinefilo.domain.library import Mode
 from perfil_cinefilo.domain.locale import Locale
 from perfil_cinefilo.texts.findings import render_finding
 from perfil_cinefilo.texts.messages import load_messages
@@ -87,33 +86,32 @@ def test_rn57_selection_limits(items: list[tuple[str, Theme, float, bool]]):
 def test_rn42_title_and_complement_from_different_axes():
     readings = [reading("era", 0.05), reading("patience", 0.9), reading("adrenaline", 0.5)]
 
-    title = choose_title(readings, CONFIG.title, Mode.QUICK)
+    title = choose_title(readings, CONFIG.title)
 
     assert title.main is not None and title.main.axis == "era" and title.main.pole is Pole.LOW
     assert title.complement is not None and title.complement.axis == "patience"
 
 
-def test_rn40a_correlated_axes_never_pair_and_rn44a_loyalty_stays_out_in_quick_mode():
+def test_rn40a_correlated_axes_never_pair_and_rn44a_excluded_axes_stay_out_of_the_title():
     readings = [
         reading("adrenaline", 0.99),
         reading("tenderness", 0.02),
         reading("loyalty", 0.995),
         reading("era", 0.8),
     ]
+    settings = replace(CONFIG.title, excluded_axes=frozenset({"loyalty"}))
 
-    title = choose_title(readings, CONFIG.title, Mode.QUICK)
-    complete = choose_title(readings, CONFIG.title, Mode.COMPLETE)
+    title = choose_title(readings, settings)
+    with_loyalty = choose_title(readings, replace(settings, excluded_axes=frozenset()))
 
     assert title.main is not None and title.main.axis == "adrenaline"
     assert title.complement is not None and title.complement.axis == "era"
-    assert complete.main is not None and complete.main.axis == "loyalty"
+    assert with_loyalty.main is not None and with_loyalty.main.axis == "loyalty"
 
 
 def test_rn43_rn44_untitled_below_minimum_and_ties_follow_axis_order():
-    assert (
-        choose_title([reading("era", 0.6), reading("patience", 0.4)], CONFIG.title, Mode.QUICK).main is None
-    )
-    tied = choose_title([reading("era", 0.1), reading("contrarian", 0.9)], CONFIG.title, Mode.QUICK)
+    assert choose_title([reading("era", 0.6), reading("patience", 0.4)], CONFIG.title).main is None
+    tied = choose_title([reading("era", 0.1), reading("contrarian", 0.9)], CONFIG.title)
     assert tied.main is not None and tied.main.axis == "era"
 
 
@@ -124,8 +122,8 @@ def golden_library():
         for index in range(1, 11)
     ]
     films += [
-        film(20, release_date="1920-01-01", vote_count=8_000, vote_average=7.8, runtime=80),
-        film(21, release_date="2005-01-01", vote_count=90_000, vote_average=8.6, runtime=250),
+        film(20, release_date="1915-01-01", vote_count=8_000, vote_average=7.8, runtime=80),
+        film(21, release_date="2005-01-01", vote_count=90_000, vote_average=8.6, runtime=300),
     ]
     ratings = {index: 3.5 for index in range(1, 11)} | {20: 4.5, 21: 1.0}
     return library(films, ratings=ratings)
@@ -142,7 +140,7 @@ def test_golden_profile_is_stable():
         "oldest_film",
     ]
     assert render_finding(profile.selected[1].finding, messages) == (
-        "★ pra Stalker (Brasil), que o mundo avalia com 8,6. Alguém precisava ter coragem."
+        "★ pra Stalker (Brasil), um dos queridinhos do público. Alguém precisava ter coragem."
     )
     assert profile.short
     assert profile.population_version is None
@@ -154,8 +152,8 @@ def test_rn35_calibration_is_deterministic_and_reports_titles():
         for _ in range(3)
     ]
 
-    first = calibrate(libraries, CONFIG, Mode.QUICK)
-    second = calibrate(list(reversed(libraries)), CONFIG, Mode.QUICK)
+    first = calibrate(libraries, CONFIG)
+    second = calibrate(list(reversed(libraries)), CONFIG)
 
     assert population_to_mapping(first.population) == population_to_mapping(second.population)
     assert sum(first.titles.values()) == 4
@@ -164,4 +162,4 @@ def test_rn35_calibration_is_deterministic_and_reports_titles():
     }
     assert first.population.detectors["oldest_film"].fire_rate == 1.0
     assert first.population.detectors["silent_era"].fire_rate == 0.0
-    assert "highbrow_lowbrow" not in first.population.detectors
+    assert first.population.detectors["highbrow_lowbrow"].fire_rate == 0.0

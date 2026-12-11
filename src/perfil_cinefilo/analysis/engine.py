@@ -32,7 +32,7 @@ def run_detectors(
 def build_profile(library: Library, config: AnalysisConfig, population: Population | None) -> Profile:
     # Seção 7 da arquitetura: métricas, percentis, título, detectores, pontuação e seleção
     readings = tuple(read_axes(library, config, population))
-    title = choose_title(readings, config.title, library.mode)
+    title = choose_title(readings, config.title)
     candidates = tuple(
         score_findings(run_detectors(library, config), config.detectors, config.scoring, population)
     )

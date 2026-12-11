@@ -3,7 +3,7 @@ from typing import Any
 from perfil_cinefilo.analysis.config import AnalysisConfig
 from perfil_cinefilo.catalog.tmdb_payload import film_from_payload
 from perfil_cinefilo.domain.film import Film
-from perfil_cinefilo.domain.library import Library, Mode
+from perfil_cinefilo.domain.library import Library
 from perfil_cinefilo.settings import load_analysis_config
 from support.tmdb_payloads import movie_payload
 
@@ -22,10 +22,8 @@ def library(
     films: list[Film],
     ratings: dict[int, float] | None = None,
     liked: set[int] | None = None,
-    mode: Mode = Mode.QUICK,
 ) -> Library:
     return Library(
-        mode=mode,
         username="pessoa_teste",
         films={item.tmdb_id: item for item in films},
         ratings=ratings or {},

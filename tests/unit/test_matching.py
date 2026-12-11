@@ -30,16 +30,31 @@ def test_rn11_normalize_title():
     assert normalize_title("Fast & Furious") == normalize_title("Fast and Furious")
 
 
-def test_rn12_exact_title_and_year_win():
+def test_rn12_title_must_match_and_year_stays_within_one():
     results = [
         result(1, "Stalker", "1979-05-25", votes=2000),
-        result(2, "Stalker", "1980-01-01", votes=9000),
         result(3, "Stalker Returns", "1979-01-01", votes=50000),
     ]
 
     assert choose_match(results, "Stalker", 1979) == 1
-    assert choose_match(results, "Stalker", 1981) == 2
+    assert choose_match(results, "Stalker", 1980) == 1
     assert choose_match(results, "Stalker", 1990) is None
+
+
+def test_rn12_exact_year_wins_between_similar_films():
+    results = [result(1, "Stalker", "1979-05-25", votes=200), result(2, "Stalker", "1980-01-01", votes=300)]
+
+    assert choose_match(results, "Stalker", 1979) == 1
+
+
+def test_rn12_famous_film_from_the_next_year_beats_an_obscure_namesake():
+    # O Letterboxd usa o ano do festival; o TMDB, o do lançamento comercial
+    results = [
+        result(1, "Talk to Me", "2022-07-01", votes=3),
+        result(2, "Talk to Me", "2023-07-28", votes=4000),
+    ]
+
+    assert choose_match(results, "Talk to Me", 2022) == 2
 
 
 def test_rn12_original_title_also_counts():
@@ -86,7 +101,8 @@ def test_rn13_each_film_is_searched_once_and_cached():
     assert report.matched == {"stalker": 1398, "paris-texas": 655}
     assert report.unmatched == {"nada", "sem-ano"}
     assert report.searched == 3
-    assert requests_made == 4
+    # Duas buscas por filme (com ano e sem ano), mais uma por ano de lançamento se nada aparecer
+    assert requests_made == 5
     assert (again.matched, again.searched, requests_again) == (report.matched, 0, 0)
 
 

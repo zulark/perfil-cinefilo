@@ -8,7 +8,7 @@ from perfil_cinefilo.analysis.config import AnalysisConfig
 from perfil_cinefilo.analysis.detectors.registry import DETECTORS
 from perfil_cinefilo.analysis.engine import build_profile, run_detectors
 from perfil_cinefilo.analysis.population import Population, build_population
-from perfil_cinefilo.domain.library import Library, Mode
+from perfil_cinefilo.domain.library import Library
 
 UNTITLED = "untitled"
 
@@ -24,7 +24,7 @@ class CalibrationResult:
         return statistics.median(self.eligible_counts) if self.eligible_counts else 0.0
 
 
-def calibrate(libraries: Sequence[Library], config: AnalysisConfig, mode: Mode) -> CalibrationResult:
+def calibrate(libraries: Sequence[Library], config: AnalysisConfig) -> CalibrationResult:
     # RN-35: primeiro as métricas e as magnitudes, depois títulos e observações contra a população nova
     magnitudes: defaultdict[str, list[float]] = defaultdict(list)
     for library in libraries:
@@ -36,12 +36,10 @@ def calibrate(libraries: Sequence[Library], config: AnalysisConfig, mode: Mode) 
             )
         for detector, magnitude in strongest.items():
             magnitudes[detector].append(magnitude)
-    # Detector do modo que nunca disparou entra com taxa zero, para o relatório apontar (RN-58)
+    # Detector que nunca disparou entra com taxa zero, para o relatório apontar (RN-58)
     for detector in DETECTORS:
-        if mode in detector.modes:
-            magnitudes.setdefault(detector.identifier, [])
+        magnitudes.setdefault(detector.identifier, [])
     population = build_population(
-        mode,
         len(libraries),
         population_values(measure_axes(library, config) for library in libraries),
         magnitudes,

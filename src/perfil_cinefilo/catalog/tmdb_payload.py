@@ -33,7 +33,8 @@ def film_from_payload(payload: Payload) -> Film | None:
         release_year=_release_year(payload.get("release_date")),
         runtime=payload.get("runtime") or None,
         countries=_countries(payload),
-        genres=tuple(int(genre["id"]) for genre in payload.get("genres") or []),
+        # O TMDB às vezes repete um gênero; a ordem da primeira aparição é a que vale (RN-22)
+        genres=tuple(dict.fromkeys(int(genre["id"]) for genre in payload.get("genres") or [])),
         keywords=_named_entities((payload.get("keywords") or {}).get("keywords") or []),
         companies=_named_entities(payload.get("production_companies") or []),
         directors=crew[CreditRole.DIRECTOR],

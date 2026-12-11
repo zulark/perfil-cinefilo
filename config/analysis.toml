@@ -1,8 +1,8 @@
 # Pesos e limiares da análise. Valores (inicial) das regras de negócio, ajustados na calibração.
 
 [library]
-# RN-06: mínimo de filmes distintos reconhecidos por modo
-minimum_distinct_films = { quick = 10, complete = 50 }
+# RN-06: mínimo de filmes distintos reconhecidos
+minimum_distinct_films = 50
 
 [world_rating]
 # RN-24: a nota do mundo só vale com esse número de votos no TMDB
@@ -18,42 +18,42 @@ genres = [28, 27, 53, 878]
 [loyalty]
 director_minimum_films = 3
 
-# Seção 6: métrica de cada eixo e amostra mínima por modo
+# Seção 6: métrica de cada eixo e amostra mínima
 [axes.contrarian]
 metric = "rating_disagreement"
-minimum = { quick = 10, complete = 20 }
+minimum = 20
 
 [axes.era]
 metric = "median_release_year"
-minimum = { quick = 10, complete = 30 }
+minimum = 30
 
 [axes.patience]
 metric = "median_runtime"
-minimum = { quick = 10, complete = 30 }
+minimum = 30
 
 [axes.passport]
 metric = "non_english_share"
-minimum = { quick = 10, complete = 30 }
+minimum = 30
 
 [axes.tenderness]
 metric = "tender_share"
-minimum = { quick = 10, complete = 20 }
+minimum = 20
 
 [axes.adrenaline]
 metric = "adrenaline_share"
-minimum = { quick = 10, complete = 30 }
+minimum = 30
 
 [axes.obscurity]
 metric = "median_log_votes"
-minimum = { quick = 10, complete = 30 }
+minimum = 30
 
 [axes.severity]
 metric = "mean_rating"
-minimum = { quick = 10, complete = 20 }
+minimum = 20
 
 [axes.loyalty]
 metric = "director_loyalty_share"
-minimum = { quick = 20, complete = 50 }
+minimum = 50
 
 # Movimento deduzido pelo diretor: só vale para filmes do período e do país do movimento
 [movements]
@@ -69,8 +69,10 @@ exclude_recent_years = 2
 # RN-42 a RN-44a
 [title]
 minimum_strength = 0.30
-excluded_pairs = [["adrenaline", "tenderness"]]
-quick_excluded_axes = ["loyalty"]
+# RN-40a: pares com |rho| >= 0,6 na população (listas completas, 154 perfis)
+excluded_pairs = [["adrenaline", "tenderness"], ["passport", "tenderness"], ["passport", "obscurity"]]
+# Fidelidade mede mais o tamanho da biblioteca (rho 0,68 com o número de filmes) que o gosto
+excluded_axes = ["loyalty"]
 
 # RN-53 a RN-59
 [scoring]
@@ -94,77 +96,82 @@ awards = [
 world_rating = 8.0
 maximum_votes = 50000
 
-# Detectores do primeiro lote (RN-58a): limiares absolutos, por modo quando diferem
+# Detectores do primeiro lote (RN-58a): limiares absolutos, medidos na calibração com as listas
+# completas (154 perfis, mediana de ~1.000 filmes), mirando cerca de 30% de disparo.
+# Amplitude (países, idiomas, movimentos) é dividida pela raiz do número de longas; abaixo de
+# minimum_films a amostra de calibração não cobre e o detector não roda
 [detectors.director_never_disappoints]
 k = 3
 provisional_surprise = 0.85
-minimum_films = { quick = 3, complete = 5 }
+minimum_films = 8
 minimum_rating = 4.0
 
 [detectors.director_grudge]
 k = 3
 provisional_surprise = 0.85
-minimum_films = { quick = 3, complete = 4 }
+minimum_films = 5
 maximum_average = 2.5
 
 [detectors.women_directors]
 provisional_surprise = 0.80
-minimum_share = 0.25
-minimum_films = { quick = 10, complete = 30 }
-
-# Limiares medidos na primeira calibração rápida (149 perfis), mirando cerca de 30% de disparo
-[detectors.deepest_cut]
-provisional_surprise = 0.75
-maximum_votes = 10
+minimum_share = 0.105
+minimum_films = 30
 
 [detectors.hidden_treasure]
 provisional_surprise = 0.80
 minimum_rating = 4.5
 maximum_votes = 50
+minimum_films = 2
+minimum_share = 0.014
 
 [detectors.obscure_share]
 provisional_surprise = 0.80
 maximum_votes = 1000
-minimum_share = 0.55
-minimum_films = { quick = 10, complete = 30 }
+minimum_share = 0.35
+minimum_films = 30
 
 [detectors.personal_canon]
 provisional_surprise = 0.80
 minimum_votes = 200
-minimum_difference = 3.0
+minimum_difference = 4.2
 
 [detectors.personal_heresy]
 provisional_surprise = 0.85
 minimum_world_rating = 7.8
 minimum_votes = 5000
-minimum_difference = 3.0
+minimum_difference = 6.0
 
 [detectors.country_count]
 provisional_surprise = 0.75
-minimum_countries = { quick = 13, complete = 30 }
+minimum_films = 300
+minimum_breadth = 1.34
 
 [detectors.language_count]
 provisional_surprise = 0.75
-minimum_languages = { quick = 8, complete = 20 }
+minimum_films = 300
+minimum_breadth = 0.80
 
 [detectors.oldest_film]
 provisional_surprise = 0.80
-before_year = 1940
+before_year = 1920
 
 [detectors.silent_era]
 provisional_surprise = 0.85
 before_year = 1929
-minimum_films = { quick = 2, complete = 5 }
+minimum_films = 3
+minimum_share = 0.005
 
 [detectors.longest_film]
 provisional_surprise = 0.85
-minimum_runtime = 200
+minimum_runtime = 288
 
 [detectors.movement_passport]
 k = 1
 provisional_surprise = 0.80
-minimum_movements = { quick = 2, complete = 3 }
-minimum_films_each = { quick = 1, complete = 3 }
+minimum_films = 300
+minimum_films_each = 3
+minimum_movements = 2
+minimum_breadth = 0.136
 
 [detectors.highbrow_lowbrow]
 k = 2

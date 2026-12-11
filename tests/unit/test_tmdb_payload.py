@@ -105,3 +105,14 @@ def test_actor_with_two_characters_appears_once_in_the_cast():
 
     assert film is not None
     assert [person.name for person in film.cast] == ["Atriz Dupla", "Outro Ator"]
+
+
+def test_repeated_genres_are_kept_once_in_their_first_position():
+    payload = movie_payload(
+        1398, genres=[{"id": 18, "name": "Drama"}, {"id": 878, "name": "Sci-Fi"}, {"id": 18, "name": "Drama"}]
+    )
+
+    film = film_from_payload(payload)
+
+    assert film is not None
+    assert film.genres == (18, 878)

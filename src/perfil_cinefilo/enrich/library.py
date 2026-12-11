@@ -23,7 +23,6 @@ def build_library(raw: RawLibrary, films: Mapping[int, Film]) -> Library:
         if viewing.film.tmdb_id is not None and viewing.film.tmdb_id in known
     )
     return Library(
-        mode=raw.mode,
         username=raw.username,
         films=known,
         ratings=ratings,

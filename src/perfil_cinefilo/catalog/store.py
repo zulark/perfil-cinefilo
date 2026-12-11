@@ -237,6 +237,11 @@ class CatalogStore:
                 matches[slug] = tmdb_id
         return matches
 
+    def forget_film_matches(self) -> None:
+        # Para refazer o casamento depois de mudar a regra; os pares do RSS voltam na próxima rodada
+        with self._connection as connection:
+            connection.execute("DELETE FROM letterboxd_film")
+
     def save_film_match(self, slug: str, tmdb_id: int | None, checked_at: datetime) -> None:
         self.save_film_matches({slug: tmdb_id}, checked_at)
 

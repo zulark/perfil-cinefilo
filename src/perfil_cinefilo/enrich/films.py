@@ -1,4 +1,5 @@
 import asyncio
+import sqlite3
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -105,7 +106,11 @@ async def _fetch_missing(
         if film is None:
             store.mark_unavailable(movie_id, ADULT, clock())
         else:
-            store.save_film(film, clock())
+            try:
+                store.save_film(film, clock())
+            except sqlite3.IntegrityError:
+                # Dado inesperado em um filme não pode derrubar a rodada; ele fica para a próxima
+                failed.add(movie_id)
 
     try:
         async with asyncio.TaskGroup() as group:

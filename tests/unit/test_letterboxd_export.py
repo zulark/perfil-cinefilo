@@ -3,7 +3,6 @@ from datetime import date
 import pytest
 
 from perfil_cinefilo.domain.errors import ErrorCode, InputError
-from perfil_cinefilo.domain.library import Mode
 from perfil_cinefilo.ingest.letterboxd_export import ExportLimits, read_export
 from support.letterboxd_export_builder import (
     FILM_HEADER,
@@ -34,7 +33,6 @@ def expect_error(archive: bytes, code: ErrorCode, limits: ExportLimits = GENEROU
 def test_reads_every_section_of_the_sample_export():
     library = read(sample_archive())
 
-    assert library.mode is Mode.COMPLETE
     assert library.username == "pessoa_teste"
     assert len(library.watched) == 6
     assert len(library.ratings) == 4

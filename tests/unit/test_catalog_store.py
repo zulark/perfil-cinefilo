@@ -113,3 +113,14 @@ def test_director_movements_reach_the_films_they_directed():
 
     assert store.films([1398])[1398].director_movements == (movement,)
     assert store.directors_unchecked([100, 101, 102]) == {102}
+
+
+def test_film_matches_round_trip_and_can_be_forgotten():
+    from datetime import UTC, datetime
+
+    store = CatalogStore.in_memory()
+    store.save_film_matches({"stalker": 1398, "nada": None}, datetime(2026, 12, 10, tzinfo=UTC))
+
+    assert store.film_matches(["stalker", "nada", "outro"]) == {"stalker": 1398, "nada": None}
+    store.forget_film_matches()
+    assert store.film_matches(["stalker"]) == {}

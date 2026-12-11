@@ -43,11 +43,11 @@ class AxisReading:
 
 
 def measure_axes(library: Library, config: AnalysisConfig) -> dict[str, Measurement]:
-    # RN-30: abaixo da amostra mínima do modo, o eixo fica sem valor
+    # RN-30: abaixo da amostra mínima, o eixo fica sem valor
     measurements: dict[str, Measurement] = {}
     for definition in config.axes:
         measurement = METRICS[definition.metric](library, config)
-        if measurement.sample_size < definition.minimum[library.mode]:
+        if measurement.sample_size < definition.minimum:
             measurement = Measurement(None, measurement.sample_size)
         measurements[definition.metric] = measurement
     return measurements
@@ -75,7 +75,7 @@ def read_axes(library: Library, config: AnalysisConfig, population: Population |
                 axis=definition.axis,
                 metric=definition.metric,
                 measurement=measurement,
-                minimum=definition.minimum[library.mode],
+                minimum=definition.minimum,
                 percentile=percentile,
                 absence=absence,
                 tied_with_median=tied_with_median,

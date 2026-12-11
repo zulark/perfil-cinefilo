@@ -8,7 +8,6 @@ from pathlib import PurePosixPath
 from perfil_cinefilo.domain.errors import ErrorCode, InputError
 from perfil_cinefilo.domain.library import (
     FilmReference,
-    Mode,
     RawLibrary,
     RawRating,
     RawReview,
@@ -61,7 +60,6 @@ def read_export(archive: bytes, limits: ExportLimits) -> RawLibrary:
     favorites, unresolved_favorites = _resolve_favorites(favorite_uris, watched)
 
     return RawLibrary(
-        mode=Mode.COMPLETE,
         username=username,
         watched=watched,
         ratings=tuple(

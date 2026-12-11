@@ -1,14 +1,8 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
-from enum import StrEnum
 
 from perfil_cinefilo.domain.film import Film
-
-
-class Mode(StrEnum):
-    QUICK = "quick"
-    COMPLETE = "complete"
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,7 +45,6 @@ class RawReview:
 
 @dataclass(frozen=True, slots=True)
 class RawLibrary:
-    mode: Mode
     username: str | None
     watched: tuple[FilmReference, ...]
     ratings: tuple[RawRating, ...]
@@ -78,7 +71,6 @@ class Viewing:
 @dataclass(frozen=True, slots=True)
 class Library:
     # Biblioteca já casada com o catálogo: só filmes reconhecidos, um registro por filme distinto (RN-20)
-    mode: Mode
     username: str | None
     films: Mapping[int, Film]
     ratings: Mapping[int, float]

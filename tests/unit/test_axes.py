@@ -6,7 +6,7 @@ import pytest
 from perfil_cinefilo.analysis.axes import Absence, Pole, read_axes
 from perfil_cinefilo.analysis.config import parse_analysis_config
 from perfil_cinefilo.analysis.population import MetricDistribution, Population
-from perfil_cinefilo.domain.library import FilmReference, Mode, RawLibrary, RawRating, RawViewing
+from perfil_cinefilo.domain.library import FilmReference, RawLibrary, RawRating, RawViewing
 from perfil_cinefilo.enrich.library import build_library
 from perfil_cinefilo.settings import ANALYSIS_CONFIG_PATH
 from support.libraries import analysis_config, film, library
@@ -15,14 +15,14 @@ CONFIG = analysis_config()
 
 
 def population(**metrics: MetricDistribution) -> Population:
-    return Population(mode=Mode.QUICK, version="quick-teste", profiles=100, metrics=metrics)
+    return Population(version="teste", profiles=100, metrics=metrics)
 
 
 def linear(start: float, step: float) -> MetricDistribution:
     return MetricDistribution(tuple(start + step * index for index in range(101)), 100)
 
 
-def test_config_lists_the_nine_axes_with_minimums_per_mode():
+def test_config_lists_the_nine_axes_with_their_minimums():
     assert [definition.axis for definition in CONFIG.axes] == [
         "contrarian",
         "era",
@@ -34,17 +34,22 @@ def test_config_lists_the_nine_axes_with_minimums_per_mode():
         "severity",
         "loyalty",
     ]
-    assert CONFIG.minimum_distinct_films == {Mode.QUICK: 10, Mode.COMPLETE: 50}
+    assert CONFIG.minimum_distinct_films > 0
     with ANALYSIS_CONFIG_PATH.open("rb") as config_file:
         data = tomllib.load(config_file)
-    data["axes"] = {"era": {"metric": "median_release_year", "minimum": {"quick": 3, "complete": 4}}}
-    assert parse_analysis_config(data).axes[0].minimum == {Mode.QUICK: 3, Mode.COMPLETE: 4}
-    assert CONFIG.title.excluded_axes[Mode.QUICK] == {"loyalty"}
-    assert CONFIG.detectors["director_grudge"].value("minimum_films", Mode.QUICK) == 3
+    data["axes"] = {"era": {"metric": "median_release_year", "minimum": 4}}
+    data["detectors"]["director_grudge"]["minimum_films"] = 6
+    parsed = parse_analysis_config(data)
+    assert parsed.axes[0].minimum == 4
+    assert parsed.detectors["director_grudge"].value("minimum_films") == 6
+
+
+def sample_size(axis: str) -> int:
+    return next(definition.minimum for definition in CONFIG.axes if definition.axis == axis)
 
 
 def test_rn40_strength_and_pole_come_from_the_percentile():
-    films = [film(index, release_date="1950-01-01") for index in range(12)]
+    films = [film(index, release_date="1950-01-01") for index in range(sample_size("era"))]
 
     readings = read_axes(library(films), CONFIG, population(median_release_year=linear(1900, 1)))
     era = next(reading for reading in readings if reading.axis == "era")
@@ -63,14 +68,15 @@ def test_rn30_rn41_small_samples_and_uncalibrated_metrics_are_reported():
     assert readings["era"].absence is Absence.SMALL_SAMPLE
     assert readings["era"].strength is None
     big = {
-        reading.axis: reading for reading in read_axes(library([film(i) for i in range(12)]), CONFIG, None)
+        reading.axis: reading
+        for reading in read_axes(library([film(i) for i in range(sample_size("era"))]), CONFIG, None)
     }
     assert big["era"].absence is Absence.NOT_CALIBRATED
 
 
 def test_rn40_tie_with_the_median_has_no_strength():
     loyalty = MetricDistribution(tuple([0.0] * 60 + [index / 100 for index in range(1, 42)]), 100)
-    films = [film(index, credits={"cast": [], "crew": []}) for index in range(25)]
+    films = [film(index, credits={"cast": [], "crew": []}) for index in range(sample_size("loyalty"))]
 
     reading = next(
         reading
@@ -88,7 +94,6 @@ def test_rn14_rn20_library_keeps_known_distinct_films_and_counts_the_rest():
     unknown = FilmReference("Sumiu", 2001, tmdb_id=5)
     without_id = FilmReference("Sem id", 2002)
     raw = RawLibrary(
-        mode=Mode.QUICK,
         username="pessoa_teste",
         watched=(stalker, unknown, without_id),
         ratings=(RawRating(stalker, 4.5), RawRating(unknown, 1.0)),

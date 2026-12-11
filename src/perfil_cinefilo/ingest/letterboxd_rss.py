@@ -8,7 +8,6 @@ from defusedxml.ElementTree import fromstring
 from perfil_cinefilo.domain.errors import ErrorCode, InputError
 from perfil_cinefilo.domain.library import (
     FilmReference,
-    Mode,
     RawLibrary,
     RawRating,
     RawViewing,
@@ -61,7 +60,6 @@ def parse_rss(feed: bytes, username: str) -> RawLibrary:
             latest_ratings[_tmdb_id(viewing.film)] = RawRating(film=viewing.film, rating=viewing.rating)
 
     return RawLibrary(
-        mode=Mode.QUICK,
         username=username,
         watched=tuple(sorted(films.values(), key=FilmReference.sort_key)),
         ratings=tuple(sorted(latest_ratings.values(), key=lambda rating: rating.film.sort_key())),

@@ -25,16 +25,23 @@ from perfil_cinefilo.cli.reports import (
     profile_report,
 )
 from perfil_cinefilo.domain.errors import ErrorCode, InputError
-from perfil_cinefilo.domain.library import Library, Mode, RawLibrary
+from perfil_cinefilo.domain.library import Library, RawLibrary
 from perfil_cinefilo.enrich.films import FilmLoadReport, load_films
 from perfil_cinefilo.enrich.library import build_library
 from perfil_cinefilo.enrich.matching import MatchReport, MatchRequest, match_films
 from perfil_cinefilo.ingest.feed_collector import append_usernames, collect_feeds, feed_path, read_usernames
 from perfil_cinefilo.ingest.letterboxd_export import read_export
-from perfil_cinefilo.ingest.letterboxd_films import Throttle, download_film_list, read_film_list
+from perfil_cinefilo.ingest.letterboxd_films import (
+    Throttle,
+    download_film_list,
+    film_list_library,
+    forget_film_list,
+    read_film_list,
+)
 from perfil_cinefilo.ingest.letterboxd_members import fetch_followers
 from perfil_cinefilo.ingest.letterboxd_rss import feed_film_slugs, parse_rss, read_rss
 from perfil_cinefilo.settings import Settings, load_settings
+from perfil_cinefilo.texts.formatting import format_decimal
 from perfil_cinefilo.texts.locale_resolution import resolve_locale
 from perfil_cinefilo.texts.messages import Messages, load_messages
 from perfil_cinefilo.tmdb.client import TmdbAuthenticationError, TmdbClient
@@ -229,11 +236,21 @@ def collect_films(
         bool, typer.Option("--skip-download", help="Só casa e enriquece o que já foi baixado")
     ] = False,
     skip_wikidata: Annotated[bool, typer.Option("--skip-wikidata")] = False,
+    rematch: Annotated[
+        bool,
+        typer.Option("--rematch", help="Refaz a busca de todos os filmes no TMDB (depois de mudar a regra)"),
+    ] = False,
 ) -> None:
     messages = load_messages(resolve_locale(locale))
     settings = load_settings()
     if not settings.tmdb.read_token:
         _fail(messages.render("cli.tokens.tmdb_missing"))
+    if rematch:
+        store = CatalogStore.open(settings.catalog_path)
+        try:
+            store.forget_film_matches()
+        finally:
+            store.close()
     if usernames:
         names = [name.lower() for name in usernames]
     else:
@@ -245,6 +262,7 @@ def collect_films(
     if not skip_download:
         _download_film_lists(names, directory, settings, messages)
 
+    typer.echo(messages.render("cli.films.reading"))
     requests: dict[str, MatchRequest] = {}
     for username in names:
         for entry in read_film_list(directory, username):
@@ -288,13 +306,27 @@ def collect_films(
 def _download_film_lists(names: list[str], directory: Path, settings: Settings, messages: Messages) -> None:
     throttle = Throttle(settings.collector_delay_seconds)
     unavailable_in_a_row = 0
+    typer.echo(
+        messages.render(
+            "cli.films.downloading",
+            profiles=len(names),
+            delay=format_decimal(settings.collector_delay_seconds, messages.locale),
+        )
+    )
     with _letterboxd_client(settings) as client:
         for index, username in enumerate(names, start=1):
+            prefix = f"[{index}/{len(names)}] {username}"
+
+            def show_page(page_number: int, prefix: str = prefix) -> None:
+                # Reescreve a mesma linha a cada página, para o terminal não ficar mudo num perfil grande
+                _rewrite_line(messages.render("cli.films.page", prefix=prefix, page=page_number))
+
             try:
                 download = download_film_list(
-                    username, directory, client, throttle, settings.collector_max_film_pages
+                    username, directory, client, throttle, settings.collector_max_film_pages, show_page
                 )
             except InputError as error:
+                _rewrite_line("")
                 typer.echo(
                     messages.render(
                         "cli.films.profile_failed",
@@ -312,6 +344,7 @@ def _download_film_lists(names: list[str], directory: Path, settings: Settings, 
                     return
                 continue
             unavailable_in_a_row = 0
+            _rewrite_line("")
             typer.echo(
                 messages.render(
                     "cli.films.profile",
@@ -350,6 +383,15 @@ async def _match_films(
         store.close()
 
 
+def _rewrite_line(text: str) -> None:
+    # Só num terminal: em arquivo de log ou teste, a linha reescrita vira ruído
+    if not sys.stdout.isatty():
+        return
+    typer.echo(f"\r{text:<79}", nl=False)
+    if not text:
+        typer.echo("\r", nl=False)
+
+
 def _progress_printer(messages: Messages) -> Callable[[int, int], None]:
     def report(done: int, total: int) -> None:
         if done % PROGRESS_EVERY == 0 or done == total:
@@ -358,30 +400,39 @@ def _progress_printer(messages: Messages) -> Callable[[int, int], None]:
     return report
 
 
-@app.command("calibrate-quick", help="Recalcula a população do modo rápido com os feeds e o catálogo locais.")
-def calibrate_quick(locale: LocaleOption = "pt-BR") -> None:
+@app.command(
+    "calibrate",
+    help="Recalcula a população com as listas de filmes e os feeds da amostra, usando só o catálogo local.",
+)
+def calibrate_command(locale: LocaleOption = "pt-BR") -> None:
     messages = load_messages(resolve_locale(locale))
     settings = load_settings()
     config = settings.analysis
-    minimum = config.minimum_distinct_films[Mode.QUICK]
-    feeds = sorted((settings.samples_directory / "rss").glob("*.xml"))
-    libraries: list[Library] = []
+    minimum = config.minimum_distinct_films
+    path = settings.samples_directory / "usernames.txt"
+    if not path.is_file():
+        _fail(messages.render("cli.collect.usernames_missing", path=path))
+    names = read_usernames(path)
+    lists = {name: read_film_list(settings.samples_directory / "films", name) for name in names}
+    lists = {name: entries for name, entries in lists.items() if entries}
     store = CatalogStore.open(settings.catalog_path)
     try:
-        for feed in feeds:
-            try:
-                raw = parse_rss(feed.read_bytes(), feed.stem)
-            except InputError:
-                continue
-            ids = [film.tmdb_id for film in raw.watched if film.tmdb_id is not None]
-            library = build_library(raw, store.films(ids))
-            if len(library.films) >= minimum:
-                libraries.append(library)
+        # Uma consulta para todos os perfis: a amostra inteira cabe na memória
+        matches = store.film_matches(entry.slug for entries in lists.values() for entry in entries)
+        raws = [
+            film_list_library(name, entries, _known_matches(matches), _cached_feed(name, settings))
+            for name, entries in lists.items()
+        ]
+        films = store.films(
+            {film.tmdb_id for raw in raws for film in raw.watched if film.tmdb_id is not None}
+        )
     finally:
         store.close()
-    result = calibrate(libraries, config, Mode.QUICK)
+    libraries = [build_library(raw, films) for raw in raws]
+    libraries = [library for library in libraries if len(library.films) >= minimum]
+    result = calibrate(libraries, config)
     population = result.population
-    destination = settings.population_directory / f"{Mode.QUICK.value}.json"
+    destination = _population_path(settings)
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(
         json.dumps(population_to_mapping(population), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -390,8 +441,8 @@ def calibrate_quick(locale: LocaleOption = "pt-BR") -> None:
         messages.render(
             "cli.calibrate.summary",
             used=len(libraries),
-            feeds=len(feeds),
-            skipped=len(feeds) - len(libraries),
+            listed=len(lists),
+            skipped=len(lists) - len(libraries),
             minimum=minimum,
         )
     )
@@ -399,68 +450,123 @@ def calibrate_quick(locale: LocaleOption = "pt-BR") -> None:
     typer.echo(calibration_report(result, config, messages))
 
 
-@app.command(
-    "axes", help="Mostra os nove eixos de um perfil público comparados com a população do modo rápido."
-)
-def axes(username: str, locale: LocaleOption = "pt-BR") -> None:
+RefreshOption = Annotated[
+    bool, typer.Option("--refresh", help="Baixa a lista de filmes de novo, mesmo que já esteja salva")
+]
+
+
+@app.command("axes", help="Mostra os nove eixos de um perfil público comparados com a população.")
+def axes(username: str, locale: LocaleOption = "pt-BR", refresh: RefreshOption = False) -> None:
     messages = load_messages(resolve_locale(locale))
     settings = load_settings()
-    library = _enriched_library(username, settings, messages, with_wikidata=False)
-    population = _load_population(settings, library.mode)
+    library = _enriched_library(username, settings, messages, with_wikidata=False, refresh=refresh)
+    population = _load_population(settings)
     readings = read_axes(library, settings.analysis, population)
     typer.echo(axes_report(library.username or username, readings, population, messages))
 
 
-@app.command("analyze", help="Gera o perfil de um usuário do Letterboxd pelo RSS público.")
+@app.command(
+    "analyze", help="Gera o perfil de um usuário do Letterboxd pela lista pública de filmes e pelo RSS."
+)
 def analyze(
     username: str,
     locale: LocaleOption = "pt-BR",
     explain: Annotated[
         bool, typer.Option("--explain", help="Mostra todas as observações candidatas")
     ] = False,
+    refresh: RefreshOption = False,
 ) -> None:
     messages = load_messages(resolve_locale(locale))
     settings = load_settings()
-    library = _enriched_library(username, settings, messages)
-    profile = build_profile(library, settings.analysis, _load_population(settings, library.mode))
+    library = _enriched_library(username, settings, messages, refresh=refresh)
+    profile = build_profile(library, settings.analysis, _load_population(settings))
     typer.echo(profile_report(profile, messages, explain))
 
 
 def _enriched_library(
-    username: str, settings: Settings, messages: Messages, with_wikidata: bool = True
+    username: str, settings: Settings, messages: Messages, with_wikidata: bool = True, refresh: bool = False
 ) -> Library:
     if not settings.tmdb.read_token:
         _fail(messages.render("cli.tokens.tmdb_missing"))
-    raw = _library_from_rss(username, settings, messages)
-    movie_ids = [film.tmdb_id for film in raw.watched if film.tmdb_id is not None]
+    username = username.lower()
+    directory = settings.samples_directory / "films"
+    if refresh:
+        forget_film_list(directory, username)
     try:
+        with _letterboxd_client(settings) as client:
+            download_film_list(
+                username,
+                directory,
+                client,
+                Throttle(settings.collector_delay_seconds),
+                settings.collector_max_film_pages,
+                lambda page: _rewrite_line(messages.render("cli.films.page", prefix=username, page=page)),
+            )
+    except InputError as error:
+        _rewrite_line("")
+        _fail(messages.render_error(error))
+    _rewrite_line("")
+    entries = read_film_list(directory, username)
+    requests = [MatchRequest(entry.slug, entry.title, entry.year) for entry in entries]
+    try:
+        match_report = asyncio.run(_match_films(requests, settings, lambda done, total: None))
+        raw = film_list_library(username, entries, match_report.matched, _feed(username, settings))
+        movie_ids = [film.tmdb_id for film in raw.watched if film.tmdb_id is not None]
         report, _ = asyncio.run(_load_films(movie_ids, settings, skip_wikidata=not with_wikidata))
     except TmdbAuthenticationError:
         _fail(messages.render("cli.tokens.tmdb_invalid"))
     library = build_library(raw, report.films)
-    minimum = settings.analysis.minimum_distinct_films[library.mode]
+    minimum = settings.analysis.minimum_distinct_films
     if len(library.films) < minimum:
         _fail(messages.render("cli.axes.too_few_films", count=len(library.films), minimum=minimum))
     return library
 
 
-def _load_population(settings: Settings, mode: Mode) -> Population | None:
-    population_file = settings.population_directory / f"{mode.value}.json"
+def _population_path(settings: Settings) -> Path:
+    return settings.population_directory / "population.json"
+
+
+def _load_population(settings: Settings) -> Population | None:
+    population_file = _population_path(settings)
     if not population_file.is_file():
         return None
     return population_from_mapping(json.loads(population_file.read_text(encoding="utf-8")))
 
 
+def _known_matches(matches: dict[str, int | None]) -> dict[str, int]:
+    return {slug: tmdb_id for slug, tmdb_id in matches.items() if tmdb_id is not None}
+
+
+def _cached_feed(username: str, settings: Settings) -> RawLibrary | None:
+    cached = feed_path(settings.samples_directory / "rss", username)
+    if not cached.is_file():
+        return None
+    try:
+        return parse_rss(cached.read_bytes(), username)
+    except InputError:
+        return None
+
+
 def _library_from_rss(username: str, settings: Settings, messages: Messages) -> RawLibrary:
     # Usa o feed já coletado, se houver, para não repetir requisições ao Letterboxd
-    cached_feed = feed_path(settings.samples_directory / "rss", username)
     try:
-        if cached_feed.is_file():
-            return parse_rss(cached_feed.read_bytes(), username)
+        if (cached := _cached_feed(username, settings)) is not None:
+            return cached
         with _letterboxd_client(settings) as client:
             return read_rss(username, client)
     except InputError as error:
         _fail(messages.render_error(error))
+
+
+def _feed(username: str, settings: Settings) -> RawLibrary | None:
+    # O RSS só traz datas e revisões: se falhar, a análise segue sem elas
+    if (cached := _cached_feed(username, settings)) is not None:
+        return cached
+    try:
+        with _letterboxd_client(settings) as client:
+            return read_rss(username, client)
+    except InputError:
+        return None
 
 
 async def _load_films(

@@ -6,8 +6,6 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
-from perfil_cinefilo.domain.library import Mode
-
 QUANTILE_COUNT = 101
 MINIMUM_POPULATION = 2
 
@@ -52,7 +50,6 @@ class DetectorDistribution:
 
 @dataclass(frozen=True, slots=True)
 class Population:
-    mode: Mode
     version: str
     profiles: int
     metrics: Mapping[str, MetricDistribution]
@@ -69,7 +66,6 @@ def distribution_of(values: Sequence[float]) -> MetricDistribution | None:
 
 
 def build_population(
-    mode: Mode,
     profiles: int,
     values: Mapping[str, Sequence[float]],
     detector_magnitudes: Mapping[str, Sequence[float]] | None = None,
@@ -90,15 +86,12 @@ def build_population(
     # A versão nasce do conteúdo: recalibrar com a mesma amostra dá a mesma versão (RN-35)
     content = {"metrics": _metrics_mapping(metrics), "detectors": _detectors_mapping(detectors)}
     digest = hashlib.sha256(json.dumps(content, sort_keys=True).encode("utf-8")).hexdigest()[:12]
-    return Population(
-        mode=mode, version=f"{mode.value}-{digest}", profiles=profiles, metrics=metrics, detectors=detectors
-    )
+    return Population(version=digest, profiles=profiles, metrics=metrics, detectors=detectors)
 
 
 def population_to_mapping(population: Population) -> dict[str, Any]:
     # Só agregados: nenhum usuário nem linha por perfil (RN-84)
     return {
-        "mode": population.mode.value,
         "version": population.version,
         "profiles": population.profiles,
         "metrics": _metrics_mapping(population.metrics),
@@ -108,7 +101,6 @@ def population_to_mapping(population: Population) -> dict[str, Any]:
 
 def population_from_mapping(data: Mapping[str, Any]) -> Population:
     return Population(
-        mode=Mode(data["mode"]),
         version=str(data["version"]),
         profiles=int(data["profiles"]),
         metrics={

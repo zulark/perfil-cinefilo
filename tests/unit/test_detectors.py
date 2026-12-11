@@ -1,3 +1,4 @@
+import math
 from dataclasses import replace
 from datetime import date
 
@@ -8,25 +9,29 @@ from perfil_cinefilo.analysis.detectors.registry import DETECTORS
 from perfil_cinefilo.analysis.scoring import score_finding
 from perfil_cinefilo.domain.film import DatedMovement, Film, WikidataEntity
 from perfil_cinefilo.domain.finding import Finding
-from perfil_cinefilo.domain.library import Library, Mode, Viewing
+from perfil_cinefilo.domain.library import Library, Viewing
+from perfil_cinefilo.domain.locale import Locale
+from perfil_cinefilo.texts.messages import load_messages
 from support.libraries import analysis_config, film
 from support.libraries import library as bare_library
 
+# Os casos de borda saem do analysis.toml: recalibrar muda os números, não os testes
 CONFIG = analysis_config()
 RECENT_VIEWING = (Viewing(1, date(2026, 6, 1), None, False),)
-
-
-def library(
-    films: list[Film],
-    ratings: dict[int, float] | None = None,
-    liked: set[int] | None = None,
-    mode: Mode = Mode.QUICK,
-) -> Library:
-    # Com um registro de 2026, o ano de referência (RN-58b) não depende dos filmes do teste
-    return replace(bare_library(films, ratings, liked, mode), viewings=RECENT_VIEWING)
-
-
 BY_ID = {detector.identifier: detector for detector in DETECTORS}
+
+
+def value(detector: str, name: str) -> float:
+    return CONFIG.detectors[detector].value(name)
+
+
+def count(detector: str, name: str) -> int:
+    return math.ceil(value(detector, name))
+
+
+def library(films: list[Film], ratings: dict[int, float] | None = None) -> Library:
+    # Com um registro de 2026, o ano de referência (RN-58b) não depende dos filmes do teste
+    return replace(bare_library(films, ratings), viewings=RECENT_VIEWING)
 
 
 def director(person_id: int, gender: int = 2) -> dict[str, object]:
@@ -48,32 +53,34 @@ def plain(movie_id: int, **overrides: object) -> Film:
     return film(movie_id, **(defaults | overrides))
 
 
-def base_films(count: int = 10) -> list[Film]:
-    return [plain(index) for index in range(1, count + 1)]
+def base_films(total: int = 10) -> list[Film]:
+    return [plain(index) for index in range(1, total + 1)]
+
+
+def codes(total: int) -> list[str]:
+    return [f"{chr(97 + index // 26)}{chr(97 + index % 26)}" for index in range(total)]
 
 
 def film_slot(finding: Finding, name: str) -> Film:
-    value = finding.slots[name]
-    assert isinstance(value, Film)
-    return value
+    slot = finding.slots[name]
+    assert isinstance(slot, Film)
+    return slot
 
 
-def run(name: str, subject: Library):
+def run(name: str, subject: Library) -> list[Finding]:
     return BY_ID[name].run(AnalysisContext(subject, CONFIG))
 
 
-def assert_eligible_confidence(name: str, subject: Library) -> None:
-    # RN-53: no limiar de disparo, a confiança já precisa passar de 0,50
+def assert_fires_with_eligible_confidence(name: str, subject: Library) -> Finding:
+    # RN-53: no limiar de disparo, a confiança já precisa passar da régua
     findings = run(name, subject)
     assert findings, f"{name} deveria disparar"
     scored = score_finding(findings[0], CONFIG.detectors[name], CONFIG.scoring, None)
     assert scored.confidence >= CONFIG.scoring.eligible_confidence
+    return findings[0]
 
 
 def test_every_detector_has_settings_and_texts():
-    from perfil_cinefilo.domain.locale import Locale
-    from perfil_cinefilo.texts.messages import load_messages
-
     for locale in Locale:
         entries = load_messages(locale).entries
         for detector in DETECTORS:
@@ -81,137 +88,220 @@ def test_every_detector_has_settings_and_texts():
             assert f"findings.{detector.identifier}" in entries
 
 
-def test_director_never_disappoints_fires_at_three_quick_films():
-    films = base_films() + [plain(100 + index, credits=director(7)) for index in range(3)]
-    ratings = {100: 4.0, 101: 4.5, 102: 5.0}
-    subject = library(films, ratings=ratings)
+def test_director_never_disappoints_needs_every_rating_above_the_bar():
+    name = "director_never_disappoints"
+    total, bar = count(name, "minimum_films"), value(name, "minimum_rating")
+    films = base_films() + [plain(100 + index, credits=director(7)) for index in range(total)]
+    ratings = {100 + index: bar for index in range(total)}
 
-    assert [finding.slots["count"] for finding in run("director_never_disappoints", subject)] == [3]
-    assert_eligible_confidence("director_never_disappoints", subject)
-    assert run("director_never_disappoints", library(films, ratings=ratings | {102: 3.5})) == []
-    assert run("director_never_disappoints", library(films, ratings={100: 4.0, 101: 4.5})) == []
+    finding = assert_fires_with_eligible_confidence(name, library(films, ratings))
+
+    assert finding.slots["count"] == total
+    assert run(name, library(films, ratings | {100: bar - 0.5})) == []
+    assert run(name, library(films, {key: rating for key, rating in ratings.items() if key != 100})) == []
 
 
 def test_director_grudge_needs_a_low_average():
-    films = base_films() + [plain(100 + index, credits=director(7)) for index in range(3)]
+    name = "director_grudge"
+    total, ceiling = count(name, "minimum_films"), value(name, "maximum_average")
+    films = base_films() + [plain(100 + index, credits=director(7)) for index in range(total)]
 
-    subject = library(films, ratings={100: 2.0, 101: 2.5, 102: 2.0})
+    finding = assert_fires_with_eligible_confidence(
+        name, library(films, {100 + index: ceiling for index in range(total)})
+    )
 
-    finding = run("director_grudge", subject)[0]
-    assert finding.magnitude == pytest.approx(3 * (3 - 13 / 6))
-    assert_eligible_confidence("director_grudge", subject)
-    assert run("director_grudge", library(films, ratings={100: 3.0, 101: 3.0, 102: 2.0})) == []
+    assert finding.magnitude == pytest.approx(total * (3 - ceiling))
+    assert run(name, library(films, {100 + index: ceiling + 0.5 for index in range(total)})) == []
 
 
 def test_women_directors_needs_share_and_sample():
-    films = base_films(7) + [plain(100 + index, credits=director(50 + index, gender=1)) for index in range(3)]
+    name = "women_directors"
+    total = count(name, "minimum_films")
+    women = math.ceil(value(name, "minimum_share") * total)
+    films = base_films(total - women) + [
+        plain(100 + index, credits=director(50 + index, gender=1)) for index in range(women)
+    ]
 
-    assert run("women_directors", library(films))[0].magnitude == pytest.approx(0.3)
-    assert_eligible_confidence("women_directors", library(films))
-    assert run("women_directors", library(films[:9])) == []
-    assert run("women_directors", library(base_films())) == []
+    finding = assert_fires_with_eligible_confidence(name, library(films))
 
-
-def test_rn41a_deepest_cut_ignores_recent_releases():
-    films = [*base_films(), plain(50, vote_count=4, release_date="1999-01-01")]
-    recent = [*base_films(), plain(50, vote_count=4, release_date="2026-01-01")]
-    assert run("deepest_cut", library(films))[0].slots["votes"] == 4
-    assert_eligible_confidence("deepest_cut", library(films))
-    assert run("deepest_cut", library(recent)) == []
-    assert run("deepest_cut", library(base_films())) == []
+    assert finding.magnitude == pytest.approx(women / total)
+    assert run(name, library(films[1:])) == []
+    assert run(name, library(base_films(total))) == []
 
 
-def test_hidden_treasure_and_obscure_share():
-    obscure = [plain(index, vote_count=30) for index in range(101, 107)] + base_films(4)
+def test_rn41a_hidden_treasure_is_a_share_of_the_ratings_and_cites_the_most_voted_one():
+    name = "hidden_treasure"
+    bar, votes = value(name, "minimum_rating"), count(name, "maximum_votes") - 1
+    treasures = count(name, "minimum_films")
+    films = base_films() + [plain(7_000 + index, vote_count=votes - index) for index in range(treasures)]
+    others = {index: 3.0 for index in range(1, 11)}
+    ratings = others | {7_000 + index: bar for index in range(treasures)}
 
-    treasure = run("hidden_treasure", library(obscure, ratings={101: 5.0, 102: 4.5, 3: 5.0}))
-    assert treasure[0].magnitude == 2
-    assert run("hidden_treasure", library(obscure, ratings={101: 4.0})) == []
-    assert run("obscure_share", library(obscure))[0].magnitude == pytest.approx(0.6)
-    assert_eligible_confidence("obscure_share", library(obscure))
-    assert run("obscure_share", library(base_films())) == []
+    finding = assert_fires_with_eligible_confidence(name, library(films, ratings))
+
+    assert finding.magnitude == pytest.approx(treasures / (10 + treasures))
+    assert film_slot(finding, "film").tmdb_id == 7_000
+    assert run(name, library(films, ratings | {7_000: bar - 0.5})) == []
+    recent = [*films[:-1], plain(7_000 + treasures - 1, vote_count=1, release_date="2026-01-01")]
+    assert run(name, library(recent, ratings)) == []
+    crowd = math.ceil(treasures / value(name, "minimum_share")) + 1
+    many = base_films(crowd) + films[10:]
+    assert run(name, library(many, {index: 3.0 for index in range(1, crowd + 1)} | ratings)) == []
+
+
+def test_obscure_share_needs_share_and_sample():
+    name = "obscure_share"
+    total = count(name, "minimum_films")
+    obscure = math.ceil(value(name, "minimum_share") * total)
+    films = [plain(100 + index, vote_count=count(name, "maximum_votes") - 1) for index in range(obscure)]
+    films += base_films(total - obscure)
+
+    finding = assert_fires_with_eligible_confidence(name, library(films))
+
+    assert finding.magnitude == pytest.approx(obscure / total)
+    assert run(name, library(films[1:])) == []
+    assert run(name, library(base_films(total))) == []
 
 
 def test_rn25_personal_canon_and_heresy_compare_with_the_world():
-    films = [*base_films(), plain(60, vote_average=5.5), plain(61, vote_average=8.5, vote_count=90_000)]
-    ratings = {index: 3.5 for index in range(1, 11)} | {60: 5.0, 61: 1.0}
-    subject = library(films, ratings=ratings)
-
-    canon = run("personal_canon", subject)[0]
-    heresy = run("personal_heresy", subject)[0]
-    assert film_slot(canon, "film").tmdb_id == 60
-    assert canon.magnitude == pytest.approx(4.5)
-    assert film_slot(heresy, "film").tmdb_id == 61
-    assert heresy.magnitude == pytest.approx(6.5)
-    assert_eligible_confidence("personal_canon", subject)
-    assert run("personal_canon", library(base_films(), ratings={1: 3.5})) == []
-
-
-def test_country_and_language_counts_use_quick_thresholds():
-    languages = ["en", "ja", "fr", "de", "it", "es", "ko", "pt", "ru", "zh", "sv", "pl", "fa"]
+    canon_gap, heresy_gap = (
+        value("personal_canon", "minimum_difference"),
+        value("personal_heresy", "minimum_difference"),
+    )
+    heresy_world = max(value("personal_heresy", "minimum_world_rating"), 1 + heresy_gap)
+    votes = max(value("personal_canon", "minimum_votes"), value("personal_heresy", "minimum_votes"))
     films = [
-        plain(index, origin_country=[code.upper()], original_language=language)
-        for index, (code, language) in enumerate(zip(languages, languages, strict=True), start=1)
-    ]
-
-    assert run("country_count", library(films))[0].magnitude == 13
-    assert run("language_count", library(films))[0].magnitude == 13
-    assert_eligible_confidence("country_count", library(films))
-    assert run("country_count", library(films[:12])) == []
-    assert run("country_count", library(films, mode=Mode.COMPLETE)) == []
-
-
-def test_time_detectors():
-    old = [
         *base_films(),
-        plain(70, release_date="1927-01-01"),
-        plain(71, release_date="1902-01-01", runtime=14),
+        plain(60, vote_average=10 - canon_gap, vote_count=votes),
+        plain(61, vote_average=heresy_world, vote_count=votes),
     ]
-    long = [*base_films(), plain(72, runtime=432)]
+    subject = library(films, {index: 3.5 for index in range(1, 11)} | {60: 5.0, 61: 0.5})
 
-    oldest = run("oldest_film", library(old))[0]
-    assert oldest.slots["year"] == 1902
-    assert oldest.magnitude == 1940 - 1902
-    assert run("silent_era", library(old))[0].magnitude == 2
-    assert run("longest_film", library(long))[0].slots["runtime"] == 432
-    for name, subject in (
-        ("oldest_film", library(old)),
-        ("silent_era", library(old)),
-        ("longest_film", library(long)),
-    ):
-        assert_eligible_confidence(name, subject)
-    assert run("oldest_film", library(base_films())) == []
-    assert run("silent_era", library(old[:-1])) == []
+    canon = assert_fires_with_eligible_confidence("personal_canon", subject)
+    heresy = assert_fires_with_eligible_confidence("personal_heresy", subject)
+
+    assert film_slot(canon, "film").tmdb_id == 60
+    assert canon.magnitude == pytest.approx(canon_gap)
+    assert film_slot(heresy, "film").tmdb_id == 61
+    assert heresy.magnitude == pytest.approx(heresy_world - 1)
+    assert run("personal_canon", library(base_films(), {1: 3.5})) == []
+
+
+def breadth_films(detector: str, distinct_key: str) -> tuple[list[Film], int]:
+    # Longas no mínimo exigido, com o número de valores distintos que alcança a amplitude mínima
+    total = count(detector, "minimum_films")
+    distinct = math.ceil(value(detector, "minimum_breadth") * math.sqrt(total))
+    films = [
+        plain(index + 1, origin_country=[code.upper()], original_language=code)
+        for index, code in enumerate(codes(distinct))
+    ]
+    # O resto repete o primeiro país e idioma, para não somar valores distintos
+    filler = codes(1)[0]
+    films += [
+        plain(10_000 + index, origin_country=[filler.upper()], original_language=filler)
+        for index in range(total - distinct)
+    ]
+    return films, distinct
+
+
+def test_country_and_language_breadth_is_divided_by_the_square_root_of_the_library():
+    for detector in ("country_count", "language_count"):
+        films, distinct = breadth_films(detector, "minimum_breadth")
+        total = len(films)
+
+        finding = assert_fires_with_eligible_confidence(detector, library(films))
+
+        assert finding.slots["count"] == distinct
+        assert finding.magnitude == pytest.approx(distinct / math.sqrt(total))
+        filler = codes(1)[0]
+        assert (
+            run(
+                detector,
+                library(
+                    # Troca o último valor distinto por um repetido: um a menos que o necessário
+                    [
+                        *films[: distinct - 1],
+                        *films[distinct:],
+                        plain(9_999, origin_country=[filler.upper()], original_language=filler),
+                    ]
+                ),
+            )
+            == []
+        )
+        assert run(detector, library(films[:-1])) == []
+
+
+def test_time_detectors_look_only_at_features():
+    before = count("oldest_film", "before_year")
+    silent_before, silent_total = count("silent_era", "before_year"), count("silent_era", "minimum_films")
+    silent = [
+        plain(7_000 + index, release_date=f"{silent_before - 1 - index}-01-01")
+        for index in range(silent_total)
+    ]
+    old = [*base_films(), plain(69, release_date=f"{before - 1}-01-01")]
+    lumiere = plain(68, release_date="1895-01-01", runtime=1)
+    runtime = count("longest_film", "minimum_runtime")
+
+    oldest = assert_fires_with_eligible_confidence("oldest_film", library([*old, lumiere]))
+    assert oldest.slots["year"] == before - 1
+    assert oldest.magnitude == 1
+    silent_library = library([*base_films(), *silent])
+    assert assert_fires_with_eligible_confidence("silent_era", silent_library).magnitude == pytest.approx(
+        silent_total / (10 + silent_total)
+    )
+    longest = assert_fires_with_eligible_confidence(
+        "longest_film", library([*base_films(), plain(72, runtime=runtime)])
+    )
+    assert longest.slots["runtime"] == runtime
+    assert run("oldest_film", library([*base_films(), lumiere])) == []
+    assert run("silent_era", library([*base_films(), *silent[1:]])) == []
+    crowd = math.ceil(silent_total / value("silent_era", "minimum_share"))
+    assert run("silent_era", library([*base_films(crowd + 1), *silent])) == []
+    assert run("longest_film", library([*base_films(), plain(72, runtime=runtime - 1)])) == []
 
 
 def test_movement_passport_counts_direct_and_inferred_movements():
-    wave = WikidataEntity("Q1", "Nouvelle Vague", "French New Wave")
-    neorealism = WikidataEntity("Q2", "Neorrealismo", "Italian neorealism")
-    films = [
-        *base_films(),
-        plain(80, release_date="1960-01-01", movements=()),
-        plain(81, release_date="1948-01-01"),
+    name = "movement_passport"
+    total, each = count(name, "minimum_films"), count(name, "minimum_films_each")
+    movements = max(
+        count(name, "minimum_movements"), math.ceil(value(name, "minimum_breadth") * math.sqrt(total))
+    )
+    entities = [
+        WikidataEntity(f"Q{index}", f"Movimento {index}", f"Movement {index}") for index in range(movements)
     ]
-    films[-2] = replace(films[-2], director_movements=(DatedMovement(wave, 1958, 1962),))
-    films[-1] = replace(films[-1], movements=(neorealism,))
+    films: list[Film] = []
+    for position, entity in enumerate(entities):
+        for copy in range(each):
+            movie = plain(100 + position * 10 + copy, release_date="1960-01-01")
+            if position == 0:
+                # O primeiro movimento chega pelo diretor, dentro do período (RN-48)
+                movie = replace(movie, director_movements=(DatedMovement(entity, 1958, 1962),))
+            else:
+                movie = replace(movie, movements=(entity,))
+            films.append(movie)
+    films += [plain(5000 + index) for index in range(total - len(films))]
 
-    finding = run("movement_passport", library(films))[0]
+    finding = assert_fires_with_eligible_confidence(name, library(films))
 
-    assert finding.magnitude == 2
-    assert_eligible_confidence("movement_passport", library(films))
-    assert run("movement_passport", library(films[:-1])) == []
+    assert finding.slots["count"] == movements
+    assert finding.magnitude == pytest.approx(movements / math.sqrt(total))
+    assert run(name, library([*films[1:], plain(9000)])) == []
+    assert run(name, library(films[:-1])) == []
 
 
-def test_highbrow_lowbrow_is_complete_mode_only():
+def test_highbrow_lowbrow_pairs_a_canon_film_with_a_lowbrow_one():
+    name = "highbrow_lowbrow"
     palme = WikidataEntity("Q179808", "Palma de Ouro", "Palme d'Or")
-    films = [
-        *base_films(),
-        replace(plain(90, vote_average=7.4), awards=(palme,)),
-        plain(91, vote_average=5.2),
-    ]
-    ratings = {90: 5.0, 91: 5.0}
+    lowbrow = plain(
+        91,
+        vote_average=value(name, "lowbrow_world_rating") - 0.5,
+        vote_count=count(name, "lowbrow_minimum_votes"),
+    )
+    films = [*base_films(), replace(plain(90, vote_average=7.4), awards=(palme,)), lowbrow]
+    top = value(name, "top_rating")
 
-    assert run("highbrow_lowbrow", library(films, ratings=ratings)) == []
-    finding = run("highbrow_lowbrow", library(films, ratings=ratings, mode=Mode.COMPLETE))[0]
+    finding = assert_fires_with_eligible_confidence(name, library(films, {90: top, 91: top}))
+
     assert film_slot(finding, "highbrow").tmdb_id == 90
-    assert_eligible_confidence("highbrow_lowbrow", library(films, ratings=ratings, mode=Mode.COMPLETE))
+    assert film_slot(finding, "lowbrow").tmdb_id == 91
+    assert run(name, library(films, {90: top})) == []

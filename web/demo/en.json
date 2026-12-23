@@ -1,0 +1,1319 @@
+{
+  "versions": {
+    "engine": "0.2.0",
+    "population": "7047c8543171",
+    "texts": "0.2.0"
+  },
+  "locale": "en",
+  "username": "example",
+  "coverage": {
+    "films": 344,
+    "matched": 344,
+    "unmatched": 0,
+    "rated": 344
+  },
+  "short": false,
+  "totals": {
+    "films": 344,
+    "hours": 633
+  },
+  "persona": {
+    "title": "Kiss Me in the Basement",
+    "tagline": "First date, a cabin, no signal. He brought wine. She brought a shovel."
+  },
+  "reading": {
+    "paragraphs": [
+      "You like a dark hallway. Who's coming down it varies. Could be the killer, could be the love of her life, and with love stories and psychological horror shuffled together like this I stopped guessing.",
+      "I skipped the 10 **Wong Kar-wai** movies to read them properly later. I'm back. It's a lot, and you must have views on the right order. You watched *In the Mood for Love* for **Tony Leung Chiu-wai**, didn't you? After 7 movies I have to ask.",
+      "Show you a wall with photos and string on it and you'll pause to read the wall. I'd guess *Memories of Murder* took you an extra twenty minutes.",
+      "And there's one or two I didn't understand. Were you going to bring it up, or were you waiting for me to ask?"
+    ],
+    "verdict": "You'd write a great letter. You already bought the paper."
+  },
+  "temperaments": {
+    "items": [
+      {
+        "id": "enchantment",
+        "name": "Enchantment",
+        "level": 0.19,
+        "share": 0.0471,
+        "film_count": 60
+      },
+      {
+        "id": "romance",
+        "name": "Romance",
+        "level": 0.98,
+        "share": 0.1647,
+        "film_count": 121
+      },
+      {
+        "id": "youth",
+        "name": "Youth",
+        "level": 0.27,
+        "share": 0.0613,
+        "film_count": 63
+      },
+      {
+        "id": "irony",
+        "name": "Irony",
+        "level": 0.15,
+        "share": 0.0564,
+        "film_count": 83
+      },
+      {
+        "id": "adrenaline",
+        "name": "Adrenaline",
+        "level": 0.18,
+        "share": 0.0543,
+        "film_count": 49
+      },
+      {
+        "id": "other_worlds",
+        "name": "Other worlds",
+        "level": 0.14,
+        "share": 0.0314,
+        "film_count": 29
+      },
+      {
+        "id": "reality",
+        "name": "Reality",
+        "level": 0.2,
+        "share": 0.0443,
+        "film_count": 43
+      },
+      {
+        "id": "crime",
+        "name": "Crime",
+        "level": 0.38,
+        "share": 0.1138,
+        "film_count": 105
+      },
+      {
+        "id": "fear",
+        "name": "Fear",
+        "level": 1.0,
+        "share": 0.3098,
+        "film_count": 170
+      },
+      {
+        "id": "melancholy",
+        "name": "Melancholy",
+        "level": 0.3,
+        "share": 0.0553,
+        "film_count": 57
+      },
+      {
+        "id": "disquiet",
+        "name": "Disquiet",
+        "level": 0.47,
+        "share": 0.0615,
+        "film_count": 69
+      }
+    ],
+    "text": "170 scary movies. Your neighbor's heard you scream and decided not to ask. Romance is right behind, with 121 movies and slightly crushed flowers."
+  },
+  "traits": [
+    {
+      "id": "love_stories",
+      "name": "Love stories",
+      "temperament": "romance",
+      "film_count": 46,
+      "films": [
+        {
+          "tmdb_id": 426,
+          "title": "Vertigo",
+          "year": 1958,
+          "poster_path": "/15uOEfqBNTVtDUT7hGBVCka0rZz.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 43949,
+          "title": "Flipped",
+          "year": 2010,
+          "poster_path": "/6zDYFigohwncqFL00MKbFV01dWb.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 11104,
+          "title": "Chungking Express",
+          "year": 1994,
+          "poster_path": "/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 597,
+          "title": "Titanic",
+          "year": 1997,
+          "poster_path": "/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+          "rating": 4.5
+        }
+      ]
+    },
+    {
+      "id": "psychological_horror",
+      "name": "Psychological horror",
+      "temperament": "fear",
+      "film_count": 34,
+      "films": [
+        {
+          "tmdb_id": 539,
+          "title": "Psycho",
+          "year": 1960,
+          "poster_path": "/yz4QVqPx3h1hD1DfqqQkCq3rmxW.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 694,
+          "title": "The Shining",
+          "year": 1980,
+          "poster_path": "/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 25237,
+          "title": "Come and See",
+          "year": 1985,
+          "poster_path": "/qNbMsKVzigERgJUbwf8pKyZogpb.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 44214,
+          "title": "Black Swan",
+          "year": 2010,
+          "poster_path": "/viWheBd44bouiLCHgNMvahLThqx.jpg",
+          "rating": 4.5
+        }
+      ]
+    },
+    {
+      "id": "serial_killers",
+      "name": "Serial killers",
+      "temperament": "crime",
+      "film_count": 20,
+      "films": [
+        {
+          "tmdb_id": 11423,
+          "title": "Memories of Murder",
+          "year": 2003,
+          "poster_path": "/jcgUjx1QcupGzjntTVlnQ15lHqy.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 20345,
+          "title": "The Bird with the Crystal Plumage",
+          "year": 1970,
+          "poster_path": "/dpALRkwodEIT7TGX9SqTgwVNn0i.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 948,
+          "title": "Halloween",
+          "year": 1978,
+          "poster_path": "/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 49797,
+          "title": "I Saw the Devil",
+          "year": 2010,
+          "poster_path": "/zp5NrmYp80axIGiEiYPmm1CW6uH.jpg",
+          "rating": 4.5
+        }
+      ]
+    },
+    {
+      "id": "period_romance",
+      "name": "Period romance",
+      "temperament": "romance",
+      "film_count": 14,
+      "films": [
+        {
+          "tmdb_id": 4348,
+          "title": "Pride & Prejudice",
+          "year": 2005,
+          "poster_path": "/o8UhmEbWPHmTUxP0lMuCoqNkbB3.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 531428,
+          "title": "Portrait of a Lady on Fire",
+          "year": 2019,
+          "poster_path": "/2LquGwEhbg3soxSCs9VNyh5VJd9.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 290098,
+          "title": "The Handmaiden",
+          "year": 2016,
+          "poster_path": "/dLlH4aNHdnmf62umnInL8xPlPzw.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 872,
+          "title": "Singin' in the Rain",
+          "year": 1952,
+          "poster_path": "/jDNkVrNtVeTdctYdUUgEHNl7VnM.jpg",
+          "rating": 5.0
+        }
+      ]
+    },
+    {
+      "id": "haunted_houses",
+      "name": "Haunted houses",
+      "temperament": "fear",
+      "film_count": 18,
+      "films": [
+        {
+          "tmdb_id": 694,
+          "title": "The Shining",
+          "year": 1980,
+          "poster_path": "/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 1933,
+          "title": "The Others",
+          "year": 2001,
+          "poster_path": "/p8g1vlTvpM6nr2hMMiZ1fUlKF0D.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 10242,
+          "title": "What Ever Happened to Baby Jane?",
+          "year": 1962,
+          "poster_path": "/msGYzyWwtjAaA3DScdgmvJ5MReG.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 609,
+          "title": "Poltergeist",
+          "year": 1982,
+          "poster_path": "/4eMN3GANH5GG4kXdHkrTZEUuQ9M.jpg",
+          "rating": 4.0
+        }
+      ]
+    },
+    {
+      "id": "forbidden_love",
+      "name": "Forbidden love",
+      "temperament": "romance",
+      "film_count": 17,
+      "films": [
+        {
+          "tmdb_id": 843,
+          "title": "In the Mood for Love",
+          "year": 2000,
+          "poster_path": "/8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 284,
+          "title": "The Apartment",
+          "year": 1960,
+          "poster_path": "/hhSRt1KKfRT0yEhEtRW3qp31JFU.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 346,
+          "title": "Seven Samurai",
+          "year": 1954,
+          "poster_path": "/lOMGc8bnSwQhS4XyE1S99uH8NXf.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 43949,
+          "title": "Flipped",
+          "year": 2010,
+          "poster_path": "/6zDYFigohwncqFL00MKbFV01dWb.jpg",
+          "rating": 5.0
+        }
+      ]
+    },
+    {
+      "id": "zombies",
+      "name": "Zombies",
+      "temperament": "fear",
+      "film_count": 19,
+      "films": [
+        {
+          "tmdb_id": 396535,
+          "title": "Train to Busan",
+          "year": 2016,
+          "poster_path": "/vNVFt6dtcqnI7hqa6LFBUibuFiw.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 747,
+          "title": "Shaun of the Dead",
+          "year": 2004,
+          "poster_path": "/dgXPhzNJH8HFTBjXPB177yNx6RI.jpg",
+          "rating": 4.0
+        },
+        {
+          "tmdb_id": 19908,
+          "title": "Zombieland",
+          "year": 2009,
+          "poster_path": "/dUkAmAyPVqubSBNRjRqCgHggZcK.jpg",
+          "rating": 4.0
+        },
+        {
+          "tmdb_id": 766,
+          "title": "Army of Darkness",
+          "year": 1992,
+          "poster_path": "/xsgTuAtR2zSH8Umg3jWZcZjlDpe.jpg",
+          "rating": 4.0
+        }
+      ]
+    },
+    {
+      "id": "grief",
+      "name": "Grief",
+      "temperament": "melancholy",
+      "film_count": 13,
+      "films": [
+        {
+          "tmdb_id": 3782,
+          "title": "Ikiru",
+          "year": 1952,
+          "poster_path": "/dgNTS4EQDDVfkzJI5msKuHu2Ei3.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 4347,
+          "title": "Atonement",
+          "year": 2007,
+          "poster_path": "/hMRIyBjPzxaSXWM06se3OcNjIQa.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 10229,
+          "title": "A Walk to Remember",
+          "year": 2002,
+          "poster_path": "/8lUYMvWdHA0Q0k5F76RQCeCBUkA.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 1000837,
+          "title": "I'm Still Here",
+          "year": 2024,
+          "poster_path": "/gZnsMbhCvhzAQlKaVpeFRHYjGyb.jpg",
+          "rating": 4.5
+        }
+      ]
+    }
+  ],
+  "conflict": {
+    "first": {
+      "temperament": "fear",
+      "name": "Fear",
+      "label": "Something's off in here",
+      "film": {
+        "tmdb_id": 694,
+        "title": "The Shining",
+        "year": 1980,
+        "poster_path": "/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
+        "rating": 5.0
+      }
+    },
+    "second": {
+      "temperament": "romance",
+      "name": "Romance",
+      "label": "Just say it already",
+      "film": {
+        "tmdb_id": 4348,
+        "title": "Pride & Prejudice",
+        "year": 2005,
+        "poster_path": "/o8UhmEbWPHmTUxP0lMuCoqNkbB3.jpg",
+        "rating": 5.0
+      }
+    },
+    "text": "If the doorbell rings at 3 a.m., you're answering it. In either kind of movie."
+  },
+  "directors": {
+    "people": [
+      {
+        "tmdb_id": 12453,
+        "name": "Wong Kar-wai",
+        "film_count": 10,
+        "photo_path": "/cHW4xmQaHkoXIg5TZ0om6XyHuSJ.jpg",
+        "films": [
+          {
+            "tmdb_id": 843,
+            "title": "In the Mood for Love",
+            "year": 2000,
+            "poster_path": "/8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 11104,
+            "title": "Chungking Express",
+            "year": 1994,
+            "poster_path": "/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 11220,
+            "title": "Fallen Angels",
+            "year": 1995,
+            "poster_path": "/yyM9BPdwttK5LKZSLvHae7QPKo1.jpg",
+            "rating": 5.0
+          }
+        ]
+      },
+      {
+        "tmdb_id": 11770,
+        "name": "John Carpenter",
+        "film_count": 9,
+        "photo_path": "/3Qp0mg61u1qSZNJh30BFEUZrIMG.jpg",
+        "films": [
+          {
+            "tmdb_id": 1091,
+            "title": "The Thing",
+            "year": 1982,
+            "poster_path": "/tzGY49kseSE9QAKk47uuDGwnSCu.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 948,
+            "title": "Halloween",
+            "year": 1978,
+            "poster_path": "/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 8337,
+            "title": "They Live",
+            "year": 1988,
+            "poster_path": "/ngnybFTuopfbfmmEeX9jjBQQmF6.jpg",
+            "rating": 4.5
+          }
+        ]
+      },
+      {
+        "tmdb_id": 224,
+        "name": "David Cronenberg",
+        "film_count": 9,
+        "photo_path": "/3xh4e2gWHDilMLtucHzDGsmJMuQ.jpg",
+        "films": [
+          {
+            "tmdb_id": 9426,
+            "title": "The Fly",
+            "year": 1986,
+            "poster_path": "/8gZWMhJHRvaXdXsNhERtqNHYpH3.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 59,
+            "title": "A History of Violence",
+            "year": 2005,
+            "poster_path": "/rrc6GiAKHDrUjp8OmdVng9hRWBn.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 2252,
+            "title": "Eastern Promises",
+            "year": 2007,
+            "poster_path": "/nLwv1pxRCRZucQaqs6oPkq7HH3K.jpg",
+            "rating": 4.5
+          }
+        ]
+      },
+      {
+        "tmdb_id": 4955,
+        "name": "Dario Argento",
+        "film_count": 8,
+        "photo_path": "/2WjQlcLxhvmO9NtCfNh2npMVYqp.jpg",
+        "films": [
+          {
+            "tmdb_id": 20126,
+            "title": "Deep Red",
+            "year": 1975,
+            "poster_path": "/wq7RxV5gMvgO0EKeWpNhegnpJBh.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 11906,
+            "title": "Suspiria",
+            "year": 1977,
+            "poster_path": "/f4EJQrq5bKCqJK6I5moST9kur2p.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 20345,
+            "title": "The Bird with the Crystal Plumage",
+            "year": 1970,
+            "poster_path": "/dpALRkwodEIT7TGX9SqTgwVNn0i.jpg",
+            "rating": 4.5
+          }
+        ]
+      },
+      {
+        "tmdb_id": 5026,
+        "name": "Akira Kurosawa",
+        "film_count": 6,
+        "photo_path": "/ca8fRqLDfTJTCamLKHp70up23ET.jpg",
+        "films": [
+          {
+            "tmdb_id": 346,
+            "title": "Seven Samurai",
+            "year": 1954,
+            "poster_path": "/lOMGc8bnSwQhS4XyE1S99uH8NXf.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 548,
+            "title": "Rashomon",
+            "year": 1950,
+            "poster_path": "/ijWibsAU1iBcCD8tuIZfTmDzMVE.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 11645,
+            "title": "Ran",
+            "year": 1985,
+            "poster_path": "/dGgiXMWDcS5aJTBEFu7bmaQPNox.jpg",
+            "rating": 5.0
+          }
+        ]
+      }
+    ],
+    "text": "If Wong Kar-wai and John Carpenter called at the same time, I don't know who you'd pick up."
+  },
+  "timeline": {
+    "decades": [
+      {
+        "decade": 1920,
+        "film_count": 2
+      },
+      {
+        "decade": 1930,
+        "film_count": 5
+      },
+      {
+        "decade": 1940,
+        "film_count": 4
+      },
+      {
+        "decade": 1950,
+        "film_count": 9
+      },
+      {
+        "decade": 1960,
+        "film_count": 23
+      },
+      {
+        "decade": 1970,
+        "film_count": 28
+      },
+      {
+        "decade": 1980,
+        "film_count": 74
+      },
+      {
+        "decade": 1990,
+        "film_count": 60
+      },
+      {
+        "decade": 2000,
+        "film_count": 60
+      },
+      {
+        "decade": 2010,
+        "film_count": 71
+      },
+      {
+        "decade": 2020,
+        "film_count": 6
+      }
+    ],
+    "span_years": 105,
+    "home_decade": 1980,
+    "oldest": {
+      "tmdb_id": 234,
+      "title": "The Cabinet of Dr. Caligari",
+      "year": 1920,
+      "poster_path": "/myK9DeIsXWGKgUTZyGXg2IfFk0W.jpg",
+      "rating": 4.5
+    },
+    "highlights": [
+      {
+        "tmdb_id": 694,
+        "title": "The Shining",
+        "year": 1980,
+        "poster_path": "/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
+        "rating": 5.0
+      },
+      {
+        "tmdb_id": 13,
+        "title": "Forrest Gump",
+        "year": 1994,
+        "poster_path": "/Cw4hIUIAmSYfK9QfaUW5igp9La.jpg",
+        "rating": 5.0
+      },
+      {
+        "tmdb_id": 496243,
+        "title": "Parasite",
+        "year": 2019,
+        "poster_path": "/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+        "rating": 5.0
+      }
+    ],
+    "text": "Your decade's the 1980s. I can hear the synths from here."
+  },
+  "places": {
+    "country_count": 23,
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States",
+        "film_count": 200
+      },
+      {
+        "code": "GB",
+        "name": "United Kingdom",
+        "film_count": 32
+      },
+      {
+        "code": "IT",
+        "name": "Italy",
+        "film_count": 32
+      },
+      {
+        "code": "FR",
+        "name": "France",
+        "film_count": 27
+      },
+      {
+        "code": "JP",
+        "name": "Japan",
+        "film_count": 19
+      },
+      {
+        "code": "HK",
+        "name": "Hong Kong",
+        "film_count": 14
+      },
+      {
+        "code": "BR",
+        "name": "Brazil",
+        "film_count": 10
+      },
+      {
+        "code": "CA",
+        "name": "Canada",
+        "film_count": 8
+      }
+    ],
+    "text": "The UK came up so much I went and got an umbrella."
+  },
+  "credits": {
+    "director": {
+      "tmdb_id": 12453,
+      "name": "Wong Kar-wai",
+      "film_count": 10,
+      "photo_path": "/cHW4xmQaHkoXIg5TZ0om6XyHuSJ.jpg",
+      "films": [
+        {
+          "tmdb_id": 843,
+          "title": "In the Mood for Love",
+          "year": 2000,
+          "poster_path": "/8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 11104,
+          "title": "Chungking Express",
+          "year": 1994,
+          "poster_path": "/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 11220,
+          "title": "Fallen Angels",
+          "year": 1995,
+          "poster_path": "/yyM9BPdwttK5LKZSLvHae7QPKo1.jpg",
+          "rating": 5.0
+        }
+      ]
+    },
+    "writer": {
+      "tmdb_id": 4955,
+      "name": "Dario Argento",
+      "film_count": 9,
+      "photo_path": "/2WjQlcLxhvmO9NtCfNh2npMVYqp.jpg",
+      "films": [
+        {
+          "tmdb_id": 20126,
+          "title": "Deep Red",
+          "year": 1975,
+          "poster_path": "/wq7RxV5gMvgO0EKeWpNhegnpJBh.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 11906,
+          "title": "Suspiria",
+          "year": 1977,
+          "poster_path": "/f4EJQrq5bKCqJK6I5moST9kur2p.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 20345,
+          "title": "The Bird with the Crystal Plumage",
+          "year": 1970,
+          "poster_path": "/dpALRkwodEIT7TGX9SqTgwVNn0i.jpg",
+          "rating": 4.5
+        }
+      ]
+    },
+    "cinematographer": {
+      "tmdb_id": 1060,
+      "name": "Dean Cundey",
+      "film_count": 9,
+      "photo_path": "/5f95wKLwh4OTjGEzNkDhOdixDxU.jpg",
+      "films": [
+        {
+          "tmdb_id": 1091,
+          "title": "The Thing",
+          "year": 1982,
+          "poster_path": "/tzGY49kseSE9QAKk47uuDGwnSCu.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 948,
+          "title": "Halloween",
+          "year": 1978,
+          "poster_path": "/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 6978,
+          "title": "Big Trouble in Little China",
+          "year": 1986,
+          "poster_path": "/gI2Qs1yTTj3NcESJyttCkbmJ4k9.jpg",
+          "rating": 4.5
+        }
+      ]
+    },
+    "composer": {
+      "tmdb_id": 1259,
+      "name": "Ennio Morricone",
+      "film_count": 11,
+      "photo_path": "/lMID2Ovs2PUPLfHhA4YgBbiQJEW.jpg",
+      "films": [
+        {
+          "tmdb_id": 429,
+          "title": "The Good, the Bad and the Ugly",
+          "year": 1966,
+          "poster_path": "/bX2xnavhMYjWDoZp1VM6VnU1xwe.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 1091,
+          "title": "The Thing",
+          "year": 1982,
+          "poster_path": "/tzGY49kseSE9QAKk47uuDGwnSCu.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 335,
+          "title": "Once Upon a Time in the West",
+          "year": 1968,
+          "poster_path": "/qbYgqOczabWNn2XKwgMtVrntD6P.jpg",
+          "rating": 5.0
+        }
+      ]
+    },
+    "cast": [
+      {
+        "tmdb_id": 1337,
+        "name": "Tony Leung Chiu-wai",
+        "film_count": 7,
+        "photo_path": "/idGzkwbm0BiLdrrKfcXecFNXbDu.jpg",
+        "films": [
+          {
+            "tmdb_id": 843,
+            "title": "In the Mood for Love",
+            "year": 2000,
+            "poster_path": "/8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 11104,
+            "title": "Chungking Express",
+            "year": 1994,
+            "poster_path": "/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 18329,
+            "title": "Happy Together",
+            "year": 1997,
+            "poster_path": "/kO4KjUkQOfWSBw06Bdl7m6AlEP7.jpg",
+            "rating": 5.0
+          }
+        ]
+      },
+      {
+        "tmdb_id": 1925,
+        "name": "Vincent Cassel",
+        "film_count": 5,
+        "photo_path": "/mItyAI8nARbG9THVV9vnQgiQfEe.jpg",
+        "films": [
+          {
+            "tmdb_id": 406,
+            "title": "La Haine",
+            "year": 1995,
+            "poster_path": "/OHdz4GxlkcdLubyo7bSoIBkibu.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 44214,
+            "title": "Black Swan",
+            "year": 2010,
+            "poster_path": "/viWheBd44bouiLCHgNMvahLThqx.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 2252,
+            "title": "Eastern Promises",
+            "year": 2007,
+            "poster_path": "/nLwv1pxRCRZucQaqs6oPkq7HH3K.jpg",
+            "rating": 4.5
+          }
+        ]
+      },
+      {
+        "tmdb_id": 85,
+        "name": "Johnny Depp",
+        "film_count": 5,
+        "photo_path": "/k2xt6EUxQDwYRKIyI4IBdZxfs8n.jpg",
+        "films": [
+          {
+            "tmdb_id": 162,
+            "title": "Edward Scissorhands",
+            "year": 1990,
+            "poster_path": "/e0FqKFvGPdQNWG8tF9cZBtev9Em.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 1587,
+            "title": "What's Eating Gilbert Grape",
+            "year": 1993,
+            "poster_path": "/8FxWgsfDNosewo7H65oE4QkOb7g.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 2668,
+            "title": "Sleepy Hollow",
+            "year": 1999,
+            "poster_path": "/1GuK965FLJxqUw9fd1pmvjbFAlv.jpg",
+            "rating": 4.0
+          }
+        ]
+      },
+      {
+        "tmdb_id": 1339,
+        "name": "Zhang Ziyi",
+        "film_count": 5,
+        "photo_path": "/6DUCAJzpw06VoAA9VWrvB2g4dpq.jpg",
+        "films": [
+          {
+            "tmdb_id": 1904,
+            "title": "Memoirs of a Geisha",
+            "year": 2005,
+            "poster_path": "/pBwYsQaSTgnPphIy02DJjCF2cqs.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 844,
+            "title": "2046",
+            "year": 2004,
+            "poster_path": "/jIN65qw0Giplo4CshzMrxz204Wn.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 146,
+            "title": "Crouching Tiger, Hidden Dragon",
+            "year": 2000,
+            "poster_path": "/iNDVBFNz4XyYzM9Lwip6atSTFqf.jpg",
+            "rating": 4.0
+          }
+        ]
+      },
+      {
+        "tmdb_id": 44959,
+        "name": "Daria Nicolodi",
+        "film_count": 5,
+        "photo_path": "/9cfqgKunrAX5g86WvHnSKG8NVOi.jpg",
+        "films": [
+          {
+            "tmdb_id": 20126,
+            "title": "Deep Red",
+            "year": 1975,
+            "poster_path": "/wq7RxV5gMvgO0EKeWpNhegnpJBh.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 29161,
+            "title": "Phenomena",
+            "year": 1985,
+            "poster_path": "/dhk14s8ogQkbf6re3HLKV2UBHjx.jpg",
+            "rating": 4.0
+          },
+          {
+            "tmdb_id": 29702,
+            "title": "Tenebre",
+            "year": 1982,
+            "poster_path": "/uWNCyUX9sjtnhleqyw2W5ECijlP.jpg",
+            "rating": 4.0
+          }
+        ]
+      },
+      {
+        "tmdb_id": 204,
+        "name": "Kate Winslet",
+        "film_count": 5,
+        "photo_path": "/cPRq7uH3PIFcHilP15BrMKunink.jpg",
+        "films": [
+          {
+            "tmdb_id": 597,
+            "title": "Titanic",
+            "year": 1997,
+            "poster_path": "/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 345920,
+            "title": "Collateral Beauty",
+            "year": 2016,
+            "poster_path": "/4vfqosgik5pLb32RpskYifp8PWJ.jpg",
+            "rating": 4.0
+          },
+          {
+            "tmdb_id": 8055,
+            "title": "The Reader",
+            "year": 2008,
+            "poster_path": "/r0WURbmnhgKeBpHcpDULBgRedQM.jpg",
+            "rating": 4.0
+          }
+        ]
+      },
+      {
+        "tmdb_id": 9221,
+        "name": "Donald Pleasence",
+        "film_count": 5,
+        "photo_path": "/crtSwLnlrEidYFPupkVBSL9wK9Z.jpg",
+        "films": [
+          {
+            "tmdb_id": 948,
+            "title": "Halloween",
+            "year": 1978,
+            "poster_path": "/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 1103,
+            "title": "Escape from New York",
+            "year": 1981,
+            "poster_path": "/vH9llaphjAssRGi0k7e75tD40Ce.jpg",
+            "rating": 4.0
+          },
+          {
+            "tmdb_id": 29161,
+            "title": "Phenomena",
+            "year": 1985,
+            "poster_path": "/dhk14s8ogQkbf6re3HLKV2UBHjx.jpg",
+            "rating": 4.0
+          }
+        ]
+      },
+      {
+        "tmdb_id": 7450,
+        "name": "Toshirō Mifune",
+        "film_count": 4,
+        "photo_path": "/cZ5ybA7cDA0EBMaM5jX2f7RNBVb.jpg",
+        "films": [
+          {
+            "tmdb_id": 346,
+            "title": "Seven Samurai",
+            "year": 1954,
+            "poster_path": "/lOMGc8bnSwQhS4XyE1S99uH8NXf.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 548,
+            "title": "Rashomon",
+            "year": 1950,
+            "poster_path": "/ijWibsAU1iBcCD8tuIZfTmDzMVE.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 11878,
+            "title": "Yojimbo",
+            "year": 1961,
+            "poster_path": "/tN7kYPjRhDolpui9sc9Eq9n5b2O.jpg",
+            "rating": 5.0
+          }
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "detector": "movement_passport",
+      "theme": "movements",
+      "intensity": "strong",
+      "text": "That's 4 different movements, with New Hollywood and Hong Kong Second Wave near the top. Any day now you'll be correcting me at dinner.",
+      "short_text": "4 movements and you never left the couch.",
+      "evidence": [
+        {
+          "tmdb_id": 694,
+          "title": "The Shining",
+          "year": 1980,
+          "poster_path": "/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 11104,
+          "title": "Chungking Express",
+          "year": 1994,
+          "poster_path": "/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 578,
+          "title": "Jaws",
+          "year": 1975,
+          "poster_path": "/lxM6kqilAdpdhqUl2biYp5frUxE.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 11220,
+          "title": "Fallen Angels",
+          "year": 1995,
+          "poster_path": "/yyM9BPdwttK5LKZSLvHae7QPKo1.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 9552,
+          "title": "The Exorcist",
+          "year": 1973,
+          "poster_path": "/5x0CeVHJI8tcDx8tUUwYHQSNILq.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 18329,
+          "title": "Happy Together",
+          "year": 1997,
+          "poster_path": "/kO4KjUkQOfWSBw06Bdl7m6AlEP7.jpg",
+          "rating": 5.0
+        }
+      ]
+    },
+    {
+      "detector": "decade_home",
+      "theme": "time",
+      "intensity": "medium",
+      "text": "22% of these are from the 1980s, *The Shining* included. I'd call it a habit, affectionately.",
+      "short_text": "If anybody's looking for you, try the 1980s.",
+      "evidence": [
+        {
+          "tmdb_id": 694,
+          "title": "The Shining",
+          "year": 1980,
+          "poster_path": "/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 1091,
+          "title": "The Thing",
+          "year": 1982,
+          "poster_path": "/tzGY49kseSE9QAKk47uuDGwnSCu.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 11216,
+          "title": "Cinema Paradiso",
+          "year": 1988,
+          "poster_path": "/aRgPnx4aPS96f7CnhJH7IG5dN1A.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 1955,
+          "title": "The Elephant Man",
+          "year": 1980,
+          "poster_path": "/u0wpPYjuSt8DIe1Y3Vapnh8jcKE.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 793,
+          "title": "Blue Velvet",
+          "year": 1986,
+          "poster_path": "/6v1zYh2FKOYVddY5pCQhd4PO9uX.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 25237,
+          "title": "Come and See",
+          "year": 1985,
+          "poster_path": "/qNbMsKVzigERgJUbwf8pKyZogpb.jpg",
+          "rating": 5.0
+        }
+      ]
+    },
+    {
+      "detector": "country_affair",
+      "theme": "geography",
+      "intensity": "light",
+      "text": "32 movies with the same stamp, Italy. You thought I wouldn't notice.",
+      "short_text": "They know your usual order in Italy.",
+      "evidence": [
+        {
+          "tmdb_id": 637,
+          "title": "Life Is Beautiful",
+          "year": 1997,
+          "poster_path": "/74hLDKjD5aGYOotO6esUVaeISa2.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 429,
+          "title": "The Good, the Bad and the Ugly",
+          "year": 1966,
+          "poster_path": "/bX2xnavhMYjWDoZp1VM6VnU1xwe.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 335,
+          "title": "Once Upon a Time in the West",
+          "year": 1968,
+          "poster_path": "/qbYgqOczabWNn2XKwgMtVrntD6P.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 11216,
+          "title": "Cinema Paradiso",
+          "year": 1988,
+          "poster_path": "/aRgPnx4aPS96f7CnhJH7IG5dN1A.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 938,
+          "title": "For a Few Dollars More",
+          "year": 1965,
+          "poster_path": "/ooqASvA7qxlTVKL3KwOzBwy57Dh.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 5156,
+          "title": "Bicycle Thieves",
+          "year": 1948,
+          "poster_path": "/fGvWNHxCaYX4UgnByZXytPjZRzP.jpg",
+          "rating": 5.0
+        }
+      ]
+    },
+    {
+      "detector": "director_actor_duo",
+      "theme": "authors",
+      "intensity": "strong",
+      "text": "Wong Kar-wai calls, Tony Leung Chiu-wai shows up and you sit down. 6 times so far.",
+      "short_text": "Wong Kar-wai and Tony Leung Chiu-wai won't start without you.",
+      "evidence": [
+        {
+          "tmdb_id": 843,
+          "title": "In the Mood for Love",
+          "year": 2000,
+          "poster_path": "/8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 11104,
+          "title": "Chungking Express",
+          "year": 1994,
+          "poster_path": "/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 18329,
+          "title": "Happy Together",
+          "year": 1997,
+          "poster_path": "/kO4KjUkQOfWSBw06Bdl7m6AlEP7.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 844,
+          "title": "2046",
+          "year": 2004,
+          "poster_path": "/jIN65qw0Giplo4CshzMrxz204Wn.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 44865,
+          "title": "The Grandmaster",
+          "year": 2013,
+          "poster_path": "/ydBVVIscL6TsX5hYztA5YpBCwJ3.jpg",
+          "rating": 4.0
+        },
+        {
+          "tmdb_id": 40751,
+          "title": "Ashes of Time",
+          "year": 1994,
+          "poster_path": "/ciyEwAbvoMHPP3281cgSnfslu43.jpg",
+          "rating": 4.0
+        }
+      ]
+    },
+    {
+      "detector": "cinematographer_thread",
+      "theme": "b_side",
+      "intensity": "medium",
+      "text": "5 different directors and the same person on the camera, Dean Cundey. That's 9 movies, and nobody told you.",
+      "short_text": "Behind the camera, Dean Cundey. Again.",
+      "evidence": [
+        {
+          "tmdb_id": 1091,
+          "title": "The Thing",
+          "year": 1982,
+          "poster_path": "/tzGY49kseSE9QAKk47uuDGwnSCu.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 948,
+          "title": "Halloween",
+          "year": 1978,
+          "poster_path": "/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 6978,
+          "title": "Big Trouble in Little China",
+          "year": 1986,
+          "poster_path": "/gI2Qs1yTTj3NcESJyttCkbmJ4k9.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 1103,
+          "title": "Escape from New York",
+          "year": 1981,
+          "poster_path": "/vH9llaphjAssRGi0k7e75tD40Ce.jpg",
+          "rating": 4.0
+        },
+        {
+          "tmdb_id": 790,
+          "title": "The Fog",
+          "year": 1980,
+          "poster_path": "/12EeSboRofP3CI4SPmMFNNXCbtY.jpg",
+          "rating": 4.0
+        },
+        {
+          "tmdb_id": 1581,
+          "title": "The Holiday",
+          "year": 2006,
+          "poster_path": "/h1ITOpvJN3Tw4Sy60w2QTfYMvdd.jpg",
+          "rating": 3.5
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

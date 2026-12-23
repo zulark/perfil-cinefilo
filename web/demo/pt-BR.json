@@ -1,0 +1,1319 @@
+{
+  "versions": {
+    "engine": "0.2.0",
+    "population": "7047c8543171",
+    "texts": "0.2.0"
+  },
+  "locale": "pt-BR",
+  "username": "exemplo",
+  "coverage": {
+    "films": 344,
+    "matched": 344,
+    "unmatched": 0,
+    "rated": 344
+  },
+  "short": false,
+  "totals": {
+    "films": 344,
+    "hours": 633
+  },
+  "persona": {
+    "title": "Beijo no Escuro",
+    "tagline": "Primeiro encontro numa cabana sem sinal. Ele levou vinho e ela levou uma pá."
+  },
+  "reading": {
+    "paragraphs": [
+      "Você gosta do corredor escuro. Quem vem vindo é que varia, às vezes é o assassino, às vezes é o amor da vida dela, e com as histórias de amor e o terror psicológico dividindo o corredor eu parei de tentar adivinhar.",
+      "Os 10 filmes do **Wong Kar-wai** eu pulei pra ler com calma depois. Voltei. É muita coisa, e você deve ter uma opinião sobre a ordem certa. Você viu *Amor à Flor da Pele* por causa do **Tony Leung Chiu-wai**, não viu? Já são 7 filmes, eu tenho que perguntar.",
+      "É sempre um vizinho quieto com o quintal impecável. Desde *Memórias de um Assassino* você olha torto pra quintal impecável.",
+      "E tem um ou outro que eu não entendi. Você ia comentar ou tava esperando eu perguntar?"
+    ],
+    "verdict": "Já quis encaixar a palavra “baile” numa conversa normal e deve ter conseguido."
+  },
+  "temperaments": {
+    "items": [
+      {
+        "id": "enchantment",
+        "name": "Encantamento",
+        "level": 0.19,
+        "share": 0.0471,
+        "film_count": 60
+      },
+      {
+        "id": "romance",
+        "name": "Romance",
+        "level": 0.98,
+        "share": 0.1647,
+        "film_count": 121
+      },
+      {
+        "id": "youth",
+        "name": "Juventude",
+        "level": 0.27,
+        "share": 0.0613,
+        "film_count": 63
+      },
+      {
+        "id": "irony",
+        "name": "Ironia",
+        "level": 0.15,
+        "share": 0.0564,
+        "film_count": 83
+      },
+      {
+        "id": "adrenaline",
+        "name": "Adrenalina",
+        "level": 0.18,
+        "share": 0.0543,
+        "film_count": 49
+      },
+      {
+        "id": "other_worlds",
+        "name": "Outros mundos",
+        "level": 0.14,
+        "share": 0.0314,
+        "film_count": 29
+      },
+      {
+        "id": "reality",
+        "name": "Realidade",
+        "level": 0.2,
+        "share": 0.0443,
+        "film_count": 43
+      },
+      {
+        "id": "crime",
+        "name": "Crime",
+        "level": 0.38,
+        "share": 0.1138,
+        "film_count": 105
+      },
+      {
+        "id": "fear",
+        "name": "Medo",
+        "level": 1.0,
+        "share": 0.3098,
+        "film_count": 170
+      },
+      {
+        "id": "melancholy",
+        "name": "Melancolia",
+        "level": 0.3,
+        "share": 0.0553,
+        "film_count": 57
+      },
+      {
+        "id": "disquiet",
+        "name": "Inquietação",
+        "level": 0.47,
+        "share": 0.0615,
+        "film_count": 69
+      }
+    ],
+    "text": "170 filmes de medo. O vizinho já ouviu você gritar e preferiu não perguntar. Logo atrás vem o romance, com 121 filmes e a flor meio amassada."
+  },
+  "traits": [
+    {
+      "id": "love_stories",
+      "name": "Histórias de amor",
+      "temperament": "romance",
+      "film_count": 46,
+      "films": [
+        {
+          "tmdb_id": 426,
+          "title": "Um Corpo Que Cai",
+          "year": 1958,
+          "poster_path": "/15uOEfqBNTVtDUT7hGBVCka0rZz.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 43949,
+          "title": "O Primeiro Amor",
+          "year": 2010,
+          "poster_path": "/6zDYFigohwncqFL00MKbFV01dWb.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 11104,
+          "title": "Amores Expressos",
+          "year": 1994,
+          "poster_path": "/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 597,
+          "title": "Titanic",
+          "year": 1997,
+          "poster_path": "/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+          "rating": 4.5
+        }
+      ]
+    },
+    {
+      "id": "psychological_horror",
+      "name": "Terror psicológico",
+      "temperament": "fear",
+      "film_count": 34,
+      "films": [
+        {
+          "tmdb_id": 539,
+          "title": "Psicose",
+          "year": 1960,
+          "poster_path": "/yz4QVqPx3h1hD1DfqqQkCq3rmxW.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 694,
+          "title": "O Iluminado",
+          "year": 1980,
+          "poster_path": "/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 25237,
+          "title": "Vá e Veja",
+          "year": 1985,
+          "poster_path": "/qNbMsKVzigERgJUbwf8pKyZogpb.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 44214,
+          "title": "Cisne Negro",
+          "year": 2010,
+          "poster_path": "/viWheBd44bouiLCHgNMvahLThqx.jpg",
+          "rating": 4.5
+        }
+      ]
+    },
+    {
+      "id": "serial_killers",
+      "name": "Assassinos em série",
+      "temperament": "crime",
+      "film_count": 20,
+      "films": [
+        {
+          "tmdb_id": 11423,
+          "title": "Memórias de um Assassino",
+          "year": 2003,
+          "poster_path": "/jcgUjx1QcupGzjntTVlnQ15lHqy.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 20345,
+          "title": "O Pássaro das Plumas de Cristal",
+          "year": 1970,
+          "poster_path": "/dpALRkwodEIT7TGX9SqTgwVNn0i.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 948,
+          "title": "Halloween - A Noite do Terror",
+          "year": 1978,
+          "poster_path": "/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 49797,
+          "title": "Eu Vi o Diabo",
+          "year": 2010,
+          "poster_path": "/zp5NrmYp80axIGiEiYPmm1CW6uH.jpg",
+          "rating": 4.5
+        }
+      ]
+    },
+    {
+      "id": "period_romance",
+      "name": "Romances de época",
+      "temperament": "romance",
+      "film_count": 14,
+      "films": [
+        {
+          "tmdb_id": 4348,
+          "title": "Orgulho e Preconceito",
+          "year": 2005,
+          "poster_path": "/o8UhmEbWPHmTUxP0lMuCoqNkbB3.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 531428,
+          "title": "Retrato de uma Jovem em Chamas",
+          "year": 2019,
+          "poster_path": "/2LquGwEhbg3soxSCs9VNyh5VJd9.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 290098,
+          "title": "A Criada",
+          "year": 2016,
+          "poster_path": "/dLlH4aNHdnmf62umnInL8xPlPzw.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 872,
+          "title": "Cantando na Chuva",
+          "year": 1952,
+          "poster_path": "/jDNkVrNtVeTdctYdUUgEHNl7VnM.jpg",
+          "rating": 5.0
+        }
+      ]
+    },
+    {
+      "id": "haunted_houses",
+      "name": "Casas mal-assombradas",
+      "temperament": "fear",
+      "film_count": 18,
+      "films": [
+        {
+          "tmdb_id": 694,
+          "title": "O Iluminado",
+          "year": 1980,
+          "poster_path": "/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 1933,
+          "title": "Os Outros",
+          "year": 2001,
+          "poster_path": "/p8g1vlTvpM6nr2hMMiZ1fUlKF0D.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 10242,
+          "title": "O Que Terá Acontecido a Baby Jane?",
+          "year": 1962,
+          "poster_path": "/msGYzyWwtjAaA3DScdgmvJ5MReG.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 609,
+          "title": "Poltergeist: O Fenômeno",
+          "year": 1982,
+          "poster_path": "/4eMN3GANH5GG4kXdHkrTZEUuQ9M.jpg",
+          "rating": 4.0
+        }
+      ]
+    },
+    {
+      "id": "forbidden_love",
+      "name": "Amores proibidos",
+      "temperament": "romance",
+      "film_count": 17,
+      "films": [
+        {
+          "tmdb_id": 843,
+          "title": "Amor à Flor da Pele",
+          "year": 2000,
+          "poster_path": "/8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 284,
+          "title": "Se Meu Apartamento Falasse",
+          "year": 1960,
+          "poster_path": "/hhSRt1KKfRT0yEhEtRW3qp31JFU.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 346,
+          "title": "Os Sete Samurais",
+          "year": 1954,
+          "poster_path": "/lOMGc8bnSwQhS4XyE1S99uH8NXf.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 43949,
+          "title": "O Primeiro Amor",
+          "year": 2010,
+          "poster_path": "/6zDYFigohwncqFL00MKbFV01dWb.jpg",
+          "rating": 5.0
+        }
+      ]
+    },
+    {
+      "id": "zombies",
+      "name": "Zumbis",
+      "temperament": "fear",
+      "film_count": 19,
+      "films": [
+        {
+          "tmdb_id": 396535,
+          "title": "Invasão Zumbi",
+          "year": 2016,
+          "poster_path": "/vNVFt6dtcqnI7hqa6LFBUibuFiw.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 747,
+          "title": "Todo Mundo Quase Morto",
+          "year": 2004,
+          "poster_path": "/dgXPhzNJH8HFTBjXPB177yNx6RI.jpg",
+          "rating": 4.0
+        },
+        {
+          "tmdb_id": 19908,
+          "title": "Zumbilândia",
+          "year": 2009,
+          "poster_path": "/dUkAmAyPVqubSBNRjRqCgHggZcK.jpg",
+          "rating": 4.0
+        },
+        {
+          "tmdb_id": 766,
+          "title": "Uma Noite Alucinante 3",
+          "year": 1992,
+          "poster_path": "/xsgTuAtR2zSH8Umg3jWZcZjlDpe.jpg",
+          "rating": 4.0
+        }
+      ]
+    },
+    {
+      "id": "grief",
+      "name": "Luto",
+      "temperament": "melancholy",
+      "film_count": 13,
+      "films": [
+        {
+          "tmdb_id": 3782,
+          "title": "Viver",
+          "year": 1952,
+          "poster_path": "/dgNTS4EQDDVfkzJI5msKuHu2Ei3.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 4347,
+          "title": "Desejo e Reparação",
+          "year": 2007,
+          "poster_path": "/hMRIyBjPzxaSXWM06se3OcNjIQa.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 10229,
+          "title": "Um Amor para Recordar",
+          "year": 2002,
+          "poster_path": "/8lUYMvWdHA0Q0k5F76RQCeCBUkA.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 1000837,
+          "title": "Ainda Estou Aqui",
+          "year": 2024,
+          "poster_path": "/gZnsMbhCvhzAQlKaVpeFRHYjGyb.jpg",
+          "rating": 4.5
+        }
+      ]
+    }
+  ],
+  "conflict": {
+    "first": {
+      "temperament": "fear",
+      "name": "Medo",
+      "label": "Tem alguma coisa errada aqui",
+      "film": {
+        "tmdb_id": 694,
+        "title": "O Iluminado",
+        "year": 1980,
+        "poster_path": "/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
+        "rating": 5.0
+      }
+    },
+    "second": {
+      "temperament": "romance",
+      "name": "Romance",
+      "label": "Gente que demora pra se beijar",
+      "film": {
+        "tmdb_id": 4348,
+        "title": "Orgulho e Preconceito",
+        "year": 2005,
+        "poster_path": "/o8UhmEbWPHmTUxP0lMuCoqNkbB3.jpg",
+        "rating": 5.0
+      }
+    },
+    "text": "Se tocarem a campainha de madrugada, você abre. Nos dois tipos de filme."
+  },
+  "directors": {
+    "people": [
+      {
+        "tmdb_id": 12453,
+        "name": "Wong Kar-wai",
+        "film_count": 10,
+        "photo_path": "/cHW4xmQaHkoXIg5TZ0om6XyHuSJ.jpg",
+        "films": [
+          {
+            "tmdb_id": 843,
+            "title": "Amor à Flor da Pele",
+            "year": 2000,
+            "poster_path": "/8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 11104,
+            "title": "Amores Expressos",
+            "year": 1994,
+            "poster_path": "/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 11220,
+            "title": "Anjos Caídos",
+            "year": 1995,
+            "poster_path": "/yyM9BPdwttK5LKZSLvHae7QPKo1.jpg",
+            "rating": 5.0
+          }
+        ]
+      },
+      {
+        "tmdb_id": 11770,
+        "name": "John Carpenter",
+        "film_count": 9,
+        "photo_path": "/3Qp0mg61u1qSZNJh30BFEUZrIMG.jpg",
+        "films": [
+          {
+            "tmdb_id": 1091,
+            "title": "O Enigma de Outro Mundo",
+            "year": 1982,
+            "poster_path": "/tzGY49kseSE9QAKk47uuDGwnSCu.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 948,
+            "title": "Halloween - A Noite do Terror",
+            "year": 1978,
+            "poster_path": "/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 8337,
+            "title": "Eles Vivem",
+            "year": 1988,
+            "poster_path": "/ngnybFTuopfbfmmEeX9jjBQQmF6.jpg",
+            "rating": 4.5
+          }
+        ]
+      },
+      {
+        "tmdb_id": 224,
+        "name": "David Cronenberg",
+        "film_count": 9,
+        "photo_path": "/3xh4e2gWHDilMLtucHzDGsmJMuQ.jpg",
+        "films": [
+          {
+            "tmdb_id": 9426,
+            "title": "A Mosca",
+            "year": 1986,
+            "poster_path": "/8gZWMhJHRvaXdXsNhERtqNHYpH3.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 59,
+            "title": "Marcas da Violência",
+            "year": 2005,
+            "poster_path": "/rrc6GiAKHDrUjp8OmdVng9hRWBn.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 2252,
+            "title": "Senhores do Crime",
+            "year": 2007,
+            "poster_path": "/nLwv1pxRCRZucQaqs6oPkq7HH3K.jpg",
+            "rating": 4.5
+          }
+        ]
+      },
+      {
+        "tmdb_id": 4955,
+        "name": "Dario Argento",
+        "film_count": 8,
+        "photo_path": "/2WjQlcLxhvmO9NtCfNh2npMVYqp.jpg",
+        "films": [
+          {
+            "tmdb_id": 20126,
+            "title": "Prelúdio para Matar",
+            "year": 1975,
+            "poster_path": "/wq7RxV5gMvgO0EKeWpNhegnpJBh.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 11906,
+            "title": "Suspiria",
+            "year": 1977,
+            "poster_path": "/f4EJQrq5bKCqJK6I5moST9kur2p.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 20345,
+            "title": "O Pássaro das Plumas de Cristal",
+            "year": 1970,
+            "poster_path": "/dpALRkwodEIT7TGX9SqTgwVNn0i.jpg",
+            "rating": 4.5
+          }
+        ]
+      },
+      {
+        "tmdb_id": 5026,
+        "name": "Akira Kurosawa",
+        "film_count": 6,
+        "photo_path": "/ca8fRqLDfTJTCamLKHp70up23ET.jpg",
+        "films": [
+          {
+            "tmdb_id": 346,
+            "title": "Os Sete Samurais",
+            "year": 1954,
+            "poster_path": "/lOMGc8bnSwQhS4XyE1S99uH8NXf.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 548,
+            "title": "Rashomon",
+            "year": 1950,
+            "poster_path": "/ijWibsAU1iBcCD8tuIZfTmDzMVE.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 11645,
+            "title": "Ran",
+            "year": 1985,
+            "poster_path": "/dGgiXMWDcS5aJTBEFu7bmaQPNox.jpg",
+            "rating": 5.0
+          }
+        ]
+      }
+    ],
+    "text": "Se Wong Kar-wai e John Carpenter ligassem na mesma hora, eu não sei quem você atendia."
+  },
+  "timeline": {
+    "decades": [
+      {
+        "decade": 1920,
+        "film_count": 2
+      },
+      {
+        "decade": 1930,
+        "film_count": 5
+      },
+      {
+        "decade": 1940,
+        "film_count": 4
+      },
+      {
+        "decade": 1950,
+        "film_count": 9
+      },
+      {
+        "decade": 1960,
+        "film_count": 23
+      },
+      {
+        "decade": 1970,
+        "film_count": 28
+      },
+      {
+        "decade": 1980,
+        "film_count": 74
+      },
+      {
+        "decade": 1990,
+        "film_count": 60
+      },
+      {
+        "decade": 2000,
+        "film_count": 60
+      },
+      {
+        "decade": 2010,
+        "film_count": 71
+      },
+      {
+        "decade": 2020,
+        "film_count": 6
+      }
+    ],
+    "span_years": 105,
+    "home_decade": 1980,
+    "oldest": {
+      "tmdb_id": 234,
+      "title": "O Gabinete do Dr. Caligari",
+      "year": 1920,
+      "poster_path": "/myK9DeIsXWGKgUTZyGXg2IfFk0W.jpg",
+      "rating": 4.5
+    },
+    "highlights": [
+      {
+        "tmdb_id": 694,
+        "title": "O Iluminado",
+        "year": 1980,
+        "poster_path": "/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
+        "rating": 5.0
+      },
+      {
+        "tmdb_id": 13,
+        "title": "Forrest Gump: O Contador de Histórias",
+        "year": 1994,
+        "poster_path": "/Cw4hIUIAmSYfK9QfaUW5igp9La.jpg",
+        "rating": 5.0
+      },
+      {
+        "tmdb_id": 496243,
+        "title": "Parasita",
+        "year": 2019,
+        "poster_path": "/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+        "rating": 5.0
+      }
+    ],
+    "text": "Sua década é a de 80. Dá pra ouvir o sintetizador daqui."
+  },
+  "places": {
+    "country_count": 23,
+    "countries": [
+      {
+        "code": "US",
+        "name": "Estados Unidos",
+        "film_count": 200
+      },
+      {
+        "code": "GB",
+        "name": "Reino Unido",
+        "film_count": 32
+      },
+      {
+        "code": "IT",
+        "name": "Itália",
+        "film_count": 32
+      },
+      {
+        "code": "FR",
+        "name": "França",
+        "film_count": 27
+      },
+      {
+        "code": "JP",
+        "name": "Japão",
+        "film_count": 19
+      },
+      {
+        "code": "HK",
+        "name": "Hong Kong",
+        "film_count": 14
+      },
+      {
+        "code": "BR",
+        "name": "Brasil",
+        "film_count": 10
+      },
+      {
+        "code": "CA",
+        "name": "Canadá",
+        "film_count": 8
+      }
+    ],
+    "text": "O Reino Unido apareceu tanto que eu fui buscar um guarda-chuva."
+  },
+  "credits": {
+    "director": {
+      "tmdb_id": 12453,
+      "name": "Wong Kar-wai",
+      "film_count": 10,
+      "photo_path": "/cHW4xmQaHkoXIg5TZ0om6XyHuSJ.jpg",
+      "films": [
+        {
+          "tmdb_id": 843,
+          "title": "Amor à Flor da Pele",
+          "year": 2000,
+          "poster_path": "/8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 11104,
+          "title": "Amores Expressos",
+          "year": 1994,
+          "poster_path": "/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 11220,
+          "title": "Anjos Caídos",
+          "year": 1995,
+          "poster_path": "/yyM9BPdwttK5LKZSLvHae7QPKo1.jpg",
+          "rating": 5.0
+        }
+      ]
+    },
+    "writer": {
+      "tmdb_id": 4955,
+      "name": "Dario Argento",
+      "film_count": 9,
+      "photo_path": "/2WjQlcLxhvmO9NtCfNh2npMVYqp.jpg",
+      "films": [
+        {
+          "tmdb_id": 20126,
+          "title": "Prelúdio para Matar",
+          "year": 1975,
+          "poster_path": "/wq7RxV5gMvgO0EKeWpNhegnpJBh.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 11906,
+          "title": "Suspiria",
+          "year": 1977,
+          "poster_path": "/f4EJQrq5bKCqJK6I5moST9kur2p.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 20345,
+          "title": "O Pássaro das Plumas de Cristal",
+          "year": 1970,
+          "poster_path": "/dpALRkwodEIT7TGX9SqTgwVNn0i.jpg",
+          "rating": 4.5
+        }
+      ]
+    },
+    "cinematographer": {
+      "tmdb_id": 1060,
+      "name": "Dean Cundey",
+      "film_count": 9,
+      "photo_path": "/5f95wKLwh4OTjGEzNkDhOdixDxU.jpg",
+      "films": [
+        {
+          "tmdb_id": 1091,
+          "title": "O Enigma de Outro Mundo",
+          "year": 1982,
+          "poster_path": "/tzGY49kseSE9QAKk47uuDGwnSCu.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 948,
+          "title": "Halloween - A Noite do Terror",
+          "year": 1978,
+          "poster_path": "/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 6978,
+          "title": "Os Aventureiros do Bairro Proibido",
+          "year": 1986,
+          "poster_path": "/gI2Qs1yTTj3NcESJyttCkbmJ4k9.jpg",
+          "rating": 4.5
+        }
+      ]
+    },
+    "composer": {
+      "tmdb_id": 1259,
+      "name": "Ennio Morricone",
+      "film_count": 11,
+      "photo_path": "/lMID2Ovs2PUPLfHhA4YgBbiQJEW.jpg",
+      "films": [
+        {
+          "tmdb_id": 429,
+          "title": "Três Homens em Conflito",
+          "year": 1966,
+          "poster_path": "/bX2xnavhMYjWDoZp1VM6VnU1xwe.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 1091,
+          "title": "O Enigma de Outro Mundo",
+          "year": 1982,
+          "poster_path": "/tzGY49kseSE9QAKk47uuDGwnSCu.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 335,
+          "title": "Era uma Vez no Oeste",
+          "year": 1968,
+          "poster_path": "/qbYgqOczabWNn2XKwgMtVrntD6P.jpg",
+          "rating": 5.0
+        }
+      ]
+    },
+    "cast": [
+      {
+        "tmdb_id": 1337,
+        "name": "Tony Leung Chiu-wai",
+        "film_count": 7,
+        "photo_path": "/idGzkwbm0BiLdrrKfcXecFNXbDu.jpg",
+        "films": [
+          {
+            "tmdb_id": 843,
+            "title": "Amor à Flor da Pele",
+            "year": 2000,
+            "poster_path": "/8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 11104,
+            "title": "Amores Expressos",
+            "year": 1994,
+            "poster_path": "/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 18329,
+            "title": "Felizes Juntos",
+            "year": 1997,
+            "poster_path": "/kO4KjUkQOfWSBw06Bdl7m6AlEP7.jpg",
+            "rating": 5.0
+          }
+        ]
+      },
+      {
+        "tmdb_id": 1925,
+        "name": "Vincent Cassel",
+        "film_count": 5,
+        "photo_path": "/mItyAI8nARbG9THVV9vnQgiQfEe.jpg",
+        "films": [
+          {
+            "tmdb_id": 406,
+            "title": "O Ódio",
+            "year": 1995,
+            "poster_path": "/OHdz4GxlkcdLubyo7bSoIBkibu.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 44214,
+            "title": "Cisne Negro",
+            "year": 2010,
+            "poster_path": "/viWheBd44bouiLCHgNMvahLThqx.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 2252,
+            "title": "Senhores do Crime",
+            "year": 2007,
+            "poster_path": "/nLwv1pxRCRZucQaqs6oPkq7HH3K.jpg",
+            "rating": 4.5
+          }
+        ]
+      },
+      {
+        "tmdb_id": 85,
+        "name": "Johnny Depp",
+        "film_count": 5,
+        "photo_path": "/k2xt6EUxQDwYRKIyI4IBdZxfs8n.jpg",
+        "films": [
+          {
+            "tmdb_id": 162,
+            "title": "Edward Mãos de Tesoura",
+            "year": 1990,
+            "poster_path": "/e0FqKFvGPdQNWG8tF9cZBtev9Em.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 1587,
+            "title": "Gilbert Grape: Aprendiz de Sonhador",
+            "year": 1993,
+            "poster_path": "/8FxWgsfDNosewo7H65oE4QkOb7g.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 2668,
+            "title": "A Lenda do Cavaleiro Sem Cabeça",
+            "year": 1999,
+            "poster_path": "/1GuK965FLJxqUw9fd1pmvjbFAlv.jpg",
+            "rating": 4.0
+          }
+        ]
+      },
+      {
+        "tmdb_id": 1339,
+        "name": "Zhang Ziyi",
+        "film_count": 5,
+        "photo_path": "/6DUCAJzpw06VoAA9VWrvB2g4dpq.jpg",
+        "films": [
+          {
+            "tmdb_id": 1904,
+            "title": "Memórias de uma Gueixa",
+            "year": 2005,
+            "poster_path": "/pBwYsQaSTgnPphIy02DJjCF2cqs.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 844,
+            "title": "2046: Os Segredos do Amor",
+            "year": 2004,
+            "poster_path": "/jIN65qw0Giplo4CshzMrxz204Wn.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 146,
+            "title": "O Tigre e o Dragão",
+            "year": 2000,
+            "poster_path": "/iNDVBFNz4XyYzM9Lwip6atSTFqf.jpg",
+            "rating": 4.0
+          }
+        ]
+      },
+      {
+        "tmdb_id": 44959,
+        "name": "Daria Nicolodi",
+        "film_count": 5,
+        "photo_path": "/9cfqgKunrAX5g86WvHnSKG8NVOi.jpg",
+        "films": [
+          {
+            "tmdb_id": 20126,
+            "title": "Prelúdio para Matar",
+            "year": 1975,
+            "poster_path": "/wq7RxV5gMvgO0EKeWpNhegnpJBh.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 29161,
+            "title": "Phenomena",
+            "year": 1985,
+            "poster_path": "/dhk14s8ogQkbf6re3HLKV2UBHjx.jpg",
+            "rating": 4.0
+          },
+          {
+            "tmdb_id": 29702,
+            "title": "Tenebre",
+            "year": 1982,
+            "poster_path": "/uWNCyUX9sjtnhleqyw2W5ECijlP.jpg",
+            "rating": 4.0
+          }
+        ]
+      },
+      {
+        "tmdb_id": 204,
+        "name": "Kate Winslet",
+        "film_count": 5,
+        "photo_path": "/cPRq7uH3PIFcHilP15BrMKunink.jpg",
+        "films": [
+          {
+            "tmdb_id": 597,
+            "title": "Titanic",
+            "year": 1997,
+            "poster_path": "/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 345920,
+            "title": "Beleza Oculta",
+            "year": 2016,
+            "poster_path": "/4vfqosgik5pLb32RpskYifp8PWJ.jpg",
+            "rating": 4.0
+          },
+          {
+            "tmdb_id": 8055,
+            "title": "O Leitor",
+            "year": 2008,
+            "poster_path": "/r0WURbmnhgKeBpHcpDULBgRedQM.jpg",
+            "rating": 4.0
+          }
+        ]
+      },
+      {
+        "tmdb_id": 9221,
+        "name": "Donald Pleasence",
+        "film_count": 5,
+        "photo_path": "/crtSwLnlrEidYFPupkVBSL9wK9Z.jpg",
+        "films": [
+          {
+            "tmdb_id": 948,
+            "title": "Halloween - A Noite do Terror",
+            "year": 1978,
+            "poster_path": "/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg",
+            "rating": 4.5
+          },
+          {
+            "tmdb_id": 1103,
+            "title": "Fuga de Nova York",
+            "year": 1981,
+            "poster_path": "/vH9llaphjAssRGi0k7e75tD40Ce.jpg",
+            "rating": 4.0
+          },
+          {
+            "tmdb_id": 29161,
+            "title": "Phenomena",
+            "year": 1985,
+            "poster_path": "/dhk14s8ogQkbf6re3HLKV2UBHjx.jpg",
+            "rating": 4.0
+          }
+        ]
+      },
+      {
+        "tmdb_id": 7450,
+        "name": "Toshirō Mifune",
+        "film_count": 4,
+        "photo_path": "/cZ5ybA7cDA0EBMaM5jX2f7RNBVb.jpg",
+        "films": [
+          {
+            "tmdb_id": 346,
+            "title": "Os Sete Samurais",
+            "year": 1954,
+            "poster_path": "/lOMGc8bnSwQhS4XyE1S99uH8NXf.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 548,
+            "title": "Rashomon",
+            "year": 1950,
+            "poster_path": "/ijWibsAU1iBcCD8tuIZfTmDzMVE.jpg",
+            "rating": 5.0
+          },
+          {
+            "tmdb_id": 11878,
+            "title": "Yojimbo, o Guarda-Costas",
+            "year": 1961,
+            "poster_path": "/tN7kYPjRhDolpui9sc9Eq9n5b2O.jpg",
+            "rating": 5.0
+          }
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "detector": "movement_passport",
+      "theme": "movements",
+      "intensity": "strong",
+      "text": "São 4 movimentos diferentes, Nova Hollywood e Segunda Onda de Hong Kong entre os que mais aparecem. Daqui a pouco você me corrige no jantar.",
+      "short_text": "4 movimentos e você nem saiu do sofá.",
+      "evidence": [
+        {
+          "tmdb_id": 694,
+          "title": "O Iluminado",
+          "year": 1980,
+          "poster_path": "/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 11104,
+          "title": "Amores Expressos",
+          "year": 1994,
+          "poster_path": "/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 578,
+          "title": "Tubarão",
+          "year": 1975,
+          "poster_path": "/lxM6kqilAdpdhqUl2biYp5frUxE.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 11220,
+          "title": "Anjos Caídos",
+          "year": 1995,
+          "poster_path": "/yyM9BPdwttK5LKZSLvHae7QPKo1.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 9552,
+          "title": "O Exorcista",
+          "year": 1973,
+          "poster_path": "/5x0CeVHJI8tcDx8tUUwYHQSNILq.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 18329,
+          "title": "Felizes Juntos",
+          "year": 1997,
+          "poster_path": "/kO4KjUkQOfWSBw06Bdl7m6AlEP7.jpg",
+          "rating": 5.0
+        }
+      ]
+    },
+    {
+      "detector": "decade_home",
+      "theme": "time",
+      "intensity": "medium",
+      "text": "22% dos filmes são dos anos 80, *O Iluminado* entre eles. Eu chamaria de mania, com carinho.",
+      "short_text": "Se procurarem você, tá nos anos 80.",
+      "evidence": [
+        {
+          "tmdb_id": 694,
+          "title": "O Iluminado",
+          "year": 1980,
+          "poster_path": "/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 1091,
+          "title": "O Enigma de Outro Mundo",
+          "year": 1982,
+          "poster_path": "/tzGY49kseSE9QAKk47uuDGwnSCu.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 11216,
+          "title": "Cinema Paradiso",
+          "year": 1988,
+          "poster_path": "/aRgPnx4aPS96f7CnhJH7IG5dN1A.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 1955,
+          "title": "O Homem Elefante",
+          "year": 1980,
+          "poster_path": "/u0wpPYjuSt8DIe1Y3Vapnh8jcKE.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 793,
+          "title": "Veludo Azul",
+          "year": 1986,
+          "poster_path": "/6v1zYh2FKOYVddY5pCQhd4PO9uX.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 25237,
+          "title": "Vá e Veja",
+          "year": 1985,
+          "poster_path": "/qNbMsKVzigERgJUbwf8pKyZogpb.jpg",
+          "rating": 5.0
+        }
+      ]
+    },
+    {
+      "detector": "country_affair",
+      "theme": "geography",
+      "intensity": "light",
+      "text": "32 filmes com o mesmo carimbo, Itália. Achou que eu não ia notar.",
+      "short_text": "Lá na Itália já sabem o seu pedido.",
+      "evidence": [
+        {
+          "tmdb_id": 637,
+          "title": "A Vida é Bela",
+          "year": 1997,
+          "poster_path": "/74hLDKjD5aGYOotO6esUVaeISa2.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 429,
+          "title": "Três Homens em Conflito",
+          "year": 1966,
+          "poster_path": "/bX2xnavhMYjWDoZp1VM6VnU1xwe.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 335,
+          "title": "Era uma Vez no Oeste",
+          "year": 1968,
+          "poster_path": "/qbYgqOczabWNn2XKwgMtVrntD6P.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 11216,
+          "title": "Cinema Paradiso",
+          "year": 1988,
+          "poster_path": "/aRgPnx4aPS96f7CnhJH7IG5dN1A.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 938,
+          "title": "Por uns Dólares a Mais",
+          "year": 1965,
+          "poster_path": "/ooqASvA7qxlTVKL3KwOzBwy57Dh.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 5156,
+          "title": "Ladrões de Bicicleta",
+          "year": 1948,
+          "poster_path": "/fGvWNHxCaYX4UgnByZXytPjZRzP.jpg",
+          "rating": 5.0
+        }
+      ]
+    },
+    {
+      "detector": "director_actor_duo",
+      "theme": "authors",
+      "intensity": "strong",
+      "text": "Wong Kar-wai chama, Tony Leung Chiu-wai aparece e você senta. Já foram 6 vezes.",
+      "short_text": "Wong Kar-wai e Tony Leung Chiu-wai só começam quando você senta.",
+      "evidence": [
+        {
+          "tmdb_id": 843,
+          "title": "Amor à Flor da Pele",
+          "year": 2000,
+          "poster_path": "/8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 11104,
+          "title": "Amores Expressos",
+          "year": 1994,
+          "poster_path": "/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 18329,
+          "title": "Felizes Juntos",
+          "year": 1997,
+          "poster_path": "/kO4KjUkQOfWSBw06Bdl7m6AlEP7.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 844,
+          "title": "2046: Os Segredos do Amor",
+          "year": 2004,
+          "poster_path": "/jIN65qw0Giplo4CshzMrxz204Wn.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 44865,
+          "title": "O Grande Mestre",
+          "year": 2013,
+          "poster_path": "/ydBVVIscL6TsX5hYztA5YpBCwJ3.jpg",
+          "rating": 4.0
+        },
+        {
+          "tmdb_id": 40751,
+          "title": "Cinzas do Passado",
+          "year": 1994,
+          "poster_path": "/ciyEwAbvoMHPP3281cgSnfslu43.jpg",
+          "rating": 4.0
+        }
+      ]
+    },
+    {
+      "detector": "cinematographer_thread",
+      "theme": "b_side",
+      "intensity": "medium",
+      "text": "5 diretores diferentes e a mesma pessoa cuidando da luz, Dean Cundey. São 9 filmes, e ninguém te avisou.",
+      "short_text": "Atrás da câmera, Dean Cundey. De novo.",
+      "evidence": [
+        {
+          "tmdb_id": 1091,
+          "title": "O Enigma de Outro Mundo",
+          "year": 1982,
+          "poster_path": "/tzGY49kseSE9QAKk47uuDGwnSCu.jpg",
+          "rating": 5.0
+        },
+        {
+          "tmdb_id": 948,
+          "title": "Halloween - A Noite do Terror",
+          "year": 1978,
+          "poster_path": "/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 6978,
+          "title": "Os Aventureiros do Bairro Proibido",
+          "year": 1986,
+          "poster_path": "/gI2Qs1yTTj3NcESJyttCkbmJ4k9.jpg",
+          "rating": 4.5
+        },
+        {
+          "tmdb_id": 1103,
+          "title": "Fuga de Nova York",
+          "year": 1981,
+          "poster_path": "/vH9llaphjAssRGi0k7e75tD40Ce.jpg",
+          "rating": 4.0
+        },
+        {
+          "tmdb_id": 790,
+          "title": "A Bruma Assassina",
+          "year": 1980,
+          "poster_path": "/12EeSboRofP3CI4SPmMFNNXCbtY.jpg",
+          "rating": 4.0
+        },
+        {
+          "tmdb_id": 1581,
+          "title": "O Amor Não Tira Férias",
+          "year": 2006,
+          "poster_path": "/h1ITOpvJN3Tw4Sy60w2QTfYMvdd.jpg",
+          "rating": 3.5
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

@@ -3,11 +3,25 @@ export_invalid = "This file doesn't look like a Letterboxd export. It's the .zip
 export_too_large = "This file is bigger than a Letterboxd export usually is."
 export_corrupted = "We couldn't open this .zip. Download the export again and give it another try."
 username_invalid = "That doesn't look like a Letterboxd username: 2 to 15 characters, only letters, numbers and _."
-profile_not_found = "We couldn't find that profile. Check the name or upload your full export."
-letterboxd_unavailable = "Letterboxd isn't answering right now. Try again, or upload your full export."
+profile_not_found = "We couldn't find that profile, or it's private. Check the name and try again."
+letterboxd_unavailable = "Letterboxd isn't answering right now. Try again in a few minutes."
 feed_invalid = "Letterboxd sent back something we couldn't read. Try again in a moment."
 catalog_unavailable = "The film catalog isn't answering. Try again in a minute."
 reference_unavailable = "The movements and awards database isn't answering. Your profile comes without that part for now."
+catalog_access_denied = "The film catalog didn't let us in. That's on us, not on your profile."
+too_few_films = "We recognized only a few films on your list. Log some more on Letterboxd and come back."
+too_many_analyses = "The queue is full right now. Try again in a minute."
+analysis_not_found = "That analysis is gone. Run it again: what was already read is saved, so it goes much faster."
+request_invalid = "The request came in incomplete. Send at least the username."
+page_not_found = "That page doesn't exist."
+internal_error = "Something broke on our side. Try again; if it keeps happening, it's on us."
+
+# Versions with the numbers, used when the error carries the details
+[errors.detailed]
+too_few_films = "Only {count} films recognized; the analysis needs at least {minimum}."
+
+[warnings]
+unmatched_films = "{count} films weren't recognized and were left out."
 
 [cli]
 file_not_found = "File not found: {path}"
@@ -82,16 +96,22 @@ no_population = "There is no calibrated population yet. Run calibration first; a
 reading = "{name}: {value} · percentile {percentile} · {pole} (strength {strength})"
 small_sample = "{name}: no value (sample of {sample}, minimum {minimum})"
 not_calibrated = "{name}: {value} · no population to compare with"
-too_few_films = "Only {count} films recognized; the analysis needs at least {minimum}."
 
 [cli.calibrate]
 summary = "Profiles used: {used} of {listed} with a film list (left out: {skipped} with fewer than {minimum} films)"
 written = "Population {version} written to {path}"
 axis_title = "Distribution per axis (n · p10 · p50 · p90)"
 axis_line = "{name}: {sample} · {p10} · {p50} · {p90}"
-titles_title = "Titles in the population ({profiles} profiles; RN-46 target: up to 12% each, No Label up to 8%)"
+titles_title = "Strongest pole of each profile ({profiles} profiles; reference: up to 12% each, No Label up to 8%)"
+leaders_title = "Leading temperament"
+conflicts_title = "Pairs in conflict (most common)"
+no_conflict = "No conflict"
 detectors_title = "Fire rate per detector (RN-58 target: between 0.5% and 50%)"
 eligible = "Eligible findings per profile: median {median}; short profiles (RN-59): {short} of {profiles}"
+selected = "Selected findings per profile: median {median}"
+
+[cli.serve]
+listening = "Lettergraph is up at {address}. Ctrl+C to stop."
 
 [genres]
 28 = "Action"
@@ -115,29 +135,15 @@ eligible = "Eligible findings per profile: median {median}; short profiles (RN-5
 37 = "Western"
 
 [cli.analyze]
-title = "{title}"
-title_with_complement = "{title} · {complement}"
-untitled = "No Label"
+findings_title = "Findings"
 short = "Short profile: only {count} findings cleared the bar."
 provisional = "No calibrated population: surprises are provisional."
+traits_title = "Leading traits (films · share · strength)"
+trait_line = "{name} ({trait}): {count} · {share} · {strength}"
+temperaments_title = "Temperaments (radar height · share · films)"
+temperament_line = "{name}: {level} · {share} · {count}"
 explain_title = "Every candidate finding (surprise · confidence · score)"
 explain_line = "{mark} {detector}: {surprise} · {confidence} · {score} · {text}"
-
-[findings]
-director_never_disappoints = "Never gave {director} less than {lowest}. {count} films, zero letdowns."
-director_grudge = "{count} films by {director}, averaging {average}. And you keep watching."
-women_directors = "{share} of your films are directed by women ({count} of {total})."
-hidden_treasure = "{film}: almost nobody has seen it, and you gave it {rating}. Someone has to spread the word."
-obscure_share = "{share} of your films are the kind almost nobody has seen."
-personal_canon = "The film only you love: {film}. You gave it {rating}, and almost nobody agrees."
-personal_heresy = "{rating} for {film}, one of the crowd's darlings. Someone had to be brave."
-country_count = "{count} countries in {total} films. You've been around the world."
-language_count = "Your films speak {count} languages. Subtitles were never a problem."
-oldest_film = "Your oldest film is from {year}: {film}."
-silent_era = "{count} silent films, starting with {film}. You hear what nobody says."
-longest_film = "{film}, {runtime}. Respect."
-movement_passport = "You've been through {count} film movements, from {first} to {second}."
-highbrow_lowbrow = "{highbrow}, 5 stars. {lowbrow}, 5 stars. You contain multitudes."
 
 [titles]
 untitled = "No Label"

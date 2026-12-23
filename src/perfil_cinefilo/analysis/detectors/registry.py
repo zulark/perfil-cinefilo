@@ -1,4 +1,9 @@
+from perfil_cinefilo.analysis.detectors import eras, geography, people, taste
 from perfil_cinefilo.analysis.detectors.base import Detector
-from perfil_cinefilo.analysis.detectors.first_batch import DETECTORS as FIRST_BATCH
 
-DETECTORS: tuple[Detector, ...] = FIRST_BATCH
+DETECTORS: tuple[Detector, ...] = (
+    *people.DETECTORS,
+    *eras.DETECTORS,
+    *geography.DETECTORS,
+    *taste.DETECTORS,
+)

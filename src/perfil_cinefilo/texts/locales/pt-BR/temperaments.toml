@@ -1,0 +1,345 @@
+# lead, second e missing: cena dos temperamentos ({count} filmes daquele temperamento).
+# aside: frase solta no meio da leitura. link: passagem para um traço deste temperamento.
+# undertone e absent: fim da leitura. label: lado do conflito quando não há traço para citar.
+
+[enchantment]
+name = "Encantamento"
+label = "Castelo com bruxa dentro"
+lead = [
+  "{count} filmes com bruxa ou com gente cantando. Às vezes a bruxa canta.",
+  "Ganhou o encantamento. Eu esqueci um casaco na sua casa e ele voltou falando.",
+]
+second = [
+  "Em segundo vem o encantamento, com {count} filmes e um bicho que fala.",
+  "E aí, do nada, alguém canta.",
+]
+missing = [
+  "Fada por aqui faz visita rápida. {count} filmes e tchau.",
+  "O dragão ficou esperando lá fora.",
+]
+aside = ["Eu respondi pro espelho, só pra constar.", "O gato falou. Você nem piscou.", "Saí cantando."]
+link = ["Ah, e tem a hora da bruxa.", "Aí alguém começa a cantar.", "Agora vem a parte com varinha."]
+undertone = [
+  "Ah, e escondido aí no meio tem uns desenhos. Você ia deixar eu ir embora sem falar nada?",
+  "De vez em quando você larga tudo isso e vai passar uma hora e meia com um dragão. Faz bem, continua.",
+]
+absent = [
+  "Fada é que tá difícil por aqui. Quando alguém começa a cantar na rua, você já tá procurando o controle.",
+  "Faltou varinha. Eu entendo, esquilo costurando vestido é pedir muito de quem trabalhou o dia inteiro.",
+  "Bicho falante você tentou {count} vezes e continua desconfiando. Um deles deve ter cantado.",
+]
+guesses = [
+  "Um dia você empurrou o fundo de um armário só pra conferir. Não abriu.",
+  "Se um gato te olha muito tempo, você pergunta o que foi.",
+]
+
+[romance]
+name = "Romance"
+label = "Beijo na rodoviária"
+lead = [
+  "{count} filmes de gente que se gosta e demora pra falar. Alguém liga pra essa gente.",
+  "Romance na frente. Você tava torcendo desde os créditos, eu sei.",
+]
+second = [
+  "Logo atrás vem o romance, com {count} filmes e a flor meio amassada.",
+  "Em segundo lugar tem beijo. Bastante.",
+]
+missing = [
+  "Romance eu procurei e só achei {count}.",
+  "O casal mandou lembranças.",
+]
+aside = ["Beija logo.", "Eu também torci, não vou mentir.", "Alguém devia ter corrido atrás do táxi."]
+link = ["Aí entra um casal.", "Mas você também tem coração, eu achei.", "E no meio disso, duas pessoas se olham."]
+undertone = [
+  "E você torce pelo casal, mesmo quando o filme é sobre outra coisa. Eu vi você procurando os dois no fundo da cena.",
+  "Tem um romance miúdo correndo por baixo disso tudo. Uma mão que demora a soltar a outra, e você voltou pra ver de novo.",
+]
+absent = [
+  "Romance não é muito com você. Quando os dois finalmente se beijam você aproveita pra buscar água.",
+  "São {count} filmes de amor, e em todos eu te imagino olhando a hora enquanto ele corre pelo aeroporto.",
+  "Cadê os casais? Devem estar se declarando em outro lugar. Com música. Você agradece.",
+]
+guesses = [
+  "Certeza que você inventa a história inteira de um casal desconhecido no ônibus.",
+  "Você sabe o minuto exato em que eles deviam ter se beijado e não se beijaram.",
+]
+
+[youth]
+name = "Juventude"
+label = "Bilhete no recreio"
+lead = [
+  "{count} filmes de uma turma que devia ter ficado em casa. Você iria junto.",
+  "Deu juventude. Tira o tênis antes de pisar no tapete.",
+]
+second = [
+  "Em segundo vem a juventude, com {count} filmes e a mochila aberta.",
+  "E tem uma turma fazendo barulho no quarto ao lado.",
+]
+missing = [
+  "Pelo pátio da escola você passou em {count} filmes, de cabeça baixa.",
+  "Adolescente, só de passagem.",
+]
+aside = ["Alguém avisa os pais.", "Era pra ter voltado às dez.", "Eu também teria pulado o muro."]
+link = ["Aí toca o sinal do recreio.", "E de repente todo mundo tem dezesseis anos.", "Tem a parte da escola também."]
+undertone = [
+  "E tem uns filmes de escola aí no meio. Você ainda sonha que tem prova e não estudou, né.",
+  "Uma parte de você nunca devolveu a chave do armário da escola. Dá pra ver daqui.",
+]
+absent = [
+  "Do colégio você não quis saber muito. O baile e a primeira festa ficaram no passado, de preferência trancados.",
+  "Nos seus filmes todo mundo já paga boleto. Gente de quinze anos você cumprimenta e segue.",
+  "Filme de escola, só {count}. Você já fez essa prova uma vez e achou que bastava.",
+]
+guesses = [
+  "Você lembra a música que tocava no ônibus da excursão. A letra inteira.",
+  "Existe um caderno seu com nome de banda na capa. Tá na casa da sua mãe.",
+]
+
+[irony]
+name = "Ironia"
+label = "Riso fora de hora"
+lead = [
+  "{count} filmes que prometeram ser sérios e não aguentaram.",
+  "Ironia em primeiro. Eu ia fazer um discurso, mas você ia imitar.",
+]
+second = [
+  "Logo atrás vem a ironia, com {count} filmes e um comentário.",
+  "Em segundo, a piada. Ela chegou atrasada de propósito.",
+]
+missing = [
+  "Só {count} filmes pra rir. O resto você viu de testa franzida.",
+  "Piada, quase nenhuma. Tá tudo certo aí?",
+]
+aside = ["Eu ri. Desculpa.", "Era pra ser sério, essa parte.", "Quem riu, saia da sala."]
+link = ["E no meio disso você ri.", "Aí alguém cai da cadeira.", "Tem piada também, calma."]
+undertone = [
+  "E você deu risada em pelo menos metade disso. Inclusive na parte do enterro.",
+  "O riso entra pela porta de serviço. A cena tá séria e você já viu o figurante tropeçando lá atrás.",
+]
+absent = [
+  "Comédia quase não tem. Você entra no filme de casaco abotoado e espera que ele se comporte.",
+  "Eu levei uma torta pra jogar em alguém e fiquei segurando quase a lista inteira.",
+  "Quando um filme pisca pra você, você olha pra trás pra ver com quem ele tá falando.",
+]
+guesses = [
+  "Teve uma missa em que você precisou sair pra rir lá fora.",
+  "Sua mensagem mais sincera terminou com “kkk brincadeira”.",
+]
+
+[adrenaline]
+name = "Adrenalina"
+label = "Motor ligado e pavio curto"
+lead = [
+  "{count} filmes de gente correndo. Eu cansei lendo.",
+  "Adrenalina em primeiro lugar, chegou pelo telhado.",
+]
+second = [
+  "Logo atrás vem a adrenalina, com {count} filmes e cheiro de pneu.",
+  "Em segundo, um carro de ré numa escada.",
+]
+missing = [
+  "O carro da fuga saiu da garagem {count} vezes. Em primeira.",
+  "Explosão, quase nenhuma. Seus vizinhos agradecem.",
+]
+aside = ["Segura aí.", "Eu precisei sentar.", "O carro era alugado."]
+link = ["Aí alguém pisa no acelerador.", "E depois disso explode uma coisa.", "Tem gente correndo também."]
+undertone = [
+  "De vez em quando você quer só ver um caminhão capotar. Tá tudo bem, todo mundo tem disso.",
+  "E tem uma perna sua que não para quieta. Ela escolheu alguns desses filmes, dá pra notar.",
+]
+absent = [
+  "Pouca correria por aqui. Se aparecesse uma bomba, vocês iam conversar com ela.",
+  "Carro explodindo não te diz muita coisa. Você prefere um jantar difícil, com gente passando o arroz.",
+  "Eu procurei uma perseguição e achei duas pessoas se evitando na rua. Conta?",
+]
+guesses = [
+  "Tem cara de quem desce escada comum fugindo de uma explosão.",
+  "Você freia junto no banco do passageiro.",
+]
+
+[other_worlds]
+name = "Outros mundos"
+label = "Nave e fim do mundo"
+lead = [
+  "{count} filmes longe daqui. Você já pensou em aparecer pra jantar?",
+  "Os outros mundos ganharam. Seu fuso horário deve ser uma confusão.",
+]
+second = [
+  "Logo atrás, {count} filmes fora do planeta.",
+  "E tem uma luz verde piscando no quintal.",
+]
+missing = [
+  "Fora do planeta, só {count} filmes. Nem desfez a mala.",
+  "Nave, só de longe. Você gosta daqui?",
+]
+aside = ["A gravidade daqui é boa também.", "Alguém deixou o portal aberto.", "E quem apaga a luz do planeta?"]
+link = ["Aí a gente sai do planeta.", "Tem nave também.", "Mais pra baixo na lista o ano é outro."]
+undertone = [
+  "E de vez em quando você some do planeta. Avisa antes, a gente fica preocupado.",
+  "Tem umas naves estacionadas no meio disso. Você não comentou, mas eu tropecei numa.",
+]
+absent = [
+  "Do espaço você não quis muito saber. Tem conta de luz aqui embaixo, eu entendo.",
+  "Quando explicam como funciona o portal, você já tá olhando os azulejos da cozinha deles.",
+  "Outro planeta você visita em {count} filmes e volta pro jantar. Um apartamento de dois quartos já tem mistério que chega.",
+]
+guesses = [
+  "O discurso pro primeiro alienígena tá pronto. Em português mesmo.",
+  "Porta de elevador abre e você confere se ainda é o mesmo século.",
+]
+
+[reality]
+name = "Realidade"
+label = "Gente que existiu mesmo"
+lead = [
+  "{count} filmes de coisa que aconteceu. Você foi conferir uma por uma, não foi?",
+  "Realidade em primeiro. Tem data, tem nome e tem você pesquisando no celular.",
+]
+second = [
+  "Logo atrás vem a realidade, com {count} filmes e as provas.",
+  "Em segundo, fato verídico. Com foto nos créditos.",
+]
+missing = [
+  "A realidade ligou e você deixou tocar.",
+  "Documentário, só por educação.",
+]
+aside = ["Isso aconteceu mesmo, tá?", "Eu fui pesquisar depois.", "Tem foto deles nos créditos."]
+link = ["Aí vem a parte que aconteceu de verdade.", "Agora os fatos.", "Tem gente que existiu também."]
+undertone = [
+  "E depois do filme é você quem vai ver o que aconteceu com aquela gente de verdade. À meia-noite, no celular, com um olho só.",
+  "Tem uns fatos reais no meio. Eu sabia que você ia corrigir uma data em algum momento.",
+]
+absent = [
+  "Documentário quase não tem. Justo, você já viu notícia hoje.",
+  "Quando aparece “baseado em fatos reais” você sente cheiro de prova de história e vai embora.",
+  "Fato verídico, pouquinho. Você prefere que inventem, e que inventem direito.",
+]
+guesses = [
+  "Você pausa o filme pra ver a foto da pessoa de verdade.",
+  "Ninguém me tira da cabeça que você corrige data no meio do jantar. A sua tava certa.",
+]
+
+[crime]
+name = "Crime"
+label = "Álibi e porta dos fundos"
+lead = [
+  "{count} filmes com alguém mentindo pra polícia. Onde você tava na terça à noite?",
+  "Deu crime. A maçaneta já foi limpa, nem adianta.",
+]
+second = [
+  "Logo atrás vem o crime, com {count} filmes e luva, num calor desses.",
+  "Em segundo, um corpo no tapete.",
+]
+missing = [
+  "Crime, só {count} filmes. A ficha tá quase limpa.",
+  "O detetive bateu e você fingiu que não tava.",
+]
+aside = ["Foi o cunhado.", "Eu não vi nada.", "Ninguém sai da sala."]
+link = ["Aí aparece um corpo.", "E tem a parte da polícia.", "Agora alguém tá mentindo."]
+undertone = [
+  "E você desconfia. No aniversário dos outros já sabe quem saiu da mesa e quanto tempo demorou.",
+  "No meio disso tem uns crimes. Pequenos. Eu contei os talheres quando saí.",
+]
+absent = [
+  "Crime, quase nada. É uma lista que paga o aluguel em dia.",
+  "Eu procurei um cadáver na biblioteca e só achei livro. Vai ver é um lar tranquilo.",
+  "Polícia aqui, só quando chamam. Se tem lâmpada em cima da mesa, é pra jantar.",
+]
+guesses = [
+  "Onde esconderia a mala, você já pensou. Por curiosidade, claro.",
+  "No restaurante você senta de frente pra porta e chama isso de costume.",
+]
+
+[fear]
+name = "Medo"
+label = "Barulho no porão"
+lead = [
+  "{count} filmes de medo. O vizinho já ouviu você gritar e preferiu não perguntar.",
+  "O medo ganhou. Eu olhei embaixo da sua cama e tá tudo certo, por enquanto.",
+]
+second = [
+  "Logo atrás vem o medo, com {count} filmes e respirando alto.",
+  "Em segundo, um barulho no andar de cima.",
+]
+missing = [
+  "De medo não tem quase nada. Justo.",
+  "A luz do corredor você deixa acesa.",
+  "De medo só achei {count}, e você viu com a mão na frente do rosto.",
+]
+aside = ["Eu olhei pra trás duas vezes lendo isso.", "A porta tava aberta quando eu cheguei.", "Você ouviu isso?"]
+link = ["Ah, e tem a parte que eu li com a luz acesa.", "Aí queima a lâmpada do corredor.", "E tem coisa embaixo da cama também."]
+undertone = [
+  "E de vez em quando você apaga a luz de propósito. Escolhe um filme ruim pro sono e dorme com o pé coberto.",
+  "Tem uns sustos espalhados por aí. Eu achei um atrás da porta e gritei de verdade.",
+]
+absent = [
+  "Terror você atende com a corrente na porta. Você sabe que não se desce naquele porão, então nem aluga a casa.",
+  "Medo, só em dose pequena. Você gosta de dormir e respeita quem também gosta.",
+  "Quando a música para de repente, você já tá com o controle na mão. E com alguém do lado, de preferência.",
+]
+guesses = [
+  "Depois de apagar a luz da cozinha você volta correndo. Até hoje.",
+  "Você confere o banco de trás antes de entrar no carro.",
+]
+
+[melancholy]
+name = "Melancolia"
+label = "Chuva na janela da cozinha"
+lead = [
+  "{count} filmes com alguém olhando pela janela. Quer conversar?",
+  "Melancolia em primeiro. Tá chovendo na lista inteira.",
+]
+second = [
+  "Logo atrás vem a melancolia, com {count} filmes e uma foto no bolso.",
+  "Em segundo, alguém lava a louça bem devagar.",
+]
+missing = [
+  "Triste mesmo, quase nenhum. Dispensaram o violinista.",
+  "Olhar pela janela com chuva, só em {count} filmes. No resto você fechou a cortina.",
+]
+aside = ["Toma uma água.", "Eu precisei dar uma volta no quarteirão.", "Senta aqui um pouco."]
+link = ["Aí começa a chover.", "Agora a parte que dói um pouco.", "Tem uma cadeira vazia nessa lista também."]
+undertone = [
+  "E chove um pouco em tudo isso. Você gosta quando a pessoa fica mais cinco minutos no carro antes de entrar em casa.",
+  "Tem uns filmes tristes escondidos aí no meio. Eu achei. Quer falar deles ou eu finjo que não vi?",
+]
+absent = [
+  "Filme triste você evita, ou esconde bem. Quando alguém encara a janela por muito tempo, você já torce pro telefone tocar.",
+  "Eu levei uma caixa de lenço pra ler a sua lista e voltei com ela quase cheia.",
+  "Domingo à tarde quase não entrou aqui. Você viu a chuva chegando e pôs uma coisa com barulho.",
+]
+guesses = [
+  "Você tem uma música que só ouve na janela do ônibus.",
+  "Você fica até o fim dos créditos. Não tem cena extra. Você sabe que não tem.",
+]
+
+[disquiet]
+name = "Inquietação"
+label = "Espelho no fim do corredor"
+lead = [
+  "{count} filmes que ninguém sabe explicar direito. Nem você, admite.",
+  "Deu inquietação. O quadro da sala tava reto quando eu cheguei.",
+]
+second = [
+  "Logo atrás, {count} filmes que terminam sem avisar por quê.",
+  "Em segundo, um corredor que ontem era menor.",
+]
+missing = [
+  "Sonho esquisito, quase nenhum. Dorme bem?",
+  "Filme sem explicação você cumprimenta de longe.",
+]
+aside = ["Eu li essa página duas vezes. Era outra.", "Esse corredor já não era aqui?", "Pergunta pro espelho."]
+link = ["Aí a coisa fica esquisita.", "E tem uns que eu tive que ver duas vezes.", "Agora ninguém me explica mais nada."]
+undertone = [
+  "E tem um ou outro que eu não entendi. Você ia comentar ou tava esperando eu perguntar?",
+  "De vez em quando você escolhe um que não se explica e passa dois dias discutindo com ele no banho.",
+]
+absent = [
+  "Filme que não se explica você devolve. Se o final é aberto, você vai lá e fecha, por causa do vento.",
+  "Pouca coisa esquisita por aqui. Um cavalo no apartamento e você já queria saber quem subiu com ele, e por qual elevador.",
+  "Sonho dentro de sonho não é com você. Um só já dá trabalho.",
+]
+guesses = [
+  "Você já contou um sonho inteiro pra quem só disse bom dia.",
+  "O quadro torto da sua sala te incomoda, e tá torto faz um ano.",
+]

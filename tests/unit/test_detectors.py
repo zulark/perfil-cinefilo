@@ -4,15 +4,13 @@ from datetime import date
 
 import pytest
 
-from perfil_cinefilo.analysis.detectors.base import AnalysisContext
+from perfil_cinefilo.analysis.context import AnalysisContext
 from perfil_cinefilo.analysis.detectors.registry import DETECTORS
 from perfil_cinefilo.analysis.scoring import score_finding
-from perfil_cinefilo.domain.film import DatedMovement, Film, WikidataEntity
+from perfil_cinefilo.domain.film import DatedMovement, Film, Person, WikidataEntity
 from perfil_cinefilo.domain.finding import Finding
 from perfil_cinefilo.domain.library import Library, Viewing
-from perfil_cinefilo.domain.locale import Locale
-from perfil_cinefilo.texts.messages import load_messages
-from support.libraries import analysis_config, film
+from support.libraries import analysis_config, cast, crew, film, genres, keywords
 from support.libraries import library as bare_library
 
 # Os casos de borda saem do analysis.toml: recalibrar muda os números, não os testes
@@ -29,9 +27,11 @@ def count(detector: str, name: str) -> int:
     return math.ceil(value(detector, name))
 
 
-def library(films: list[Film], ratings: dict[int, float] | None = None) -> Library:
+def library(
+    films: list[Film], ratings: dict[int, float] | None = None, liked: set[int] | None = None
+) -> Library:
     # Com um registro de 2026, o ano de referência (RN-58b) não depende dos filmes do teste
-    return replace(bare_library(films, ratings), viewings=RECENT_VIEWING)
+    return replace(bare_library(films, ratings, liked), viewings=RECENT_VIEWING)
 
 
 def director(person_id: int, gender: int = 2) -> dict[str, object]:
@@ -67,6 +67,12 @@ def film_slot(finding: Finding, name: str) -> Film:
     return slot
 
 
+def person_slot(finding: Finding, name: str) -> Person:
+    slot = finding.slots[name]
+    assert isinstance(slot, Person)
+    return slot
+
+
 def run(name: str, subject: Library) -> list[Finding]:
     return BY_ID[name].run(AnalysisContext(subject, CONFIG))
 
@@ -80,12 +86,9 @@ def assert_fires_with_eligible_confidence(name: str, subject: Library) -> Findin
     return findings[0]
 
 
-def test_every_detector_has_settings_and_texts():
-    for locale in Locale:
-        entries = load_messages(locale).entries
-        for detector in DETECTORS:
-            assert detector.identifier in CONFIG.detectors
-            assert f"findings.{detector.identifier}" in entries
+def test_rn50_every_detector_has_settings_and_every_setting_has_a_detector():
+    assert set(BY_ID) == set(CONFIG.detectors)
+    assert len(BY_ID) == len(DETECTORS) == 23
 
 
 def test_director_never_disappoints_needs_every_rating_above_the_bar():
@@ -129,64 +132,6 @@ def test_women_directors_needs_share_and_sample():
     assert run(name, library(base_films(total))) == []
 
 
-def test_rn41a_hidden_treasure_is_a_share_of_the_ratings_and_cites_the_most_voted_one():
-    name = "hidden_treasure"
-    bar, votes = value(name, "minimum_rating"), count(name, "maximum_votes") - 1
-    treasures = count(name, "minimum_films")
-    films = base_films() + [plain(7_000 + index, vote_count=votes - index) for index in range(treasures)]
-    others = {index: 3.0 for index in range(1, 11)}
-    ratings = others | {7_000 + index: bar for index in range(treasures)}
-
-    finding = assert_fires_with_eligible_confidence(name, library(films, ratings))
-
-    assert finding.magnitude == pytest.approx(treasures / (10 + treasures))
-    assert film_slot(finding, "film").tmdb_id == 7_000
-    assert run(name, library(films, ratings | {7_000: bar - 0.5})) == []
-    recent = [*films[:-1], plain(7_000 + treasures - 1, vote_count=1, release_date="2026-01-01")]
-    assert run(name, library(recent, ratings)) == []
-    crowd = math.ceil(treasures / value(name, "minimum_share")) + 1
-    many = base_films(crowd) + films[10:]
-    assert run(name, library(many, {index: 3.0 for index in range(1, crowd + 1)} | ratings)) == []
-
-
-def test_obscure_share_needs_share_and_sample():
-    name = "obscure_share"
-    total = count(name, "minimum_films")
-    obscure = math.ceil(value(name, "minimum_share") * total)
-    films = [plain(100 + index, vote_count=count(name, "maximum_votes") - 1) for index in range(obscure)]
-    films += base_films(total - obscure)
-
-    finding = assert_fires_with_eligible_confidence(name, library(films))
-
-    assert finding.magnitude == pytest.approx(obscure / total)
-    assert run(name, library(films[1:])) == []
-    assert run(name, library(base_films(total))) == []
-
-
-def test_rn25_personal_canon_and_heresy_compare_with_the_world():
-    canon_gap, heresy_gap = (
-        value("personal_canon", "minimum_difference"),
-        value("personal_heresy", "minimum_difference"),
-    )
-    heresy_world = max(value("personal_heresy", "minimum_world_rating"), 1 + heresy_gap)
-    votes = max(value("personal_canon", "minimum_votes"), value("personal_heresy", "minimum_votes"))
-    films = [
-        *base_films(),
-        plain(60, vote_average=10 - canon_gap, vote_count=votes),
-        plain(61, vote_average=heresy_world, vote_count=votes),
-    ]
-    subject = library(films, {index: 3.5 for index in range(1, 11)} | {60: 5.0, 61: 0.5})
-
-    canon = assert_fires_with_eligible_confidence("personal_canon", subject)
-    heresy = assert_fires_with_eligible_confidence("personal_heresy", subject)
-
-    assert film_slot(canon, "film").tmdb_id == 60
-    assert canon.magnitude == pytest.approx(canon_gap)
-    assert film_slot(heresy, "film").tmdb_id == 61
-    assert heresy.magnitude == pytest.approx(heresy_world - 1)
-    assert run("personal_canon", library(base_films(), {1: 3.5})) == []
-
-
 def breadth_films(detector: str, distinct_key: str) -> tuple[list[Film], int]:
     # Longas no mínimo exigido, com o número de valores distintos que alcança a amplitude mínima
     total = count(detector, "minimum_films")
@@ -204,7 +149,7 @@ def breadth_films(detector: str, distinct_key: str) -> tuple[list[Film], int]:
     return films, distinct
 
 
-def test_country_and_language_breadth_is_divided_by_the_square_root_of_the_library():
+def test_rn58c_country_and_language_breadth_is_divided_by_the_square_root_of_the_library():
     for detector in ("country_count", "language_count"):
         films, distinct = breadth_films(detector, "minimum_breadth")
         total = len(films)
@@ -284,6 +229,8 @@ def test_movement_passport_counts_direct_and_inferred_movements():
     finding = assert_fires_with_eligible_confidence(name, library(films))
 
     assert finding.slots["count"] == movements
+    # Os primeiros pôsteres são dos dois movimentos citados no texto
+    assert {movie_id // 10 for movie_id in finding.evidence[:2]} == {10, 11}
     assert finding.magnitude == pytest.approx(movements / math.sqrt(total))
     assert run(name, library([*films[1:], plain(9000)])) == []
     assert run(name, library(films[:-1])) == []
@@ -305,3 +252,278 @@ def test_highbrow_lowbrow_pairs_a_canon_film_with_a_lowbrow_one():
     assert film_slot(finding, "highbrow").tmdb_id == 90
     assert film_slot(finding, "lowbrow").tmdb_id == 91
     assert run(name, library(films, {90: top})) == []
+
+
+def frequency(detector: str, total: int) -> int:
+    # Menor número de filmes que passa pelo mínimo e pela amplitude numa estante de "total" longas
+    needed = math.ceil(value(detector, "minimum_breadth") * math.sqrt(total))
+    return max(count(detector, "minimum_films"), needed)
+
+
+def test_rn58c_actor_devotion_ignores_voices_and_is_divided_by_the_library_size():
+    name = "actor_devotion"
+    total = 100
+    needed = frequency(name, total)
+
+    def shelf(starring: int, **overrides: object) -> list[Film]:
+        starred = [
+            plain(500 + index, credits={"cast": cast(7), "crew": crew("Director", 600 + index)}, **overrides)
+            for index in range(starring)
+        ]
+        return [*starred, *base_films(total - starring)]
+
+    finding = assert_fires_with_eligible_confidence(name, library(shelf(needed), {500: 5.0}))
+
+    assert finding.slots["count"] == needed
+    assert film_slot(finding, "film").tmdb_id == 500
+    assert finding.evidence[0] == 500
+    assert finding.magnitude == pytest.approx(needed / math.sqrt(total))
+    assert run(name, library(shelf(needed - 1))) == []
+    assert run(name, library(shelf(needed, genres=genres(16)))) == []
+    small = shelf(needed)[: count(name, "minimum_films") - 1]
+    assert run(name, library(small)) == []
+
+
+def test_threads_need_many_films_and_several_directors():
+    for name, job in (
+        ("cinematographer_thread", "Director of Photography"),
+        ("composer_thread", "Original Music Composer"),
+    ):
+        total = 100
+        needed, directors = frequency(name, total), count(name, "minimum_directors")
+
+        def shelf(films: int, different: int, person: int = 7, job: str = job) -> list[Film]:
+            credited = [
+                plain(
+                    500 + index,
+                    credits={
+                        "cast": [],
+                        "crew": [*crew("Director", 600 + index % different), *crew(job, person)],
+                    },
+                )
+                for index in range(films)
+            ]
+            return [*credited, *base_films(100 - films)]
+
+        finding = assert_fires_with_eligible_confidence(name, library(shelf(needed, directors), {501: 4.5}))
+
+        assert finding.slots["count"] == needed
+        assert finding.slots["directors"] == directors
+        assert film_slot(finding, "film").tmdb_id == 501
+        assert run(name, library(shelf(needed, directors - 1))) == []
+        assert run(name, library(shelf(needed - 1, directors))) == []
+
+
+def test_rn58d_composer_thread_skips_the_composers_everyone_has():
+    ubiquitous = min(CONFIG.signals.default_composers)
+    films = [
+        plain(
+            500 + index,
+            credits={
+                "cast": [],
+                "crew": [*crew("Director", 600 + index), *crew("Original Music Composer", ubiquitous)],
+            },
+        )
+        for index in range(60)
+    ]
+
+    assert run("composer_thread", library([*films, *base_films(40)])) == []
+
+
+def test_director_actor_duo_counts_films_made_together():
+    name = "director_actor_duo"
+    total = 100
+    needed = frequency(name, total)
+
+    def shelf(together: int) -> list[Film]:
+        films = [
+            plain(500 + index, credits={"cast": cast(7), "crew": crew("Director", 8)})
+            for index in range(together)
+        ]
+        # O ator tem outros filmes, com outros diretores: não contam para a dupla
+        films += [
+            plain(550 + index, credits={"cast": cast(7), "crew": crew("Director", 650 + index)})
+            for index in range(5)
+        ]
+        return [*films, *base_films(total - len(films))]
+
+    finding = assert_fires_with_eligible_confidence(name, library(shelf(needed)))
+
+    assert finding.slots["count"] == needed
+    assert person_slot(finding, "director").tmdb_id == 8
+    assert person_slot(finding, "actor").tmdb_id == 7
+    assert run(name, library(shelf(needed - 1))) == []
+    alone = [plain(index, credits={"cast": cast(8), "crew": crew("Director", 8)}) for index in range(1, 21)]
+    assert run(name, library(alone)) == []
+
+
+def test_rn58b_decade_home_only_speaks_when_home_is_not_recent():
+    name = "decade_home"
+    total, recent = count(name, "minimum_films"), count(name, "recent_decades")
+    home = 2020 - 10 * recent
+
+    def shelf(decade: int, size: int) -> list[Film]:
+        return [plain(index + 1, release_date=f"{decade}-01-01") for index in range(size)]
+
+    finding = assert_fires_with_eligible_confidence(name, library(shelf(home, total), {5: 5.0}))
+
+    assert (finding.slots["decade"], finding.slots["count"]) == (home, total)
+    assert finding.magnitude == pytest.approx(1)
+    assert film_slot(finding, "film").tmdb_id == 5
+    assert run(name, library(shelf(home + 10, total))) == []
+    assert run(name, library(shelf(home, total - 1))) == []
+
+
+def test_decade_gap_points_to_the_latest_hole():
+    name = "decade_gap"
+    total, earliest = count(name, "minimum_films"), count(name, "earliest_decade")
+    decades = list(range(earliest, 2020, 10))
+
+    def shelf(size: int, *missing: int) -> list[Film]:
+        present = [decade for decade in decades if decade not in missing]
+        return [
+            plain(index + 1, release_date=f"{present[index % len(present)]}-01-01") for index in range(size)
+        ]
+
+    finding = assert_fires_with_eligible_confidence(name, library(shelf(total, 1940, 1960)))
+
+    assert (finding.slots["decade"], finding.slots["total"]) == (1960, total)
+    assert finding.magnitude > run(name, library(shelf(total, 1940)))[0].magnitude
+    assert run(name, library(shelf(total))) == []
+    assert run(name, library(shelf(total - 1, 1960))) == []
+
+
+def test_rn58d_country_affair_leaves_out_the_countries_everyone_has():
+    name = "country_affair"
+    total = count(name, "minimum_films")
+    needed = math.ceil(value(name, "minimum_share") * total)
+    default = min(CONFIG.signals.default_countries)
+
+    def shelf(size: int, abroad: int) -> list[Film]:
+        return [
+            plain(index + 1, origin_country=["FR"] if index < abroad else [default]) for index in range(size)
+        ]
+
+    finding = assert_fires_with_eligible_confidence(name, library(shelf(total, needed), {2: 5.0}))
+
+    assert (finding.slots["country"], finding.slots["count"]) == ("FR", needed)
+    assert finding.magnitude == pytest.approx(needed / total)
+    assert film_slot(finding, "film").tmdb_id == 2
+    assert run(name, library(shelf(total, needed - 1))) == []
+    assert run(name, library(shelf(total - 1, needed))) == []
+
+
+def slasher(movie_id: int) -> Film:
+    return plain(movie_id, keywords=keywords("slasher"), genres=genres(27))
+
+
+def rated_shelf(
+    detector: str, trait_rating: float, other_rating: float, minimum: int = 0
+) -> tuple[list[Film], dict[int, float]]:
+    # Metade da estante é do traço; as notas de cada metade dão a diferença para a média da pessoa
+    half = max(minimum, count(detector, "minimum_films"), math.ceil(value(detector, "minimum_rated") / 2))
+    films = [slasher(500 + index) for index in range(half)] + [
+        plain(index + 1, keywords=keywords(), genres=[]) for index in range(half)
+    ]
+    ratings = {item.tmdb_id: trait_rating if item.tmdb_id >= 500 else other_rating for item in films}
+    return films, ratings
+
+
+def test_rn51a_trait_loved_and_complaint_compare_with_the_persons_own_average():
+    for name, high, low in (("trait_loved", 5.0, 2.0), ("trait_complaint", 1.0, 4.0)):
+        films, ratings = rated_shelf(name, high, low)
+
+        finding = assert_fires_with_eligible_confidence(name, library(films, ratings))
+
+        assert finding.slots["trait"] == "slashers"
+        assert finding.slots["average"] == high
+        assert finding.slots["count"] == len(films) // 2
+        assert run(name, library(films, dict.fromkeys(ratings, 3.0))) == []
+        few = dict(list(ratings.items())[: count(name, "minimum_films") - 1])
+        assert run(name, library(films, few)) == []
+    films, ratings = rated_shelf("trait_loved", 5.0, 2.0)
+    assert run("trait_complaint", library(films, ratings)) == []
+
+
+def test_trait_liked_compares_likes_with_the_rest_of_the_shelf():
+    name = "trait_liked"
+    liked_total, other_total = count(name, "minimum_liked"), count(name, "minimum_liked") * 10
+    liked = [slasher(500 + index) for index in range(liked_total)]
+    others = [plain(index + 1, keywords=keywords(), genres=[]) for index in range(other_total)]
+    likes = {item.tmdb_id for item in liked}
+
+    finding = assert_fires_with_eligible_confidence(name, library([*liked, *others], liked=likes))
+
+    assert (finding.slots["trait"], finding.slots["count"]) == ("slashers", liked_total)
+    assert finding.magnitude >= value(name, "minimum_ratio")
+    spread = [*liked, *(slasher(item.tmdb_id) for item in others)]
+    assert run(name, library(spread, liked=likes)) == []
+    assert run(name, library([*liked, *others], liked=set(sorted(likes)[1:]))) == []
+
+
+def test_trait_liked_does_not_repeat_the_trait_that_won_on_ratings():
+    films, ratings = rated_shelf("trait_loved", 5.0, 2.0, minimum=count("trait_liked", "minimum_liked"))
+    others = [plain(5_000 + index, keywords=keywords(), genres=[]) for index in range(300)]
+    likes = {item.tmdb_id for item in films if item.tmdb_id >= 500}
+
+    assert run("trait_liked", library([*films, *others], liked=likes))
+    assert run("trait_liked", library([*films, *others], ratings, liked=likes)) == []
+
+
+def test_short_films_need_a_real_habit():
+    name = "short_films"
+    total = 100
+    # Os curtas entram no total da estante, então o mínimo é procurado um a um
+    needed = next(
+        shorts
+        for shorts in range(count(name, "minimum_films"), total)
+        if shorts / math.sqrt(total) >= value(name, "minimum_breadth")
+    )
+
+    def shelf(shorts: int, size: int = total) -> list[Film]:
+        return [plain(500 + index, runtime=12) for index in range(shorts)] + base_films(size - shorts)
+
+    finding = assert_fires_with_eligible_confidence(name, library(shelf(needed), {503: 4.0}))
+
+    assert finding.slots["count"] == needed
+    assert film_slot(finding, "film").tmdb_id == 503
+    assert run(name, library(shelf(needed - 1))) == []
+    few = count(name, "minimum_films") - 1
+    assert run(name, library(shelf(few, few))) == []
+
+
+def test_animation_abroad_is_a_share_of_the_animations():
+    name = "animation_abroad"
+    total = count(name, "minimum_films")
+    needed = math.ceil(value(name, "minimum_share") * total)
+
+    def shelf(size: int, abroad: int) -> list[Film]:
+        animations = [
+            plain(500 + index, genres=genres(16), origin_country=["JP"] if index < abroad else ["US"])
+            for index in range(size)
+        ]
+        return [*animations, *base_films(50)]
+
+    finding = assert_fires_with_eligible_confidence(name, library(shelf(total, needed)))
+
+    assert finding.slots["count"] == needed
+    assert finding.magnitude == pytest.approx(needed / total)
+    assert run(name, library(shelf(total, needed - 1))) == []
+    assert run(name, library(shelf(total - 1, needed))) == []
+
+
+def test_sequel_loyalty_is_a_share_of_the_library():
+    name = "sequel_loyalty"
+    total = count(name, "minimum_films")
+    needed = math.ceil(value(name, "minimum_share") * total)
+    sequel = keywords(min(CONFIG.signals.sequel_keywords))
+
+    def shelf(size: int, sequels: int) -> list[Film]:
+        return [plain(500 + index, keywords=sequel) for index in range(sequels)] + base_films(size - sequels)
+
+    finding = assert_fires_with_eligible_confidence(name, library(shelf(total, needed)))
+
+    assert finding.slots["count"] == needed
+    assert finding.magnitude == pytest.approx(needed / total)
+    assert run(name, library(shelf(total, needed - 1))) == []
+    assert run(name, library(shelf(total - 1, needed))) == []

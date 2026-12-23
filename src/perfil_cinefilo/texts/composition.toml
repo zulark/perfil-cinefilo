@@ -1,0 +1,50 @@
+# Medidas da montagem dos textos. O que é marcante na pessoa já chega decidido no Portrait (config/)
+
+[reading]
+maximum_words = 170
+# Tamanho pretendido, sorteado por pessoa: a leitura aceita assunto novo até chegar nele. O menor é o mínimo
+target_words = [70, 95, 120, 145]
+minimum_paragraphs = 3
+# O veredito sai de um dos primeiros traços, por sorteio estável
+verdict_traits = 4
+# Com menos filmes que isso, "você vive voltando pra essa pessoa" não se sustenta
+minimum_person_films = 4
+# Daqui para a frente mora quase toda lista: a década só entra na leitura quando a casa é mais antiga
+common_home_from = 2010
+# Parágrafos de cada formato, sorteado por pessoa. "aside" é uma frase curta que pode ficar sozinha
+shapes = [
+    [["tension"], ["traits"], ["habits"], ["turn"]],
+    [["tension"], ["habits"], ["traits"], ["turn"]],
+    [["tension"], ["aside"], ["traits"], ["habits", "turn"]],
+    [["tension"], ["traits"], ["aside"], ["habits", "turn"]],
+    [["tension", "aside"], ["habits"], ["traits", "turn"]],
+    [["tension"], ["habits"], ["aside"], ["traits", "turn"]],
+]
+
+[scenes]
+# O primeiro diretor é "o" diretor quando tem esta vantagem sobre o segundo
+devoted_director_ratio = 1.4
+# Com menos filmes que isso não há o que dizer de um diretor
+minimum_director_films = 4
+# Entre um limite e outro não há nada para dizer: o texto fica só com a primeira frase
+long_span_years = 107
+short_span_years = 50
+few_countries = 12
+many_countries = 46
+# O país comentado é sorteado entre os estrangeiros mais vistos que chegam a esta fração do primeiro
+country_choices = 3
+country_minimum_ratio = 0.4
+# Com menos filmes que isso o país foi só uma passagem, e o texto diz isso
+minimum_country_films = 5
+
+[habits]
+# "Prefere filme antigo" não convive com uma década preferida recente, e vice-versa
+old_home_before = 1990
+recent_home_from = 2000
+
+# Hábito que desmentiria os temperamentos mais fortes da pessoa fica de fora
+[habits.clashes]
+"tenderness.low" = ["enchantment", "romance", "youth", "melancholy"]
+"tenderness.high" = ["adrenaline", "crime", "fear"]
+"adrenaline.low" = ["adrenaline", "other_worlds", "crime", "fear"]
+"adrenaline.high" = ["enchantment", "romance", "reality", "melancholy"]

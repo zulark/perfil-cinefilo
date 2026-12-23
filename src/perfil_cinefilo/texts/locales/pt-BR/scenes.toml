@@ -1,0 +1,213 @@
+# {count} só existe quando é 2 ou mais: toda lista precisa de uma variante sem ele.
+
+[directors]
+devoted = [
+  "{count} filmes {director:de} {director}. Já pode reclamar do final no jantar de Natal.",
+  "{director} tem {count} filmes na sua lista. Eu ia escrever “vários”, mas achei que merecia o número.",
+  "Quando {director} lança filme alguém te avisa, ou você já sabia?",
+  "Em primeiro lugar, com folga, {director}. *{film}* você deve saber de cor.",
+  "{count} filmes {director:de} {director}. Se tivesse álbum de figurinha, o seu tava completo.",
+  "Tem uma foto {director:de} {director} no seu corredor, só pode.",
+]
+circle = [
+  "{director} tá na frente, mas {second} vem logo atrás. Eu não queria estar nessa mesa.",
+  "Entre {director} e {second} você não se decidiu. Nem precisa, cabe todo mundo no sofá.",
+  "{count} filmes {director:de} {director}, e {second} quase empatando. Alguém vai ficar com ciúme.",
+  "{count} filmes {director:de} {director}. {second} tá contando e não gostou.",
+  "Se {director} e {second} ligassem na mesma hora, eu não sei quem você atendia.",
+  "{director} senta na cabeceira e {second} do lado. As cadeiras já têm até o formato.",
+]
+tied = [
+  "{director} e {second} empataram, {count} a {count}. Não chama a dupla pro mesmo churrasco.",
+  "{count} filmes {director:de} {director} e {count} {second:de} {second}. Vou sair de fininho.",
+  "Deu empate entre {director} e {second}. Você vai ter que ver mais um de alguém.",
+]
+
+[decades]
+1920 = [
+  "{count} filmes dos anos 1920. Você deve achar filme falado meio barulhento.",
+  "Sua década é a de 1920. Ninguém fala nada e você não sente falta.",
+]
+1930 = [
+  "{count} filmes dos anos 30, e em todos alguém fala mais rápido do que eu leio.",
+  "Sua década é a de 30. Quem não sapateia tem um monstro no laboratório.",
+]
+1940 = [
+  "{count} filmes dos anos 40. Abre essa persiana, tá de dia.",
+  "Você mora nos anos 40, todo mundo de chapéu dentro de casa e ninguém contando a verdade.",
+]
+1950 = [
+  "{count} filmes dos anos 50. Muita gente arrumada pra jantar, ninguém feliz com o jantar.",
+  "Os anos 50 são seus. Tela larga, e um segredo na cozinha.",
+]
+1960 = [
+  "{count} filmes dos anos 60. É óculos escuros em ambiente fechado e você achando normal.",
+  "Sua década é a de 60. Eles fogem de carro sem saber pra onde e você vai junto, no banco de trás.",
+]
+1970 = [
+  "{count} filmes dos anos 70. Tudo marrom, e o telefone tá grampeado.",
+  "Você mora nos anos 70, onde ninguém termina o filme melhor do que começou.",
+]
+1980 = [
+  "Foram {count} filmes dos anos 80. Já dá pra falar “na minha época” e ninguém vai conferir.",
+  "Sua década é a de 80. Dá pra ouvir o sintetizador daqui.",
+]
+1990 = [
+  "{count} filmes dos anos 90. Você ainda deve uma multa na locadora.",
+  "Os anos 90 são a sua casa, com a secretária eletrônica piscando. Atende, pode ser importante.",
+  "{count} filmes dos anos 90. Um celular e metade dessas tramas acabava na hora.",
+]
+2000 = [
+  "{count} filmes dos anos 2000. Se eu procurar bem, acho um DVD riscado embaixo do seu sofá.",
+  "Sua década é a de 2000. O celular ainda abria e era assim que se desligava na cara de alguém.",
+  "Os anos 2000 são a sua casa. Calça de cintura baixa, e alguém esperando a internet conectar.",
+  "{count} filmes dos anos 2000. Pelo menos um deles você alugou, pode falar.",
+]
+2010 = [
+  "{count} filmes dos anos 2010. Foi ontem, eu sei, mas já tem gente fazendo festa temática.",
+  "Sua década é a de 2010, com o celular virado pra baixo na mesa e alguém escondendo alguma coisa.",
+  "{count} filmes dos anos 2010. Em metade deles alguém descobre tudo por uma mensagem que pulou na tela.",
+  "Você mora nos anos 2010. Todo mundo de barba e ninguém atende o telefone.",
+  "Os anos 2010 ganharam. Aquela luz azulada na cara das pessoas é do celular, eu fui conferir.",
+  "{count} filmes dos anos 2010. Foi nessa época que você aprendeu a não levantar nos créditos.",
+  "{count} filmes dos anos 2010. Metade você viu no notebook, com o brilho no máximo.",
+  "Sua década é a de 2010. Todo trailer tinha uma música antiga cantada bem devagarinho.",
+  "{count} filmes dos anos 2010. Tem drone em tudo, já percebeu?",
+  "Você mora nos anos 2010, com a senha do streaming de outra pessoa.",
+]
+2020 = [
+  "{count} filmes dos anos 2020, e a década nem acabou. Dorme um pouco.",
+  "Você mora nos anos 2020. A pipoca ainda tá quente.",
+  "{count} filmes dos anos 2020. Num deles você ainda tava de máscara no cinema.",
+  "Sua década é a de 2020. Espera pelo menos sair de cartaz pra sentir saudade.",
+  "{count} filmes dos anos 2020. Você viu antes de dar tempo de alguém estragar.",
+  "Os anos 2020 são a sua casa. Nem abriu as caixas da mudança ainda.",
+  "{count} filmes dos anos 2020. Um deles tem três horas e você só levantou uma vez.",
+]
+other = [
+  "{count} filmes dos {decade}. O projetor ainda era na manivela.",
+  "Sua década é a dos {decade}. Traz uma vela.",
+]
+
+[spans]
+long = [
+  "O mais velho é *{oldest}*, de {year}. Tinha que pedir pra pessoa da frente tirar o chapéu.",
+  "E vai até {year}, com *{oldest}*. Eu precisei conferir a data.",
+  "O mais longe que você voltou foi *{oldest}*. São {span} anos de filme, haja pilha no controle.",
+]
+short = [
+  "Filme velho não é muito com você. O mais antigo é *{oldest}*, de {year}.",
+  "O vovô da lista é *{oldest}*. Ele ainda joga bola.",
+]
+
+[countries]
+brief = [
+  "Escala rápida {country:em} {country}. Nem deu tempo de comprar ímã de geladeira.",
+  "Apareceu {country} no seu passaporte, com carimbo de um dia só.",
+  "Você deu um pulo {country:em} {country} e não avisou ninguém.",
+]
+none = [
+  "Tudo dos Estados Unidos. Nem uma escala no Canadá.",
+  "Você não saiu dos Estados Unidos nenhuma vez. A estrada é boa, eu entendo.",
+]
+other = [
+  "{count} filmes {country:de} {country}. Deve ter um cartão-postal na sua geladeira.",
+  "Tem um carimbo repetido no seu passaporte, e nele tá escrito {country}.",
+  "E aí, no meio da lista, {country}. Mais de uma vez. Conta essa história.",
+]
+GB = [
+  "{count} filmes do Reino Unido. Todo mundo muito educado e alguém morto na biblioteca.",
+  "Tem muito Reino Unido aqui. Sempre que alguém não quer responder, põe a chaleira no fogo.",
+  "O Reino Unido apareceu tanto que eu fui buscar um guarda-chuva.",
+  "{count} filmes do Reino Unido. Um sujeito pede desculpa, e aí vem uma guerra.",
+  "Você frequenta o Reino Unido. Tá sempre garoando e alguém herdou a casa.",
+]
+FR = [
+  "{count} filmes da França. Alguém fuma na janela em, sei lá, {count} deles.",
+  "Você passa muito pela França. O jantar dura o filme inteiro e ninguém passa o queijo.",
+  "Tem tanta França aqui que eu comecei a responder dando de ombros.",
+  "{count} filmes da França. Eles se separam, se encontram na padaria e se separam de novo.",
+]
+JP = [
+  "{count} filmes do Japão. Você já tira o sapato pra ver.",
+  "O Japão tá em toda parte nessa lista. Uma hora é espada, outra hora é uma família comendo em silêncio, e o silêncio é pior.",
+  "{count} filmes do Japão. Em alguns sai coisa do mar, em outros ninguém admite que tá triste.",
+  "O Japão aparece muito aqui. Eu fiquei com vontade de almoçar na janela de um trem.",
+]
+IT = [
+  "{count} filmes da Itália. Dá pra ouvir a discussão daqui.",
+  "A Itália aparece bastante, todo mundo falando junto e você entendendo.",
+]
+KR = [
+  "{count} filmes da Coreia do Sul. Começa com jantar em família e termina com você olhando pra parede.",
+  "Tem muita Coreia do Sul aqui. Nenhum deles acabou do jeito que começou.",
+]
+BR = [
+  "{count} filmes do Brasil. Em algum deles você gritou “eu conheço essa rua”.",
+  "Tem bastante Brasil nessa lista. Você reclama do som e defende até a morte.",
+  "{count} filmes do Brasil. Tem um que você já indicou pro trabalho inteiro.",
+  "O Brasil aparece bastante aqui. Alguém grita do portão e você quase responde.",
+  "{count} filmes do Brasil. Num deles tem uma laje igualzinha a uma que você conhece.",
+]
+DE = [
+  "{count} filmes da Alemanha. É muita sombra comprida na parede, e você achando aconchegante.",
+  "A Alemanha aparece toda hora, sempre com alguém parado na escada.",
+]
+CA = [
+  "{count} filmes do Canadá. Eles pedem desculpa antes, e aí acontece uma coisa horrível.",
+  "Você passa bastante pelo Canadá. Leva casaco, e não aperta a mão de médico nenhum.",
+]
+HK = [
+  "{count} filmes de Hong Kong. Se ninguém tá chutando, tem alguém comendo macarrão às três da manhã.",
+  "Hong Kong apareceu tanto que eu tô com fome.",
+]
+ES = [
+  "{count} filmes da Espanha. A cozinha é vermelha e a vizinha já sabe de tudo.",
+  "A Espanha aparece bastante. Alguém chega na hora da sobremesa e conta.",
+]
+IN = [
+  "{count} filmes da Índia. Vezes três horas cada, faz a conta.",
+  "Tem Índia de sobra na lista. Afasta a mesa de centro, que vai ter dança.",
+]
+MX = [
+  "{count} filmes do México. Em alguns o morto é quem mais fala.",
+  "Tem bastante México aqui, com gente brigando e pondo a mesa ao mesmo tempo.",
+]
+AR = [
+  "{count} filmes da Argentina. O casal da mesa ao lado tá se separando e você parou de comer pra ouvir.",
+  "A Argentina aparece bastante. Alguém pede um café e lá se vai a tarde.",
+]
+SE = [
+  "{count} filmes da Suécia. Uma ilha linda, e alguém fazendo pergunta difícil no café.",
+  "Tem muita Suécia aqui. Se tocar um relógio, prepara.",
+]
+DK = [
+  "{count} filmes da Dinamarca. Se alguém bater no copo pra fazer discurso, corre.",
+  "A Dinamarca aparece bastante. Você aceita ir na festa mesmo sabendo.",
+]
+AU = [
+  "{count} filmes da Austrália. A estrada é reta, e você confiou.",
+  "Tem bastante Austrália aqui. Enche o tanque antes de sair.",
+]
+TW = [
+  "{count} filmes de Taiwan. A chuva lá tem mais fala que o elenco.",
+  "Taiwan aparece bastante. Ninguém tem pressa, nem o semáforo.",
+]
+IR = [
+  "{count} filmes do Irã. Uma criança perde um caderno e você não respira por uma hora e meia.",
+  "Tem bastante Irã aqui. A conversa toda é no carro, e eu fui no banco de trás.",
+]
+SU = [
+  "{count} filmes da União Soviética. Em algum deles choveu dentro de casa e ninguém achou estranho.",
+  "Tem bastante União Soviética aqui. Leva bota.",
+]
+
+[country_counts]
+few = [
+  "São {count} países ao todo. Dá pra ir com uma mala de mão.",
+  "No total deu {count} países. Você gosta de ficar no bairro.",
+]
+many = [
+  "São {count} países ao todo. Quem rega as suas plantas?",
+  "No total deu {count} países, e eu tive que procurar uns três no mapa.",
+]

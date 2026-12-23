@@ -1,0 +1,52 @@
+# English needs no contractions or gendered articles; a few countries carry "the" mid-sentence.
+
+number_words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+
+[contractions]
+
+[gender_articles]
+
+[country_articles]
+
+[country_names]
+BA = "Bosnia"
+CD = "the Congo"
+CF = "the Central African Republic"
+CG = "the Congo"
+CI = "Ivory Coast"
+CZ = "the Czech Republic"
+DO = "the Dominican Republic"
+GB = "the UK"
+MM = "Myanmar"
+NL = "the Netherlands"
+PH = "the Philippines"
+PS = "Palestine"
+SU = "the Soviet Union"
+SZ = "Eswatini"
+US = "the United States"
+
+# Movement names by Wikidata id; anything else uses the Wikidata label, which may be missing or odd
+[movement_names]
+Q193541 = "French New Wave"
+Q1092442 = "Cinema Novo"
+Q837388 = "Hong Kong New Wave"
+Q16885381 = "Hong Kong Second Wave"
+Q3408764 = "Pre-Code Hollywood"
+Q96948661 = "China's Second Generation"
+Q96203974 = "China's Third Generation"
+Q93878754 = "China's Fourth Generation"
+Q92787512 = "China's Fifth Generation"
+Q95875016 = "China's Sixth Generation"
+Q96361087 = "China's dGeneration"
+Q100701389 = "China's New Documentary Movement"
+Q3393199 = "No Wave Cinema"
+Q1092461 = "Cinema of Transgression"
+Q62086465 = "Greek Weird Wave"
+Q2843729 = "New Argentine Cinema"
+Q727553 = "French Impressionism"
+Q4824505 = "Australian New Wave"
+Q3178754 = "Iranian New Wave"
+Q3577778 = "Barcelona School"
+Q39427 = "Surrealism"
+Q102932 = "Avant-Garde Cinema"
+Q2864753 = "Transgressive Art"

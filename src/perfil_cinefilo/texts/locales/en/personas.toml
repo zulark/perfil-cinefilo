@@ -1,0 +1,1002 @@
+# One persona per pair of temperaments and one per temperament on its own.
+# Pairs follow the radar order, not strength: "first" is always the first one in the key, and the text
+# has to hold with either side ahead. {first_count} is the number of films in that temperament.
+
+[pair.enchantment.romance]
+title = "Waltz with a Pumpkin"
+taglines = [
+  "Midnight came, the carriage gave out, and they kept dancing in the parking lot.",
+  "She left the shoe on purpose. It took him the whole movie.",
+]
+tensions = [
+  "I was counting kisses and lost track around *{second_film}*. I've got {first_trait}, I've got {second_trait}, and I've got you begging the frog to hurry up because it's eleven forty.",
+  "*{first_film}* and *{second_film}* on the same list. So you want the castle, but you want somebody waiting on the castle steps, holding flowers, with no idea what to say.",
+]
+conflict = [
+  "Dragons, flying carpets, fine by you. Them not kissing is where you draw the line.",
+  "If the carriage turns into a pumpkin with both of them in it, you honestly prefer that.",
+]
+
+[pair.enchantment.youth]
+title = "Castle in the Backyard"
+taglines = [
+  "Two bedsheets, one lawn chair, and the war stops for dinner.",
+  "The dragon can only play until six. His mom's strict.",
+]
+tensions = [
+  "Somebody here still builds forts out of couch cushions. I've got {first_trait} right next to {second_trait}, and *{first_film}* leaning on *{second_film}*, which is about where I stopped looking for a grown-up.",
+  "I saw *{first_film}* and then *{second_film}* and started looking for a signed permission slip. You pay an electric bill and you're still on the side of whoever's twelve.",
+]
+conflict = [
+  "Wand or bike, you'll take either one, and you'll come home with dirt on your knees.",
+  "They said lights out and you got the flashlight. That was a while ago now.",
+]
+
+[pair.enchantment.irony]
+title = "The Fairy Bills by the Hour"
+taglines = [
+  "You get three wishes. Read the part about the third one.",
+  "The fairy showed up at eight, looked at the castle and asked who approved this.",
+  "The carriage turned back into a pumpkin and she asked for a refund.",
+]
+tensions = [
+  "You walk into the castle amazed, and five minutes later you want to know who dusts that chandelier. It's {first_trait} and {second_trait} on one list, and I can't tell who invited who.",
+  "You cried at *{first_film}* and then laughed at people who cry in *{second_film}*. Okay. I saw both, so.",
+  "If the witch offered you the apple, you'd ask if it's organic and bite it anyway. That's how {first_trait} and {second_trait} got onto one list, and how *{second_film}* wandered in.",
+]
+conflict = [
+  "You clap for the fairy and whisper something about the shoes.",
+  "Magic works on you. It just has to work through the commentary.",
+  "You believe in the spell and laugh at the hat.",
+]
+
+[pair.enchantment.adrenaline]
+title = "Turbo Broomstick"
+taglines = [
+  "Pulled over at nine thousand feet with a cat in her lap.",
+  "The spell ends at midnight. In this traffic, good luck.",
+]
+tensions = [
+  "A magic carpet's no good to you if it can't corner. That must be how {first_trait} and {second_trait} ended up sharing a list, and how you got through *{first_film}* and *{second_film}* without a bathroom break.",
+  "From *{first_film}* to *{second_film}* in no time. One has magic, one has people jumping off things that are moving, and either way you were leaning into the turns on your couch.",
+]
+conflict = [
+  "Great, the carpet flies. What's it do zero to sixty?",
+  "A magic portal opened and you ran in. Didn't even check where it went.",
+]
+
+[pair.enchantment.other_worlds]
+title = "House-Trained Dragon"
+taglines = [
+  "Barely eats, sleeps on the couch, has gone through two sets of curtains.",
+  "The building doesn't allow large pets. Nobody said a word about wings.",
+  "The map folds into twelve and the important part's in the crease.",
+]
+tensions = [
+  "How many maps of made-up places do you know by heart? I kept finding {first_trait} next to {second_trait}, and by *{second_film}* I was homesick for a kingdom I've never been to.",
+  "*{first_film}* has spells, *{second_film}* has schematics, and you accept both without blinking. Just nobody make you watch a movie set in an office, on Earth, on a Tuesday.",
+  "If somebody handed you a staff and a quest, you'd just ask for two minutes to grab a jacket. It's written all over *{first_film}*, it's written all over *{second_film}*, and I'd like to know who's feeding the cat.",
+]
+conflict = [
+  "Broom or spaceship, you've called the window seat.",
+  "You'd take a ride off this planet from a witch. You wouldn't even ask her name.",
+  "Elf or robot, you'd ask which kingdom.",
+]
+
+[pair.enchantment.reality]
+title = "Based on a True Fairy"
+taglines = [
+  "The names are real. So are the wings, there's a photo.",
+  "They interviewed the witch's neighbor. The witch sent a note.",
+]
+tensions = [
+  "Fairies and actual people, same list. You go from {first_trait} straight into {second_trait}, and I can see you finishing *{first_film}* and looking up what year it happened.",
+  "I did not expect *{second_film}* right after *{first_film}*. Somebody likes a beautiful lie at night and a receipt in the morning.",
+]
+conflict = [
+  "You'd believe in fairies if one showed you some ID.",
+  "Talking animals, sure, but did anybody get it on tape?",
+]
+
+[pair.enchantment.crime]
+title = "The Fairy Godmother Did It"
+taglines = [
+  "Everybody in the forest had a motive. Only the rabbit had a car.",
+  "The wand was clean. A little too clean.",
+]
+tensions = [
+  "You came for the fairy and stayed for the body on the rug. With {first_trait} and {second_trait} sharing a list, I can picture you watching *{first_film}* with one eye on whoever left the ball early.",
+  "Between *{first_film}* and *{second_film}* we're looking at forty interrogations, easy. Magic's lovely. Somebody still has to say where they were at ten.",
+]
+conflict = [
+  "They found a glass slipper on the stairs and you asked if it had been sent to the lab.",
+  "You never trusted the good witch. Too good.",
+]
+
+[pair.enchantment.fear]
+title = "The Witch Had a Point"
+taglines = [
+  "She asked them not to eat the house. They ate the doorknob.",
+  "Once upon a time, at night, with bad batteries.",
+]
+tensions = [
+  "They gave you the clean version of the fairy tales and you went looking for the other one. Now {first_trait} and {second_trait} share a bedroom, and *{second_film}* is the page Grandma used to skip.",
+  "The woods in *{first_film}*, daytime. The woods in *{second_film}*, not daytime. You went both times. The second time you didn't even bring a jacket.",
+]
+conflict = [
+  "A candy house in the middle of nowhere, and your hand was already on the door.",
+  "The witch was always your favorite character. You've stopped hiding it.",
+]
+
+[pair.enchantment.melancholy]
+title = "The Balloon Never Came Back"
+taglines = [
+  "The park closed at six and he's still looking up.",
+  "He let go by accident. That was twenty years ago.",
+]
+tensions = [
+  "Everybody's singing and you're crying. Every time. It happened at *{first_film}*, I know it did, and with {first_trait} and {second_trait} on one list it was always going to.",
+  "You miss *{first_film}* before it's even over. Then you put on *{second_film}*, for dessert, which is a choice.",
+]
+conflict = [
+  "Fireworks over the castle, and you're wondering who sweeps that up.",
+  "You like a cartoon that makes you call your mother afterwards.",
+]
+
+[pair.enchantment.disquiet]
+title = "The Rabbit Had No Watch"
+taglines = [
+  "He said he was late. Nobody asked for what, and the hole keeps going.",
+  "Tea's at five. It's been five since yesterday.",
+]
+tensions = [
+  "What did they put in this tea? I was doing fine with {first_trait}, then I hit {second_trait}, and somewhere between *{first_film}* and *{second_film}* I lost track of which was the rabbit hole and which was my own stairs.",
+  "You followed the rabbit in *{first_film}*. Sure. By *{second_film}* there was no rabbit and no hole, and you kept going down.",
+]
+conflict = [
+  "It ruins it when they wake up at the end. You'd rather the door just wasn't there anymore.",
+  "You went through the mirror and texted that you're staying.",
+]
+
+[pair.romance.youth]
+title = "Wrong Locker, Right Note"
+taglines = [
+  "It was for Josh in 8B. There are three Joshes in 8B.",
+  "He practiced in the mirror all semester, then asked her about the quiz.",
+  "They carved their initials into a desk. It was the principal's desk.",
+]
+tensions = [
+  "This list smells like a yearbook. I read {first_trait}, I read {second_trait}, and *{second_film}* made you think of somebody from school, don't make that face.",
+  "All through *{first_film}* and *{second_film}* I kept thinking about notes folded into tiny triangles. You want them together until graduation. After that they're on their own.",
+  "Two teenagers sharing one pair of earphones and you holding your breath on the couch. With {first_trait} and {second_trait} on the same list, that must happen weekly.",
+]
+conflict = [
+  "First kiss behind the gym with the bell going. You've seen it fifty times and you still hold your breath.",
+  "You know it won't last past finals and you root for it anyway.",
+  "He forgot what he was going to say. You knew the line and whispered it.",
+]
+
+[pair.romance.irony]
+title = "I Love You, Air Quotes"
+taglines = [
+  "He said it like a joke, she laughed, and that was the last train.",
+  "They both swore they were kidding. In front of the officiant.",
+]
+tensions = [
+  "You cry at the wedding and do an impression of the toast in the car home. That's the only way {first_trait} and {second_trait} get along this well, with *{second_film}* parked right next to *{first_film}*.",
+  "Everybody in *{first_film}* is being so sincere and I know you said something. Under your breath. Then I got to *{second_film}* and, fine, I get it.",
+]
+conflict = [
+  "You want them together. You also want him to trip on the way over.",
+  "Big declaration of love, waiter dropping a tray in the background. Perfect.",
+]
+
+[pair.romance.adrenaline]
+title = "I Love You, Now Jump"
+taglines = [
+  "Ten seconds left on the clock and they've decided to talk about their relationship.",
+  "They met in an explosion. The second date was calmer, just gunfire.",
+]
+tensions = [
+  "Around here couples meet while running from something. It explains {first_trait} and {second_trait} on the same couch, and it explains why your main worry in *{second_film}* was whether anybody had time to say goodbye.",
+  "I saw *{first_film}* on the list and thought, sweet. Then I saw *{second_film}* and went to find a helmet.",
+]
+conflict = [
+  "The building's coming down and you're yelling at them to kiss already.",
+  "Exploding bridge, no problem. Leaving in separate cars, that you don't forgive.",
+]
+
+[pair.romance.other_worlds]
+title = "Long Distance, Zero Gravity"
+taglines = [
+  "She texts back from Saturn in forty minutes. He lives across the street and takes three days.",
+  "Dinner floated away and neither of them went after it.",
+]
+tensions = [
+  "Two people, one galaxy in the way, and you doing the math on when they can call. You add {first_trait} to {second_trait}, put *{second_film}* in the middle, and then you tell me it's allergies.",
+  "From *{first_film}* to *{second_film}* the distance goes up by about four light years and the problem's still that nobody will say how they feel. They have a radio.",
+]
+conflict = [
+  "The universe ends in ten minutes and you'd like to know if he called her.",
+  "You'd use a time machine to go back to one party and say hi.",
+]
+
+[pair.romance.reality]
+title = "Love Letter, Notarized"
+taglines = [
+  "He wrote that it was forever. The clerk needed two copies.",
+  "They got married Thursday. The documentary starts Friday.",
+]
+tensions = [
+  "The movie ended and you looked up whether they're still together. With {first_trait} and {second_trait} on the same list, I'm guessing the answer ruined dinner at least twice.",
+  "*{first_film}* is beautiful, *{second_film}* happened, and you'd like both in one movie. With a photo of them old at the end, please.",
+]
+conflict = [
+  "You melt over the letter and then flip it to check the date.",
+  "A love story with an interview with their daughter at the end. That's your evening gone.",
+]
+
+[pair.romance.crime]
+title = "Accomplice Seeks Same"
+taglines = [
+  "She lied to the cops for him. He took it as a good sign.",
+  "They agreed to run at nine. The police came at eight thirty, hungry.",
+]
+tensions = [
+  "She's lying, you know she's lying, and you still wanted him to get in the car. That's what happens when you put {first_trait} next to {second_trait}. In *{second_film}* I got in too.",
+  "I went from *{first_film}* to *{second_film}* not trusting anybody in gloves. You trusted them. Twice.",
+]
+conflict = [
+  "If anyone asks where they were at ten, they were with you.",
+  "There's a body in the living room and you're noticing how they look at each other.",
+]
+
+[pair.romance.fear]
+title = "Kiss Me in the Basement"
+taglines = [
+  "There was a noise in the kitchen, and they went to look holding hands.",
+  "She felt breath on her neck and really hoped it was him.",
+  "First date, a cabin, no signal. He brought wine. She brought a shovel.",
+]
+tensions = [
+  "From a distance it looks like two people sharing one account. One of them put on *{second_film}* at two in the morning, the other put on *{first_film}* and went to bed with a wet pillow.",
+  "That's {second_count} movies of people running from something, and then *{first_film}*, very quiet, two people who can't manage to talk. I'm not sure which stressed me out more.",
+  "You like a dark hallway. Who's coming down it varies. Could be the killer, could be the love of her life, and with {first_trait} and {second_trait} shuffled together like this I stopped guessing.",
+]
+conflict = [
+  "Slow footsteps on the stairs, and you can't decide between fixing your hair and killing the lights.",
+  "If the doorbell rings at 3 a.m., you're answering it. In either kind of movie.",
+]
+
+[pair.romance.melancholy]
+title = "Two Cups, One Coffee"
+taglines = [
+  "She left on a Tuesday and he still buys two bagels.",
+  "They promised not to look back. He looked at the corner.",
+  "Nobody cheated, nobody yelled. It's so much worse.",
+]
+tensions = [
+  "Are you okay? I'm asking because I read {first_trait}, then {second_trait}, and when *{second_film}* came up I had to stop for a minute and drink some water.",
+  "They're in love in *{first_film}*, and in *{second_film}* there's an extra plate on the table. You watched both knowing exactly what was coming. You brought tissues.",
+  "You start *{first_film}* rooting for them and by the middle you're picking out the breakup song. That takes practice. *{second_film}* is on here too, so, a lot of practice.",
+]
+conflict = [
+  "You get the tissues out during the scene where they meet.",
+  "You'll accept a happy ending. You'll make a face, but you'll accept it.",
+]
+
+[pair.romance.disquiet]
+title = "I Dreamed Your Coat"
+taglines = [
+  "He's never met her. He knows which drawer she keeps the scissors in.",
+  "The coat came home. Just the coat.",
+]
+tensions = [
+  "You lose me a little here. It starts with {first_trait}, sure, we've all wanted somebody, and then it's *{second_film}* and I'm no longer convinced she exists.",
+  "I saw *{first_film}* and understood. I saw *{second_film}* and texted a friend to ask if he understood. You'd show both on a first date, and that worries me.",
+]
+conflict = [
+  "If she vanishes halfway through and comes back with a different name, even better.",
+  "You want to know if they end up together, and also how many of them there are.",
+]
+
+[pair.youth.irony]
+title = "Suspended with Honors"
+taglines = [
+  "The principal read the note out loud and had to wait for everyone to stop laughing.",
+  "Failed conduct. Did a flawless impression of the chemistry teacher.",
+]
+tensions = [
+  "Back row. No question. Front-row kids don't put {first_trait} with {second_trait}, and they don't laugh where you probably laughed in *{second_film}*.",
+  "*{first_film}* takes that hallway fight very seriously, and so do you, until somebody falls off a chair. Then it's *{second_film}* and all respect is gone.",
+]
+conflict = [
+  "You tear up at graduation and narrate the principal's speech in a funny voice.",
+  "Teen drama, yes please. With one terrible joke at the worst possible moment.",
+]
+
+[pair.youth.adrenaline]
+title = "No Brakes, No License"
+taglines = [
+  "It's his uncle's car. His uncle's in the trunk.",
+  "They had to be home by ten. It's eleven and there's a helicopter.",
+]
+tensions = [
+  "Who gave you the car keys? I'm looking at {first_trait}, I'm looking at {second_trait}, and *{second_film}* is right there with the engine running.",
+  "Nobody told their parents at any point between *{first_film}* and *{second_film}*. Your list is kids making bad decisions at various speeds.",
+]
+conflict = [
+  "It's a terrible plan and you're already in the back seat.",
+  "A scraped knee counts as a special effect to you.",
+]
+
+[pair.youth.other_worlds]
+title = "Recess on Saturn"
+taglines = [
+  "The bell rang and half the class was still floating.",
+  "There was a light in the woods behind the school. They took the bikes, obviously.",
+]
+tensions = [
+  "Kids on bikes, a weird light in the sky, and you're already seated. I found {first_trait}, I found {second_trait}, and the only thing missing from *{second_film}* was somebody's mom calling them in for dinner.",
+  "*{first_film}* is in a bedroom with posters on the wall, *{second_film}* is millions of miles from there. And it's the same kids, right? They just changed uniforms.",
+]
+conflict = [
+  "You'd split your lunch with the alien and then ask to see the ship.",
+  "First contact is fine as long as it wraps up before dinner.",
+]
+
+[pair.youth.reality]
+title = "My Summer: An Essay"
+taglines = [
+  "Five hundred words on what he did in July. The teacher called home.",
+  "She wrote it down exactly how it happened. There was a meeting.",
+]
+tensions = [
+  "You've got a soft spot for people finding things out the hard way. I kept writing down {first_trait} and {second_trait}, and I know for a fact you argued with the TV during *{second_film}*.",
+  "One minute it's *{first_film}* and a bunch of kids on a curb with nothing to do. The next it's *{second_film}* and the outside world has walked into homeroom. You get mad right along with them.",
+]
+conflict = [
+  "You're on the students' side, and you're checking the date on the board.",
+  "Your favorite part of the field trip was asking the guide a hard question.",
+]
+
+[pair.youth.crime]
+title = "The Back Row Gang"
+taglines = [
+  "They stole the math test and then split the money wrong.",
+  "It was a good alibi. It was signed by the wrong mom.",
+]
+tensions = [
+  "Every group has one kid who plans it and one who'll tell everybody. You held the money. I worked that out from {first_trait} sitting next to {second_trait}, and I'd rather not get into *{second_film}*.",
+  "In *{first_film}* they lie to their mother. By *{second_film}* they're lying to a detective. You've followed the whole career.",
+]
+conflict = [
+  "You'd hop the fence and then go back for your backpack.",
+  "Someone said “nobody's gonna find out” and you pulled your chair in closer.",
+]
+
+[pair.youth.fear]
+title = "Nobody Leaves Camp"
+taglines = [
+  "The lake's great. The counselor's gone, and so is his whistle.",
+  "Six of them went out. Seven came back.",
+]
+tensions = [
+  "Somebody told you a scary story too young and you asked for another one. So here we are, {first_trait} and {second_trait}, and *{second_film}*, which I'm pretty sure you watched at a sleepover with the sound down.",
+  "*{first_film}* and *{second_film}* could be the same summer with the same kids. Except in one of them nobody should go get firewood.",
+]
+conflict = [
+  "“Let's split up,” said the handsome one, and you were already laughing.",
+  "You'd go to that camp. Knowing everything. With a dead flashlight.",
+]
+
+[pair.youth.melancholy]
+title = "Summer Ended Yesterday"
+taglines = [
+  "The suitcase came home full of sand and nobody wanted to shake it out.",
+  "They promised to write every week. The first week was beautiful.",
+  "Everyone's in the last photo. One of them's already looking at the car.",
+]
+tensions = [
+  "You start missing summer on the first day of summer. Look at {first_trait}, look at {second_trait}, and look at *{second_film}* over there, waiting for everybody to leave so it can start.",
+  "*{first_film}* ended and you sat there holding the remote, missing a group of friends that wasn't yours. And then you went and watched *{second_film}*. There's no stopping you.",
+]
+conflict = [
+  "It's the last night of summer and you've already got a Monday face on.",
+  "Is there a goodbye at a bus station? Then you liked the movie.",
+]
+
+[pair.youth.disquiet]
+title = "The Locker Led to the Sea"
+taglines = [
+  "New school, and there's salt water coming out of locker 43.",
+  "The bell rang and the hallway was sixty feet longer.",
+]
+tensions = [
+  "It was all normal, {first_trait}, homeroom, a quiz on Friday, bad pizza. Then I got to *{second_film}* and the hallway wouldn't end. I should've known, with {second_trait} on the list.",
+  "You remember that being fifteen was strange and you won't let anyone tell it differently. *{first_film}* passes. *{second_film}* passes with the ceiling dripping.",
+]
+conflict = [
+  "You'd bring the weird dream to lunch and tell the entire thing.",
+  "Everyone went to the party and you stayed looking at the poster, which blinked.",
+]
+
+[pair.irony.adrenaline]
+title = "Explosion with Footnotes"
+taglines = [
+  "He jumped off the tenth floor. The producers apologize to physics.",
+  "The hero had one gun and one joke. The gun jammed.",
+]
+tensions = [
+  "The building blows up and you've got a note about the stuntman's wig. I know because I saw {first_trait}, I saw {second_trait}, and nobody watches *{second_film}* in silence.",
+  "If the bomb has a little screen, you laugh. If it goes off, you turn it up. That's how you watched *{second_film}*, and *{first_film}* only made it worse.",
+]
+conflict = [
+  "Three seconds on the bomb and you're asking why the wires are color coded.",
+  "A good car chase takes out a fruit stand. Two is better.",
+]
+
+[pair.irony.other_worlds]
+title = "Doomsday Is Running Late"
+taglines = [
+  "The asteroid moved it to Thursday. Thursday's bad for everyone.",
+  "They came in peace and filled out the wrong form.",
+]
+tensions = [
+  "You wouldn't trust humanity with an office party, and then you watch {second_trait} to see how it goes. With {first_trait} at the other end of the list, I know whose side you're on when the ship lands.",
+  "*{second_film}* wanted you to think about the fate of the species. You did. Then you remembered *{first_film}* and laughed at the serious part.",
+]
+conflict = [
+  "The world's ending and you want to know if there's work tomorrow.",
+  "The alien signal comes in and you write back “who is this”.",
+]
+
+[pair.irony.reality]
+title = "All True, Unfortunately"
+taglines = [
+  "The writer tried to make up something absurd. Somebody had done it on Tuesday.",
+  "It really happened. Even the suit.",
+]
+tensions = [
+  "You read the news waiting for the punchline, and when it doesn't come you put on *{first_film}*. That explains {first_trait} and {second_trait} on one list, which I'd put down to a typo.",
+  "I saw *{second_film}* and figured you were trying to learn something. Then I saw *{first_film}* and dropped the theory.",
+]
+conflict = [
+  "You laugh at the news story, feel bad about it, then laugh some more.",
+  "Serious documentary, old man falling off a chair in the background. You rewound it.",
+]
+
+[pair.irony.crime]
+title = "Last Laugh, First Suspect"
+taglines = [
+  "The dead man was the funny one. It's a long list of suspects.",
+  "They dug the grave the wrong size and they're still arguing about the tape measure.",
+  "The robbery was at nine. At nine ten one of them remembered the car.",
+]
+tensions = [
+  "You've got no use for the perfect crime. You want to see the guy leave his wallet there. It's all here, {first_trait} with {second_trait}, and you laughing right when they find the body in *{second_film}*.",
+  "Somebody planned the whole thing on a napkin in *{second_film}*. Somebody blew their nose in the napkin in *{first_film}*. You're a fan of both.",
+]
+conflict = [
+  "There's a body on the rug and you want to know if it was a nice rug.",
+  "You trust the clumsy crook more. So do I, honestly.",
+]
+
+[pair.irony.fear]
+title = "Help, This Is Hilarious"
+taglines = [
+  "Half the room screamed. The other half asked to see it again.",
+  "The killer tripped on the rug, got up, and still got there first.",
+]
+tensions = [
+  "You scream, look around, and laugh at your own scream. With {first_trait} and {second_trait} taking turns on this list, watching *{second_film}* with you is either the best or completely unbearable.",
+  "Anyone with *{first_film}* and *{second_film}* on the same list laughs at funerals. I said it.",
+]
+conflict = [
+  "He went down to the basement in his socks. You noticed the socks.",
+  "The ghost showed up behind her and you said “here we go”.",
+]
+
+[pair.irony.melancholy]
+title = "Open Mic at the Funeral"
+taglines = [
+  "He would've laughed. His widow did, and now nobody knows where to look.",
+  "He had the whole building in stitches and ate dinner standing at the sink.",
+  "The microphone squealed during the eulogy. Best part of the day.",
+]
+tensions = [
+  "You laugh at the wrong time. I blame {first_trait} and {second_trait}. I laughed at *{second_film}* too, but I checked who was looking first.",
+  "*{first_film}* made me laugh and then something got stuck in my throat. *{second_film}* went the other way around. You put both on one list and went to get dinner.",
+]
+conflict = [
+  "The cake slid off the table at the wake and you couldn't hold it.",
+  "You tell your family's saddest story and the whole table laughs. It's how you tell it.",
+]
+
+[pair.irony.disquiet]
+title = "The Joke Stared Back"
+taglines = [
+  "The whole audience laughed. Then the lights came up, and they were mannequins.",
+  "The punchline's running late. It's been three days.",
+]
+tensions = [
+  "I laughed at *{first_film}*, then I thought about it, then I stopped laughing. You put {first_trait} with {second_trait} on purpose, right?",
+  "Somebody pulls the chair out in *{first_film}*. In *{second_film}* there's no floor. You laughed at both falls and stayed to hear the second one land.",
+]
+conflict = [
+  "You explained the joke and now nobody can sleep.",
+  "A horse walked into the kitchen and you asked if it wanted coffee.",
+]
+
+[pair.adrenaline.other_worlds]
+title = "Seat Belts on the Moon"
+taglines = [
+  "She double-parked the ship and the whole universe started honking.",
+  "Nine seconds to save the planet, and somebody asked which one.",
+  "The manual said not to press it. The manual was in another language.",
+  "The new planet has two moons and no parking.",
+]
+tensions = [
+  "That's {first_count} movies of people running and {second_count} in places with no air. When do you rest? *{second_film}* doesn't count.",
+  "They explained the ship's engine in *{second_film}* and you just wanted to know if you could hit somebody with it. I blame *{first_film}*.",
+  "You've got {first_trait}, you've got {second_trait}, and not one of these people wears a seat belt. I grabbed the armrest during *{first_film}*. You probably let go.",
+  "The ship's on fire and you'd like to know if it goes any faster. *{first_film}* and *{second_film}* in the same week, I'm guessing, because after {first_trait} and {second_trait} nobody goes back to people having tea.",
+]
+conflict = [
+  "Do the physics later, the ship already left.",
+  "The monster has six arms and you want to see it drive.",
+  "First contact with another species, and it was with the bumper.",
+  "You'd pick the ship by its horn.",
+]
+
+[pair.adrenaline.reality]
+title = "Car Chase, Sources Cited"
+taglines = [
+  "The car rolled three times. The expert will only confirm two.",
+  "It happened on a Monday, at seven in the morning, and everyone had a lanyard on.",
+]
+tensions = [
+  "You grab the armrest and ask if that's really how it went. At the same time. With {first_trait} and {second_trait} on the list, I picture *{first_film}* getting paused every ten minutes for research.",
+  "*{first_film}* had stunt doubles. The people in *{second_film}* weren't that lucky, and I sat there thinking about it for ten minutes. You did too, because you went to bed late.",
+]
+conflict = [
+  "A truck exploded and you asked what year this was.",
+  "You watched the whole battle standing up and then went to read about the bridge.",
+]
+
+[pair.adrenaline.crime]
+title = "Out the Front Door, Fast"
+taglines = [
+  "They walked out of the bank at nine fifteen. The driver had gone for coffee.",
+  "The safe was easy. The parking garage closed at ten.",
+  "Plan A worked, and nobody had rehearsed that part.",
+]
+tensions = [
+  "You want the heist to work and you're happier when it doesn't. You mix {first_trait} with {second_trait}, and in *{second_film}* you were behind the wheel before they were.",
+  "They spend an hour planning the exit in *{second_film}*. In *{first_film}* they just go out the window. You have real affection for the minute a plan turns into a window.",
+  "If you were in the crew, you'd be the one asking if the van's insured and then driving it anyway. I got that from {first_trait} and {second_trait}, and we don't even need to discuss *{second_film}*.",
+]
+conflict = [
+  "Watches synchronized, everybody in position, and you're looking at the back door.",
+  "You drive better with sirens behind you. On the couch, I mean.",
+  "The robbery took four minutes. You'd like to see all four again.",
+]
+
+[pair.adrenaline.fear]
+title = "Run, It's Friday"
+taglines = [
+  "She ran. He walked. They got there at the same time.",
+  "The car keys fell in the mud. Of course they did.",
+]
+tensions = [
+  "Your heart doesn't get a night off. It's {first_trait} one night, {second_trait} the next, and in *{second_film}* you yelled “other way” at a person who can't hear you.",
+  "You could take a swing at the problem in *{first_film}*. In *{second_film}* I'd look for a door. Either way you'd already picked which dresser to shove in front of it.",
+]
+conflict = [
+  "You'd run, sure, but you'd go back for the baseball bat.",
+  "Nobody in these movies gets the right key first try. You know that, and you still yell.",
+]
+
+[pair.adrenaline.melancholy]
+title = "Slow-Motion Knockout"
+taglines = [
+  "He won the fight and sat in the locker room until the janitor asked him to go.",
+  "The belt's on top of the fridge. It hasn't come up in a while.",
+]
+tensions = [
+  "Punch, punch, punch, and then a man being quiet in a kitchen. That's roughly what you get when you put {first_trait} and {second_trait} under one roof. *{second_film}* is the kitchen part.",
+  "You came to *{first_film}* for the punching and went home thinking about the guy who lost. I know because *{second_film}* comes right after, and nobody hits anybody in that.",
+]
+conflict = [
+  "The hero won and you want to know who's picking him up.",
+  "Explosion in the back, and you're looking at the photo on the dashboard.",
+]
+
+[pair.adrenaline.disquiet]
+title = "Chasing the Rearview"
+taglines = [
+  "He's been running from the car behind him for six hours. It's his car.",
+  "The road ended at mile twelve. They're on mile forty.",
+]
+tensions = [
+  "You like going fast, you'd just rather not be told where. I found {first_trait}, I found {second_trait} right after it, and in *{second_film}* nobody had any idea where the exit was. Including the director.",
+  "*{first_film}* ends with sirens. *{second_film}* ends with you looking at the ceiling at three in the morning. I'd file both under action.",
+]
+conflict = [
+  "The car's doing a hundred and twenty and the scenery hasn't changed. You noticed before the driver did.",
+  "A chase where nobody remembers who's chasing. Put on another one.",
+]
+
+[pair.other_worlds.reality]
+title = "Minutes of the Mars Meeting"
+taglines = [
+  "One item on the agenda, who ate the last potato.",
+  "The future's here, and the plumbing's still bad.",
+]
+tensions = [
+  "You want to know how it's going to be and how it was, and right now can wait. With {first_trait} and {second_trait} on the list, *{first_film}* is basically next year's news.",
+  "I got to *{second_film}* straight from *{first_film}*, and the weirder planet of the two was ours.",
+]
+conflict = [
+  "They found life on Mars and you'd like to see the report. With the appendix.",
+  "Spaceship, great. How much was the screw?",
+]
+
+[pair.other_worlds.crime]
+title = "The Robot Has an Alibi"
+taglines = [
+  "It was charging at the time of the murder. The outlet confirms it.",
+  "It's rained here for a hundred years and the detective still won't buy an umbrella.",
+]
+tensions = [
+  "A future where it always rains and the police station has one bad light. That's where {first_trait} and {second_trait} meet for coffee, and they've already brought in everyone from *{first_film}* for questioning.",
+  "In *{second_film}* they want to know who did it. In *{first_film}* they first have to find out if whoever did it has a belly button. You're taking notes.",
+]
+conflict = [
+  "The suspect had six fingers and you let that go. It was the alibi that bothered you.",
+  "They built the perfect machine and you've already thought of a robbery for it.",
+]
+
+[pair.other_worlds.fear]
+title = "Someone's on This Ship"
+taglines = [
+  "Five crew members, six plates.",
+  "The hatch was opened from the inside. There was nobody inside.",
+  "The manual covers fire and leaks. It doesn't mention scratching.",
+]
+tensions = [
+  "You'd go to space. I read {first_trait}, I read {second_trait}, I went past *{second_film}*, and even with all that in your head you'd go, and you'd take the night shift.",
+  "*{first_film}* has a long hallway and so does *{second_film}*. Gravity's different. In both of them I'd leave the noise alone, and you were already up.",
+  "That's {second_count} movies where they should've stayed home, and you still went to *{first_film}* to see if it's any better out there. It isn't.",
+]
+conflict = [
+  "“It's probably just the vents.” You knew it wasn't the vents.",
+  "There's a distress call from an empty ship. You want to answer it, don't you.",
+  "They found an egg in the cargo hold. You'd keep it.",
+]
+
+[pair.other_worlds.melancholy]
+title = "Last Voicemail from Earth"
+taglines = [
+  "It's forty seconds long. For thirty of them he's looking for his keys.",
+  "He brought a pillow to space, and a recording of her talking about groceries.",
+]
+tensions = [
+  "Why do you do this? You send someone to another galaxy and then watch whoever's waving from the porch. You put {first_trait} next to {second_trait}, and *{first_film}* ended with you quiet on the couch.",
+  "The ship in *{first_film}* goes so far it scares me. The family in *{second_film}* can't cross the living room. You were equally sad.",
+]
+conflict = [
+  "All those stars out there and you're looking at the photo taped to the console.",
+  "He saved the planet and missed three of her birthdays. You counted the birthdays.",
+]
+
+[pair.other_worlds.disquiet]
+title = "The Moon Blinked First"
+taglines = [
+  "They pointed the telescope at it, and something up there adjusted the focus.",
+  "They got to the edge of the universe and it was their own kitchen.",
+]
+tensions = [
+  "I followed the ship, I followed the planet, and then in *{second_film}* I stopped following and just looked. That must be your favorite part, the way {first_trait} and {second_trait} have taken over this list.",
+  "*{first_film}* explained the rules to me. *{second_film}* took one away and wouldn't say which. Did you check the microwave clock afterwards too? I did.",
+]
+conflict = [
+  "They found intelligent life and it was using your voice.",
+  "Everyone came back from the time travel. You counted, and there's one extra.",
+]
+
+[pair.reality.crime]
+title = "The Neighbor Gave Interviews"
+taglines = [
+  "“Kept to himself, mostly,” he said, holding the shovel.",
+  "Nine years of investigation. The key was under the flowerpot.",
+]
+tensions = [
+  "There's a notebook, isn't there. People who put {first_trait} with {second_trait} have a notebook. You were onto the brother-in-law in *{second_film}* by minute twenty.",
+  "*{second_film}* ends and you know who did it. *{first_film}* ends and you spend another hour reading about what happened to those people. It's two in the morning.",
+]
+conflict = [
+  "You listened to the testimony and asked to see the parking receipt.",
+  "Your neighbor waved this morning and you wrote down the time.",
+]
+
+[pair.reality.fear]
+title = "The Ghost Pays Rent"
+taglines = [
+  "On time, too. The problem's the chains after ten.",
+  "The deed was in order. So was the previous owner, in the back bedroom.",
+]
+tensions = [
+  "“Based on a true story” scares you more than anything, and you go looking for it. I found {first_trait}, I found {second_trait}, and I know you googled *{second_film}* right before bed. Terrible idea.",
+  "After *{second_film}* you checked the window. After *{first_film}* you checked the news. I'd sleep better with the ghost.",
+]
+conflict = [
+  "Three knocks on the wall. You called a plumber and stood there watching him work.",
+  "If the house is haunted, you'd like to see the floor plan.",
+]
+
+[pair.reality.melancholy]
+title = "Someone Else's Photo Album"
+taglines = [
+  "They got it at a yard sale for two dollars and they've cried three times.",
+  "On the back of the photo there's a name and the word “sorry”.",
+  "The letter came forty years late. The address still worked.",
+]
+tensions = [
+  "You get attached to people you've never met. Last names and everything. You mix {first_trait} with {second_trait}, finish *{first_film}*, and want to call somebody without knowing who.",
+  "I spent a few minutes on *{first_film}* thinking about their family. Then I saw you've also got *{second_film}* and went to make us some coffee.",
+  "You keep old ticket stubs, don't you? I read {first_trait}, I read {second_trait}, I stopped at *{second_film}* and could already picture the drawer.",
+]
+conflict = [
+  "There are eight people in the photo and you're asking who took it.",
+  "The old lady started talking and you were back in your grandmother's kitchen.",
+  "The interview ended and the chair was empty. You kept looking at the chair.",
+]
+
+[pair.reality.disquiet]
+title = "The Documentary Filmed Me"
+taglines = [
+  "The crew got here Tuesday. The footage is from Monday.",
+  "She answered the question before he'd thought of it.",
+]
+tensions = [
+  "It starts with facts and ends with you not trusting the camera. Every time. I was only going to write down {first_trait} and {second_trait}, and then *{first_film}* got me looking at who was holding the microphone.",
+  "*{first_film}* swears that's how it went. *{second_film}* won't swear to anything. I think you believe the second one more, and I got a little scared to ask why.",
+]
+conflict = [
+  "There's one extra person in the footage. You rewound it and now there are two.",
+  "It was supposed to be a documentary about bees. Nobody knows how your living room got in it.",
+]
+
+[pair.crime.fear]
+title = "Fingerprints in the Cellar"
+taglines = [
+  "The detective went down with a flashlight. The flashlight came back.",
+  "The suspect has a great alibi. He died in 1952.",
+  "They taped off the house. Nobody asked which side he was on.",
+]
+tensions = [
+  "You want to know who did it, and you want to find out while he's still in the house. You keep {first_trait} next to {second_trait}, and I spent *{first_film}* watching the closet.",
+  "In *{first_film}* the question is who did it. In *{second_film}* it's where he is now. You like the second one better, late, with the dishes still in the sink.",
+  "That's {second_count} movies where somebody should've turned on a light. And you still had a night left for *{first_film}*, where the light's on and it's worse.",
+]
+conflict = [
+  "The cops said wait outside and you went to look at the basement.",
+  "There was a clue in the fridge. You opened it, obviously.",
+]
+
+[pair.crime.melancholy]
+title = "Detective, Crying in Car"
+taglines = [
+  "Case closed. The engine's been running for twenty minutes.",
+  "They found out who did it and nobody wanted to celebrate.",
+  "The gun was in the drawer, under the letters he never sent.",
+]
+tensions = [
+  "The case gets closed and the detective just sits there with his coat in his lap. That's when you lean in. I read {first_trait} and {second_trait}, went past *{second_film}*, and I'd like to know if anyone's made this man some soup.",
+  "I've already forgotten who fired the gun in *{first_film}*. I remember the face of whoever had to tell the mother. With *{second_film}* on the list, I think you do too.",
+]
+conflict = [
+  "They arrested the guy and you're looking at the cup he left on the table.",
+  "Every detective on your list should've gone home earlier.",
+]
+
+[pair.crime.disquiet]
+title = "I Did It, Apparently"
+taglines = [
+  "He followed the footprints for three days. They're his size.",
+  "Every clue leads to a room the hotel doesn't have.",
+  "He confessed, took it back, and asked to see the tape again.",
+]
+tensions = [
+  "*{second_film}* is over and you're still questioning people. I recognize the method, {first_trait} first, {second_trait} after, and by the end nobody remembers whose suitcase it was.",
+  "Everyone has an alibi in *{first_film}*. In *{second_film}* I'm not positive everyone exists. You loved it, didn't you.",
+  "The case was nearly solved and then the detective walked into a red room. You got comfortable. With {first_trait} and {second_trait} on the list, *{second_film}* must've been the relaxing one.",
+]
+conflict = [
+  "The detective finished the board with the red string, and the photo in the middle is him.",
+  "They explained everything at the end and you made a face.",
+  "They found the murder weapon in somebody's dream. You wrote it down.",
+]
+
+[pair.fear.melancholy]
+title = "The Ghost Wanted a Hug"
+taglines = [
+  "He drags the chains because nobody's offered him a chair.",
+  "The house is haunted by someone who wants to know if you've eaten.",
+  "She felt bad locking the door. He'd knocked so nicely.",
+]
+tensions = [
+  "You felt sorry for the ghost. Again. With {first_trait} and {second_trait} living in one house, *{first_film}* scares me and also makes me want to ask if he's had dinner.",
+  "Somebody comes back from the dead in *{first_film}*. In *{second_film}* nobody comes back. Guess which one wrecked me.",
+]
+conflict = [
+  "A noise in the empty bedroom. You went to look, terrified, with a blanket.",
+  "The ghost was crying, so you made tea.",
+]
+
+[pair.fear.disquiet]
+title = "The Door Dreamed of Me"
+taglines = [
+  "She woke up from the nightmare. The nightmare stayed in bed.",
+  "There are twelve doors in the hallway by day. At night, don't count.",
+  "There was nothing under the bed. The bed's the part that wasn't there yesterday.",
+]
+tensions = [
+  "Loud-music scares don't even get a blink out of you. Yours is the other kind, the empty room held a little too long. I found {first_trait}, I found {second_trait}, and I stopped at *{second_film}* because it was getting dark.",
+  "After *{first_film}* I looked under the bed. After *{second_film}* I didn't want to look at the wall. Do you sleep okay? I'm really asking.",
+  "There are {second_count} movies here where a wall moves, or looks like it did, and you didn't warn anybody. I watched *{second_film}* with my back to one, just to be safe.",
+]
+conflict = [
+  "The monster showed up and you were watching the wallpaper, which moved first.",
+  "They explained the monster and you lost interest. Nobody explained the door.",
+  "The mirror blinked before you did. You thought it was polite.",
+]
+
+[pair.melancholy.disquiet]
+title = "Insomnia, Ocean View"
+taglines = [
+  "Four in the morning, window open, and the sea can't sleep either.",
+  "Empty hotel, a room for one. Somebody's in the shower.",
+  "He fell asleep in one movie and woke up in another, missing the same person.",
+]
+tensions = [
+  "You pick movies at four in the morning, you must. It's {first_trait}, it's {second_trait}, it's *{second_film}* ending and you still facing a dark screen.",
+  "*{first_film}* made me sad and I knew why. *{second_film}* made me sad and I still don't. You kept both. Huh.",
+]
+conflict = [
+  "You remember the scene perfectly. It's just not in the movie.",
+  "The credits ended a while ago and you're still there. Go to bed.",
+]
+
+[solo.enchantment]
+title = "Once Upon a Time, Again"
+taglines = [
+  "The book ended and the dragon asked for one more chapter.",
+  "The fairy took the day off. The pumpkin's driving.",
+]
+tensions = [
+  "There's glitter all over this list and now it's on my hands. That's {first_count} movies with a spell in them somewhere, and by *{first_film}* I was answering the teapot.",
+  "If an animal talked to you on the street, you'd answer. Politely. That's this entire list, people bursting into song and you finding it perfectly reasonable.",
+  "*{first_film}* and *{second_film}*, and I've barely started. Never mind {first_trait}. Do you check the back of the wardrobe when you travel? In hotels too?",
+]
+
+[solo.romance]
+title = "Sprint to Gate 12"
+taglines = [
+  "Boarding closed ten minutes ago and he's still in short-term parking.",
+  "He ran the entire airport. It was the other terminal.",
+]
+tensions = [
+  "Kiss, train station, another kiss. There are {first_count} of these. By *{first_film}* I was rooting for them against my will. You did this to me.",
+  "You pick the couple's song before they've met. If nobody's looked at anybody by minute twenty, you start checking the extras.",
+  "I read {first_trait}, I read *{first_film}*, I read *{second_film}*, and then I lost count because it started raining on somebody. It rains a lot in here.",
+]
+
+[solo.youth]
+title = "Summer, No Return Date"
+taglines = [
+  "August ended and nobody told them.",
+  "They went out for ice. That was in June.",
+]
+tensions = [
+  "I saw {first_trait} and figured it was a phase. There are {first_count} movies. A phase doesn't run {first_count} movies.",
+  "You still know what time recess was. Don't ask me how I know, it's all over the list, everyone's sixteen with a very bad plan.",
+  "There are bikes dumped by the door of this list. *{first_film}*, *{second_film}*, and not one of them has work tomorrow.",
+]
+
+[solo.irony]
+title = "With All Due Respect, No"
+taglines = [
+  "He was asked to say a few words. He did.",
+  "The speech was going fine until he started talking.",
+]
+tensions = [
+  "I wanted to do a serious reading of your list. Then came *{first_film}*, then came *{second_film}*, and now I'm laughing at my desk.",
+  "When somebody trips in a sad scene, I think of you. You've laughed when you really shouldn't have and left the room pretending to cough.",
+  "That's {first_count} movies joking about things they shouldn't, with {first_trait} up front, no less. And you standing there with that innocent face.",
+]
+
+[solo.adrenaline]
+title = "Brakes Are Optional"
+taglines = [
+  "His car stops anywhere. Just not at lights.",
+  "He said he'd be there at eight. He came in through the roof.",
+]
+tensions = [
+  "Sit down a second. That's {first_count} movies of people running and you're not even sweating. I had to watch *{first_film}* standing up.",
+  "You brake from the passenger seat and lean into the turns. On the couch too, with no car.",
+  "Between {first_trait}, *{first_film}* and *{second_film}*, there isn't one unbroken window on this list.",
+]
+
+[solo.other_worlds]
+title = "Forwarding Address: Space"
+taglines = [
+  "Moved planets and forgot to tell the post office.",
+  "Your package will arrive in four thousand business years.",
+]
+tensions = [
+  "Where's Earth? I looked in *{first_film}*, I looked in *{second_film}*, and all I found was you packing.",
+  "If a strange light stopped over your house, you'd go out in slippers to see it. You'd bring a sweater, tops, because spaceships always look cold.",
+  "With {first_trait} on the list and {first_count} movies nowhere near here, I picture you in line at the bank thinking about another dimension.",
+]
+
+[solo.reality]
+title = "Nobody Made This Up"
+taglines = [
+  "They kept the names. They kept the color of the couch.",
+  "He swears that's how it happened. The neighbor swears it isn't.",
+]
+tensions = [
+  "You finish *{first_film}* and go straight to reading about the person. I did the same thing after *{second_film}*, so I'm in no position to talk.",
+  "A movie ends about two hours after it ends with you, once you've read everything about the case and explained it to somebody who just wanted dinner.",
+  "That's {first_count} movies about things that happened. I once said it was all made up and you corrected me. And don't get me started on {first_trait}.",
+]
+
+[solo.crime]
+title = "Everyone Has an Alibi"
+taglines = [
+  "Eleven people in the room and one of them asked for the bathroom.",
+  "The butler had the night off. They found another one.",
+]
+tensions = [
+  "Who did it? Don't say it, I know you know. That's {first_count} movies of training, and you beat the police to it in *{first_film}*.",
+  "You sit facing the door in restaurants. You've clocked who paid cash and who asked to switch tables. That's a lot of crime movies talking.",
+  "I opened the list, saw {first_trait}, saw *{first_film}* and *{second_film}*, and checked my wallet out of reflex.",
+]
+
+[solo.fear]
+title = "I Said Don't Go Down There"
+taglines = [
+  "He went down there.",
+  "The basement light burned out. It was a new bulb.",
+]
+tensions = [
+  "Are you all right? That's {first_count} scary movies. I read this in daylight, with the window open, and I still closed the laptop at *{first_film}*.",
+  "There's a hallway in your place you walk down a little faster. And every night, knowing that, you pick another one of these.",
+  "With {first_trait}, *{first_film}* and *{second_film}* all in one place, nobody on this list makes it to breakfast. And you've already set the table.",
+]
+
+[solo.melancholy]
+title = "Sunday, 6 PM"
+taglines = [
+  "School tomorrow. There hasn't been school in thirty years, but the feeling stuck.",
+  "The TV's on in the living room and nobody's watching it.",
+]
+tensions = [
+  "Hey. Come here. *{first_film}*, then *{second_film}*, and not one of them ends with somebody laughing. Did you eat today?",
+  "You like it when somebody does the dishes looking out the window and we all know exactly what happened. Nobody said a word. You already had a tissue.",
+  "That's {first_count} movies where dinner goes cold on the table. I started on {first_trait} with a hot coffee and finished with a different one, cold.",
+]
+
+[solo.disquiet]
+title = "Stairs to the Ceiling"
+taglines = [
+  "The elevator stopped between the third floor and last week.",
+  "He asked what time it was, and the clock asked why.",
+]
+tensions = [
+  "I didn't get it. I went back, watched *{first_film}* again, watched *{second_film}*, still don't get it, and I'm starting to think you didn't either and had a great time.",
+  "If a movie ends and everyone understood it, you want your money back. You'd rather leave not knowing which way that door opened.",
+  "You've got {first_trait}, you've got *{first_film}*, and all told there are {first_count} movies I couldn't explain to my mother. I wasn't going to try.",
+]

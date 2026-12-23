@@ -1,4 +1,8 @@
+import sqlite3
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 from perfil_cinefilo.catalog.store import CatalogStore, WikidataFacts
@@ -124,3 +128,41 @@ def test_film_matches_round_trip_and_can_be_forgotten():
     assert store.film_matches(["stalker", "nada", "outro"]) == {"stalker": 1398, "nada": None}
     store.forget_film_matches()
     assert store.film_matches(["stalker"]) == {}
+
+
+def test_person_photos_tell_a_person_without_photo_from_one_never_checked():
+    store = CatalogStore.in_memory()
+
+    store.save_person_photo(100, "/rosto.jpg", NOW)
+    store.save_person_photo(101, None, NOW)
+
+    assert store.person_photos([100, 101, 102]) == {100: "/rosto.jpg", 101: None}
+
+
+def test_an_existing_catalog_gains_the_photo_table_and_keeps_its_films(tmp_path: Path):
+    path = tmp_path / "catalog.sqlite"
+    store = CatalogStore.open(path)
+    store.save_film(stalker(), NOW)
+    store.close()
+    # Catálogo de antes desta tabela existir
+    connection = sqlite3.connect(path)
+    connection.execute("DROP TABLE person_photo")
+    connection.close()
+
+    reopened = CatalogStore.open(path)
+    try:
+        assert reopened.person_photos([100]) == {}
+        assert reopened.film_count() == 1
+    finally:
+        reopened.close()
+
+
+def test_a_new_catalog_can_be_opened_by_many_threads_at_once(tmp_path: Path) -> None:
+    def open_together(path: Path) -> None:
+        ready.wait()
+        CatalogStore.open(path).close()
+
+    for attempt in range(20):
+        ready = threading.Barrier(8)
+        with ThreadPoolExecutor(8) as threads:
+            list(threads.map(open_together, [tmp_path / f"catalog-{attempt}.sqlite"] * 8))

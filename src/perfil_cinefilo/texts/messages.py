@@ -38,5 +38,12 @@ def _flatten(table: Mapping[str, Any], prefix: str = "") -> dict[str, str]:
         if isinstance(value, Mapping):
             flat.update(_flatten(value, f"{path}."))  # pyright: ignore[reportUnknownArgumentType]
         else:
-            flat[path] = str(value)
+            flat[path] = _single_text(path, value)
     return flat
+
+
+def _single_text(path: str, value: object) -> str:
+    # str() de uma lista viraria "['…']" sem ninguém notar; variantes ficam no banco de textos
+    if not isinstance(value, str):
+        raise TypeError(f"{path}: messages.toml só aceita textos simples")
+    return value

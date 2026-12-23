@@ -1,4 +1,4 @@
-# Configuração de infraestrutura. Limiares da análise ficam em analysis.toml (quando existir)
+# Configuração de infraestrutura. Limiares da análise ficam em analysis.toml
 
 [ingest]
 # RN-81
@@ -21,7 +21,21 @@ concurrency = 8
 max_attempts = 4
 timeout_seconds = 10
 retry_not_found_days = 30
+# Fotos de diretores e atores são enfeite: passado este tempo, o perfil sai com as que chegaram
+photos_timeout_seconds = 10
 
 [wikidata]
 batch_size = 150
 timeout_seconds = 60
+
+[profile]
+# RN-14: acima desta fatia de filmes não reconhecidos, o resultado avisa quantos são
+unmatched_warning_share = 0.10
+
+[api]
+host = "127.0.0.1"
+port = 8000
+max_simultaneous_analyses = 3
+# Tarefas prontas guardadas em memória; as mais antigas saem primeiro
+max_finished_analyses = 50
+finished_analysis_minutes = 60

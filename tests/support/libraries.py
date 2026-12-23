@@ -31,3 +31,26 @@ def library(
         viewings=(),
         unmatched_count=0,
     )
+
+
+def keywords(*names: str) -> dict[str, Any]:
+    # Formato do TMDB para o campo "keywords" do filme
+    return {"keywords": [{"id": index, "name": name} for index, name in enumerate(names, start=1)]}
+
+
+def genres(*identifiers: int) -> list[dict[str, Any]]:
+    return [{"id": identifier, "name": f"Gênero {identifier}"} for identifier in identifiers]
+
+
+def crew(role: str, *person_ids: int, gender: int = 2) -> list[dict[str, Any]]:
+    return [
+        {"id": person_id, "name": f"Pessoa {person_id}", "gender": gender, "job": role}
+        for person_id in person_ids
+    ]
+
+
+def cast(*person_ids: int) -> list[dict[str, Any]]:
+    return [
+        {"id": person_id, "name": f"Pessoa {person_id}", "gender": 2, "order": order}
+        for order, person_id in enumerate(person_ids)
+    ]

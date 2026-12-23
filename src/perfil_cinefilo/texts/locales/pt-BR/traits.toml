@@ -1,0 +1,1263 @@
+# Traços de gosto, na ordem de config/traits.toml. Voz: docs/voice.md
+# evidence: {film}, {second_film} e {count} são opcionais em cada variante; pelo menos uma usa só {film}
+# guesses: até 140 caracteres; {count} é o único espaço aceito
+
+# Encantamento
+
+[fairy_tales]
+name = "Contos de fadas"
+phrase = "os contos de fadas"
+short = "Criança perdida na floresta"
+evidence = [
+  "Olha, conto de fada é um negócio violento. Tem criança largada no mato, tem velha com forno ligado, e você lá em *{film}* numa boa.",
+  "Alguém te contou historinha demais antes de dormir e deu em *{film}*.",
+  "Depois de {count} contos de fada você já devia saber que não se aceita comida de uma senhora simpática no meio do mato.",
+  "Era só obedecer e ir pra cama. Mas aí não tinha *{film}*, não tinha *{second_film}* e a gente não tava tendo essa conversa.",
+]
+guesses = [
+  "Você ainda faz pedido quando vê 11:11. Faz sim.",
+  "Maçã vermelha demais você lava duas vezes.",
+]
+
+[magic]
+name = "Magia"
+phrase = "a magia"
+short = "Feitiço que dá ruim"
+evidence = [
+  "Alguém sempre lê em voz alta um negócio que claramente não era pra ler. E você vendo *{film}* e lendo junto.",
+  "Se tivesse um livro velho e empoeirado no armário, você abria. *{film}* não te ensinou nada e *{second_film}* só deu ideia.",
+  "Deu {count} filmes com feitiço na sua lista e ninguém lê o manual antes em nenhum deles.",
+]
+guesses = [
+  "Já tentou mexer um copo com a força do pensamento. Não mexeu, mas você esperou um pouquinho.",
+  "Tem cara de quem sabe um truque de baralho, um só, e só funciona com criança.",
+]
+
+[musicals]
+name = "Musicais"
+phrase = "os musicais"
+short = "Cantoria no meio da rua"
+evidence = [
+  "Do nada a rua inteira sabe a coreografia e você, em *{film}*, nem piscou.",
+  "{count} musicais. Os vizinhos já sabem, né?",
+  "Eu ia perguntar se você canta junto, mas tem *{film}* aqui e logo depois tem *{second_film}*, então deixa.",
+  "Quando a música começa em *{film}* você larga o celular. Quando voltam a falar normal você pega de novo, dá uma olhadinha e larga na próxima.",
+]
+guesses = [
+  "Você canta a segunda voz no banho. A primeira é o chuveiro.",
+  "Foi você que botou uma música de onze minutos na playlist da viagem, né?",
+]
+
+[hand_drawn_animation]
+name = "Desenho à mão"
+phrase = "os desenhos feitos à mão"
+short = "Filme feito no papel"
+evidence = [
+  "Em desenho assim alguém passa dias fazendo uma fumacinha que aparece dois segundos na tela. Você viu a fumacinha de *{film}*. Eu sei que viu.",
+  "São {count} desenhos feitos à mão. Eu só consigo pensar no pulso dessa gente.",
+  "Você já colocou *{film}* no mudo só pra ver o traço mexendo? Faz com *{second_film}* também.",
+]
+guesses = [
+  "Seus cadernos da escola tinham mais olho desenhado do que matéria.",
+  "Você já tentou desenhar uma mão, desistiu e botou a mão no bolso do boneco.",
+]
+
+[anime]
+name = "Animes"
+phrase = "os animes"
+short = "Comida de desenho dando fome"
+evidence = [
+  "Nem lembro se aparece comida em *{film}*, mas você saiu com fome. Anime sempre tem um ovo frito que dá mais vontade que o de verdade.",
+  "{count} animes na lista e ainda tem alguém na sua família que chama de desenhinho.",
+  "Entre *{film}* e *{second_film}* teve noite que você foi dormir com passarinho cantando. Legendado, dia de semana.",
+]
+guesses = [
+  "Você pula abertura de série. Abertura de anime você vê inteira, toda vez.",
+  "Já comprou lámen por causa de um desenho.",
+]
+
+[stop_motion]
+name = "Stop motion"
+phrase = "o stop motion"
+short = "Massinha e muita paciência"
+evidence = [
+  "Fizeram *{film}* mexendo um boneco uns milímetros por vez, e você acha que o micro-ondas demora.",
+  "Quantos anos da vida de alguém tem nesses {count} filmes em stop motion? E a gente vê comendo pipoca.",
+  "Às vezes dá pra ver a digital de quem mexeu no boneco. Eu passei *{film}* caçando uma, aí você me vem com *{second_film}* e lá vou eu de novo.",
+]
+guesses = [
+  "Você não joga bicho de pelúcia fora porque ele ia ver.",
+  "Tem um boneco na sua estante que fica virado pra janela quando você viaja.",
+]
+
+[talking_animals]
+name = "Bichos que falam"
+phrase = "os bichos que falam"
+short = "Bicho dando conselho"
+evidence = [
+  "O bicho fala em *{film}* e você nem estranhou. Eu ia precisar de uns quarenta minutos só pra discutir isso.",
+  "Conselho de gente você ignora. Agora, se vier de um bicho você anota, e isso explica *{film}* e explica *{second_film}*.",
+  "{count} filmes com bicho falando. Se tiver um gato aí na sua casa, ele tá só esperando a vez dele.",
+]
+guesses = [
+  "Na rua você cumprimenta primeiro o cachorro. Depois o dono, se lembrar.",
+  "Certeza que já pediu desculpa pra um pombo.",
+]
+
+[christmas]
+name = "Filmes de Natal"
+phrase = "os filmes de Natal"
+short = "Natal em pleno agosto"
+evidence = [
+  "Natal de filme tem neve na janela, aqui tá 34 graus, o ventilador no pé, o salpicão suando em cima da mesa, e você vendo *{film}* assim mesmo.",
+  "{count} filmes de Natal, e ninguém me convence de que foi tudo em dezembro.",
+  "Acaba em abraço, filme de Natal sempre acaba em abraço, e você não desligou *{film}* antes de ter certeza. Eu também não desligo.",
+  "Quem deixa o pisca-pisca aceso até fevereiro é você, né? *{film}* e *{second_film}* na mesma lista, só pode.",
+]
+guesses = [
+  "O amigo secreto da firma você leva a sério demais.",
+  "Se deixassem, você fazia rabanada em julho e nem se explicava.",
+]
+
+[witches]
+name = "Bruxas"
+phrase = "as bruxas"
+short = "A bruxa tinha razão"
+evidence = [
+  "A vila inteira com tocha na mão por causa de um chá. Em filme de bruxa eu nunca fico do lado da vila, e com *{film}* na lista você também não.",
+  "Com {count} filmes de bruxa nas costas você já mudou de lado faz tempo.",
+  "Você saiu de *{film}* querendo uma casa no mato. *{second_film}* só piorou.",
+]
+guesses = [
+  "Tem mais vela na sua casa do que falta de luz no bairro.",
+  "Você diz que não acredita em mau-olhado, mas a plantinha secou e você desconfiou de alguém.",
+]
+
+# Romance
+
+[love_stories]
+name = "Histórias de amor"
+phrase = "as histórias de amor"
+short = "Gente que demora pra se beijar"
+evidence = [
+  "Se tiver duas pessoas conversando até tarde na rua você já tá dentro. *{film}* nem precisou se esforçar.",
+  "{count} histórias de amor. Quer uma água?",
+  "FALA LOGO, a pessoa grita pra TV, e ninguém fala. Você gosta dessa parte, da demora, senão não tinha visto *{film}* e *{second_film}*.",
+  "Ia zoar você por causa de *{film}*, aí lembrei do estado do meu travesseiro depois que eu vi.",
+]
+guesses = [
+  "Você já perdeu o ponto do ônibus olhando um casal se despedir.",
+  "Tem casal brigando no restaurante e você abaixa o garfo pra ouvir melhor.",
+  "Mensagem antiga você relê. A sua parte principalmente, pra ver se ficou boa.",
+]
+
+[romcoms]
+name = "Comédias românticas"
+phrase = "as comédias românticas"
+short = "Corrida no aeroporto no fim"
+evidence = [
+  "Os dois vão ficar juntos, isso já tava no cartaz. E você vendo *{film}* com frio na barriga de final de campeonato.",
+  "Em {count} comédias românticas ninguém resolveu nada com uma mensagem. Era só mandar.",
+  "Você escolheu *{film}* numa terça, de pijama, com o pote de sorvete inteiro, e não devolveu a colher.",
+  "Alguém sempre trabalha numa revista e mora num apartamento gigante. Você viu *{film}* e *{second_film}* e nunca perguntou do aluguel.",
+]
+guesses = [
+  "Você já ensaiou uma conversa inteira no banho e na hora falou “oi, tudo bem”.",
+  "Se derrubarem café em você na rua, você já sabe como essa história termina.",
+]
+
+[forbidden_love]
+name = "Amores proibidos"
+phrase = "os amores proibidos"
+short = "Amor que ninguém pode saber"
+evidence = [
+  "Com *{film}* você passou raiva, certeza. Era só deixarem os dois em paz.",
+  "{count} filmes de gente que se gosta e não pode. Escolhe um em que pode, uma vez só, por favor.",
+  "A mão quase encosta na outra mão e não encosta. Você aguenta isso em *{film}*, depois vai lá e aguenta mais um pouco com *{second_film}*.",
+  "Sempre passa alguém no corredor bem na hora. Em *{film}* você deve ter soltado um ai que acordou a casa.",
+]
+guesses = [
+  "Segredo dos amigos você guarda. Só fica com aquela cara.",
+  "Ninguém me tira da cabeça que você sacou o casal do trabalho antes do casal.",
+]
+
+[love_triangles]
+name = "Triângulos amorosos"
+phrase = "os triângulos amorosos"
+short = "Três pessoas e um táxi"
+evidence = [
+  "Alguém ia sobrar em *{film}* e você ficou com pena de quem ia sobrar desde o começo.",
+  "{count} triângulos amorosos. Se fosse eu já tinha sentado os três numa mesa e resolvido.",
+  "Você trocou de lado no meio de *{film}*. Tudo bem, com *{second_film}* eu troquei umas três vezes.",
+]
+guesses = [
+  "Pede pizza meio a meio e ainda fica olhando pro sabor da mesa do lado.",
+  "Avisa a fila da sorveteria que com você demora.",
+]
+
+[period_romance]
+name = "Romances de época"
+phrase = "os romances de época"
+short = "Muita carta e pouco beijo"
+evidence = [
+  "Uma hora e tanto de carta e de vestido difícil de sentar pra, lá no fim, alguém encostar na mão de alguém. E funciona, que ódio. Eu te entendo com *{film}*.",
+  "A pessoa manda uma carta e espera três semanas. Você viu {count} filmes assim e reclama quando visualizam e não respondem.",
+  "Quem é primo de quem, em *{film}*? E em *{second_film}*? Eu me perco toda hora, você não se perde e isso me assusta um pouco.",
+]
+guesses = [
+  "Depois de um romance de época você passa dois dias pedindo licença até pro cachorro.",
+  "Já quis encaixar a palavra “baile” numa conversa normal e deve ter conseguido.",
+]
+
+[queer_cinema]
+name = "Cinema queer"
+phrase = "o cinema queer"
+short = "Cinema queer e olhar demorado"
+evidence = [
+  "Em *{film}* muita coisa fica no jeito de olhar. Eu precisei voltar uma cena, você provavelmente não.",
+  "São {count} filmes queer aqui e dá pra montar um festival só com a sua lista. Eu ia na sessão das nove.",
+  "*{film}* e *{second_film}* são filmes que se indicam com áudio de quatro minutos. Já imagino o seu.",
+]
+guesses = [
+  "Você já voltou o filme por causa de um olhar de dois segundos.",
+  "Tem cena sem nenhuma fala que você sabe contar inteirinha.",
+]
+
+[weddings]
+name = "Festas de casamento"
+phrase = "as festas de casamento"
+short = "Festa com briga de família"
+evidence = [
+  "Ninguém casa em paz em filme, e você foi ver *{film}* torcendo pra alguém pegar o microfone.",
+  "Você podia trabalhar com cerimonial. Já viu {count} casamentos, experiência tem.",
+  "Entre a festa de *{film}* e a de *{second_film}*, eu quero saber em qual você ia comer melhor.",
+]
+guesses = [
+  "Em casamento você senta perto da cozinha, que é de onde sai o salgado.",
+  "Você chora na entrada da noiva. Pode ser uma noiva que você conheceu na quinta.",
+]
+
+# Juventude
+
+[coming_of_age]
+name = "Ritos de passagem"
+phrase = "as histórias de crescer"
+short = "Treze anos e nenhuma ideia"
+evidence = [
+  "Treze anos é uma idade horrível, a calça fica curta de um mês pro outro, ninguém te explica nada direito, e você foi lá ver tudo de novo em *{film}*. Porque quis.",
+  "Vi {count} filmes sobre crescer na sua lista. Quando chegar num em que a pessoa dá conta, me avisa.",
+  "*{film}* me lembrou de um apelido que eu já tinha esquecido, valeu por isso. *{second_film}* eu vou deixar pra outro dia.",
+]
+guesses = [
+  "Certeza que você ainda sabe de cor o telefone fixo da casa de alguém da escola.",
+  "Tem uma foto sua de franja que a família usa contra você.",
+]
+
+[high_school]
+name = "Filmes de escola"
+phrase = "os filmes de escola"
+short = "Drama no refeitório"
+evidence = [
+  "Por causa de filme como *{film}* você sente falta de um armário no corredor que você nunca teve.",
+  "Você já se formou {count} vezes, pelas minhas contas.",
+  "Se juntar a turma de *{film}* com a de *{second_film}* dá fila na porta da diretoria.",
+]
+guesses = [
+  "Você sonha que tem prova de matemática amanhã e acorda procurando a mochila.",
+  "Na escola você sabia de todas as brigas e não tava em nenhuma.",
+]
+
+[friendship]
+name = "Amizades"
+phrase = "as grandes amizades"
+short = "Amizade que some e volta"
+evidence = [
+  "Vi *{film}* aqui e mandei mensagem pra uma pessoa com quem eu não falava desde março. Culpa sua.",
+  "Já são {count} filmes de amizade, e ninguém neles fala “vamos marcar”. A pessoa só aparece. Aparece na casa de alguém, vai.",
+  "O pessoal de *{film}* ia se dar bem com o pessoal de *{second_film}*. Já vejo o grupo no WhatsApp com um nome idiota.",
+]
+guesses = [
+  "Tem casaco de três amigos no seu armário e você não vai devolver.",
+  "Faz oito meses que você e alguém falam “vamos marcar”. Marca.",
+]
+
+[summer]
+name = "Verões"
+phrase = "os verões sem fim"
+short = "Férias que não acabam nunca"
+evidence = [
+  "Dá pra sentir o cheiro de protetor solar em *{film}*.",
+  "Em filme de verão a bicicleta fica largada na grama a noite inteira e tá lá de manhã. Você acreditou nisso em *{film}* e eu achei bonito.",
+  "Eu imagino você vendo esses {count} filmes de verão em julho, com coberta.",
+  "Depois de *{film}* você quis largar tudo e ir pra praia, e *{second_film}* não ajudou em nada.",
+]
+guesses = [
+  "Sua toalha de praia mora no carro.",
+  "Ainda tem areia numa mochila sua de dois anos atrás.",
+]
+
+[road_trips]
+name = "Filmes de estrada"
+phrase = "os filmes de estrada"
+short = "Posto de gasolina às 3 da manhã"
+evidence = [
+  "Duas pessoas num carro por horas e a única parada é um banheiro ruim. Entendo *{film}*, entendo você, só não entendo viajar sem ar-condicionado.",
+  "Somando as suas {count} viagens de carro, você já atravessou o país umas duas vezes sem pagar pedágio.",
+  "Alguém sempre desce no acostamento com raiva, o carro anda uns metros e volta. Lembrei disso quando vi *{film}* e *{second_film}* na mesma lista.",
+]
+guesses = [
+  "Tem cara de quem monta o roteiro da viagem pelas paradas de comida.",
+  "No carro quem escolhe a música é você. Isso já foi conversado.",
+]
+
+[rock_and_roll]
+name = "Rock and roll"
+phrase = "o rock and roll"
+short = "Banda de garagem brigando"
+evidence = [
+  "A banda já acabou umas {count} vezes nesses {count} filmes de rock.",
+  "Toda banda tem o que escreve a música e o que atrasa. Você sabia quem era quem em *{film}* na primeira cena.",
+  "Se você botou *{film}* e *{second_film}* pra tocar na mesma noite, o síndico já tem o seu número.",
+]
+guesses = [
+  "Você toca bateria no volante. No sinal, com público.",
+  "Uma camiseta de banda sua virou pijama e continua sendo a melhor que você tem.",
+]
+
+[rebellion]
+name = "Rebeldia"
+phrase = "a rebeldia"
+short = "Adolescente batendo porta"
+evidence = [
+  "Falaram que não podia e a pessoa foi lá e fez. *{film}* é isso, e eu conheço alguém com essa mania.",
+  "Gente contra a regra, {count} filmes. E você devolve o carrinho do mercado no lugar.",
+  "O que nenhum filme mostra, nem *{film}* nem *{second_film}*, é a pessoa sair batendo a porta e voltar porque esqueceu a chave.",
+]
+guesses = [
+  "Onde tem placa de não encoste você já encostou. Um dedo só.",
+  "Você pulou o muro da escola uma vez e conta até hoje.",
+]
+
+# Ironia
+
+[dark_comedy]
+name = "Humor sombrio"
+phrase = "o humor sombrio"
+short = "Risada em velório"
+evidence = [
+  "Eu ri em *{film}* numa hora em que não podia e olhei pro lado pra ver se tinha testemunha. Pelo visto era você.",
+  "Morreu alguém e você riu. Aconteceu em {count} filmes, eu anotei.",
+  "*{film}* eu até entendo. Mas você riu de *{second_film}* e depois foi jantar normalmente?",
+]
+guesses = [
+  "Você manda notícia ruim com figurinha.",
+  "Seu discurso de velório tá meio pronto, e tem uma piada boa.",
+]
+
+[satire]
+name = "Sátira"
+phrase = "a sátira"
+short = "Gente importante passando mal"
+evidence = [
+  "*{film}* era pra ser exagero, aí você lembrou de uma reunião de segunda-feira.",
+  "Vai ter inauguração com fita em algum lugar hoje e você, com {count} sátiras na conta, ia passar mal de rir da tesoura.",
+  "Quem escreveu *{film}* tava com raiva e quem escreveu *{second_film}* também. Eu gosto de trabalho feito com raiva, e pelo jeito você também gosta.",
+]
+guesses = [
+  "Eu queria muito ouvir você lendo comunicado oficial em voz alta.",
+  "Tem uma pasta de print de e-mail corporativo no seu celular.",
+]
+
+[absurdism]
+name = "Humor absurdo"
+phrase = "o absurdo"
+short = "Um pato de chapéu, e daí"
+evidence = [
+  "Não me pede pra explicar *{film}*. Você viu, você riu, explica você.",
+  "Perguntaram do que se tratava e você foi contando, e a cada frase a pessoa ficava mais preocupada. Foi assim com *{film}*, né?",
+  "Com *{film}* você ainda tentou achar o sentido. Quando chegou *{second_film}* já tinha largado mão.",
+  "{count} filmes sem pé nem cabeça, e você fala deles com a maior naturalidade do mundo.",
+]
+guesses = [
+  "Você responde bom dia de um jeito que a pessoa vai embora pensando.",
+  "Tem uma piada entre você e mais alguém que já dura nove anos e nunca teve começo.",
+]
+
+[parody]
+name = "Paródias"
+phrase = "as paródias"
+short = "Piada com peruca ruim"
+evidence = [
+  "Tem piada acontecendo lá atrás em *{film}* enquanto o pessoal da frente faz cara de sério. Volta lá que você perdeu umas quatro.",
+  "De {count} paródias, pelo menos uma você viu antes do filme original. Pode falar.",
+  "O problema de *{film}* e *{second_film}* é que agora não dá mais pra ver o filme sério. Estragou.",
+]
+guesses = [
+  "Você dubla comercial na sala. Com vozinha.",
+  "Você conta filme imitando os personagens, e a imitação é sempre a mesma voz.",
+]
+
+[mockumentary]
+name = "Falsos documentários"
+phrase = "os falsos documentários"
+short = "Olhadinha pra câmera"
+evidence = [
+  "Por uns dez minutos você achou que *{film}* era sério. Eu também, não conta pra ninguém.",
+  "A pessoa fala uma besteira e olha pra câmera. Eu veria três horas só disso, e você viu *{film}*, então a gente se entende.",
+  "{count} documentários falsos. Se te ligarem dizendo que é do banco você desliga na hora.",
+  "Vergonha alheia tem limite. Entre *{film}* e *{second_film}* eu levantei pra beber água, você ficou.",
+]
+guesses = [
+  "Você narra o cachorro fazendo as coisas dele. Com voz de documentário.",
+  "Se pedissem entrevista sobre a reunião de condomínio, você dava com nome e apartamento.",
+]
+
+[slapstick]
+name = "Comédia física"
+phrase = "a comédia física"
+short = "Tombo bem dado"
+evidence = [
+  "Alguém cai em *{film}* e você já tava rindo antes de cair.",
+  "Gente caindo, {count} filmes, e você rindo em todos. Não vou nem comentar porque comigo também funciona.",
+  "Uma escada e alguém de costas. Pronto, já sei o que vem em *{film}*, já sei o que vem em *{second_film}*, e vou rir igual.",
+]
+guesses = [
+  "Você ri primeiro e pergunta se machucou depois. Bem depois.",
+  "Já tropeçou, olhou pro chão procurando o culpado e não tinha nada.",
+]
+
+# Adrenalina
+
+[martial_arts]
+name = "Artes marciais"
+phrase = "as artes marciais"
+short = "Vinte contra um, em fila"
+evidence = [
+  "Mestre bom não explica nada e manda varrer o quintal. Depois de *{film}* você varreu o seu com outro respeito.",
+  "Vinte caras atacam um de cada vez, esperando na fila, com educação. São {count} filmes assim e você nunca achou estranho, né?",
+  "O barulho do soco em *{film}* parece porta de geladeira batendo. Se prestar atenção, *{second_film}* é a mesma geladeira.",
+]
+guesses = [
+  "Fecha a gaveta com o pé e faz o barulhinho com a boca, confessa.",
+  "Pegou uma coisa no ar antes de cair no chão e olhou em volta pra ver se tinha plateia.",
+]
+
+[superheroes]
+name = "Super-heróis"
+phrase = "os super-heróis"
+short = "Capa presa na porta"
+evidence = [
+  "E o seguro dos carros em *{film}*, quem paga?",
+  "O melhor disfarce que inventaram em {count} filmes de herói continua sendo um óculos.",
+  "A pessoa descobre o poder e vai testar em cima de um telhado, sempre. Entre *{film}* e *{second_film}* eu perdi a conta dos telhados, e você ia subir também.",
+]
+guesses = [
+  "Você fica até o fim dos créditos mesmo quando avisam que não tem cena extra.",
+  "Se você voasse, ia usar pra fugir de trânsito.",
+]
+
+[spies]
+name = "Espiões"
+phrase = "os espiões"
+short = "Envelope embaixo do banco"
+evidence = [
+  "Ninguém senta num banco de praça daquele jeito, com o jornal naquela altura. Em *{film}* você desconfiou na hora.",
+  "{count} filmes de espião e você ainda usa a mesma senha pra tudo.",
+  "O garçom. Depois de *{film}* você ficou olhando o garçom, e se viu *{second_film}* na mesma semana nem saiu pra jantar.",
+]
+guesses = [
+  "Já ficou atrás de uma planta pra não ter que cumprimentar alguém.",
+  "Já deu nome falso na cafeteria. E não respondeu quando chamaram.",
+]
+
+[car_chases]
+name = "Perseguições de carro"
+phrase = "as perseguições de carro"
+short = "Carro subindo na calçada"
+evidence = [
+  "Você também ficou esperando, em *{film}*, os dois caras que atravessam a rua com um vidro enorme? De onde vem esse vidro, gente.",
+  "{count} filmes com perseguição e nenhuma baliza.",
+  "Sempre tem uma feira no caminho. Passei *{film}* com pena do feirante, e você foi direto pra *{second_film}* sem nem olhar pra trás.",
+]
+guesses = [
+  "Você estaciona de ré pra sair mais rápido. Do mercado.",
+  "O carro da frente demora no sinal e você já tem um plano.",
+]
+
+[war]
+name = "Filmes de guerra"
+phrase = "os filmes de guerra"
+short = "Carta pra casa no bolso"
+evidence = [
+  "*{film}* você viu de uma vez e depois ficou um tempo olhando a cozinha.",
+  "São {count} filmes de guerra. Não vou fazer piada, só achei que você devia saber que eu contei.",
+  "O barulho para e é pior. Depois de *{film}*, e depois de *{second_film}*, eu imagino que a TV aí ficou um tempo desligada.",
+]
+guesses = [
+  "Você pausa filme de guerra pra procurar no mapa onde fica.",
+  "Quando alguém mais velho começa uma história comprida, você puxa a cadeira.",
+]
+
+[sports]
+name = "Filmes de esporte"
+phrase = "os filmes de esporte"
+short = "Virada no último segundo"
+evidence = [
+  "Faltam dez segundos, o joelho tá ruim, o pai que nunca foi num jogo apareceu na arquibancada, e você, que nem entende a regra, tava em pé no final de *{film}*. Em pé, na sala.",
+  "O técnico grita no vestiário e você já ia junto, com qualquer time. Fez isso {count} vezes e ainda faz.",
+  "Deve ter treino na chuva em *{film}* e em *{second_film}*. Se não tem, a sua cabeça botou, porque sempre tem.",
+]
+guesses = [
+  "Você grita com a TV sabendo que o jogo é de ontem.",
+  "Meia no cesto é arremesso. Errou, volta pro mesmo lugar e tenta de novo.",
+]
+
+[disasters]
+name = "Catástrofes"
+phrase = "os filmes de catástrofe"
+short = "O cientista avisou"
+evidence = [
+  "Alguém avisou. Em filme de desastre alguém sempre avisa, e de *{film}* até *{second_film}* você continuou gritando “escuta, gente”.",
+  "O mundo acabou {count} vezes na sua TV e o cachorro da família escapou em todas.",
+  "O prédio caindo e a pessoa volta pra pegar uma foto, é sempre uma foto. Se fizeram isso em *{film}*, você gritou.",
+]
+guesses = [
+  "Você sabe onde tá a lanterna. A pilha já são outros quinhentos.",
+  "No avião, você lê o folheto até o desenho do escorregador.",
+]
+
+[samurai]
+name = "Samurais"
+phrase = "os samurais"
+short = "Dois parados no meio do vento"
+evidence = [
+  "Os dois samurais ficam parados se olhando por tanto tempo que você confere se travou. Em *{film}* eu conferi duas vezes.",
+  "{count} filmes de samurai. Dá vontade de tirar o sapato antes de entrar na sua lista.",
+  "Quanto tempo dá pra segurar uma espada sem tirar da bainha? Você foi conferir em *{film}* e voltou pra conferir em *{second_film}*.",
+]
+guesses = [
+  "Você segura guarda-chuva fechado de um jeito suspeito.",
+  "Corta cebola com muita cerimônia pra quem vai fazer miojo.",
+]
+
+[westerns]
+name = "Faroestes"
+phrase = "os faroestes"
+short = "Muita poeira e pouca conversa"
+evidence = [
+  "Ninguém fala nada por uns cinco minutos, alguém só ajeita o chapéu, e você vendo *{film}* sem piscar.",
+  "{count} faroestes e eu ainda não vi ninguém tomar um banho em paz.",
+  "Chega alguém de longe pra resolver uma coisa antiga e a cidade inteira fecha a janela. Com *{film}* e *{second_film}* você já sabe fechar junto.",
+]
+guesses = [
+  "Já imagino você entrando na padaria, empurrando a porta com as duas mãos.",
+  "Numa discussão você fica em silêncio até a outra pessoa pedir desculpa.",
+]
+
+# Outros mundos
+
+[space]
+name = "Viagens espaciais"
+phrase = "as viagens espaciais"
+short = "Muito longe de casa"
+evidence = [
+  "O oxigênio acaba em algum momento, sempre acaba, e você viu *{film}* respirando pouco pra ajudar.",
+  "{count} viagens pro espaço, e no shopping você não acha o carro.",
+  "A pessoa tá a milhões de quilômetros e só pensa em ligar pra casa. Se *{film}* já te pegou nisso, *{second_film}* foi maldade sua com você.",
+]
+guesses = [
+  "Você sabe o nome de uma lua de Saturno. Alguém pergunta, por favor.",
+  "Pra você Plutão ainda conta.",
+]
+
+[time_travel]
+name = "Viagens no tempo"
+phrase = "as viagens no tempo"
+short = "Não encosta em nada"
+evidence = [
+  "Você desenhou *{film}* num papel pra entender. A folha deve estar aí ainda, com uma seta que não vai pra lugar nenhum.",
+  "Em {count} filmes de viagem no tempo ninguém teve a ideia de voltar só pra comer na casa da vó.",
+  "Falaram pra não mexer em nada e mexeram em três minutos. Você viu *{film}*, foi ver *{second_film}*, e continua achando que com você ia ser diferente.",
+]
+guesses = [
+  "Você já escolheu o dia pra onde voltava. Foi lavando louça.",
+  "Já deixou bilhete pra você de amanhã, e você de amanhã ignorou.",
+]
+
+[dystopia]
+name = "Distopias"
+phrase = "as distopias"
+short = "Uniforme cinza e fila pra tudo"
+evidence = [
+  "Quando aparece uma voz calma no alto-falante eu já quero ir embora. Você ficou até o fim de *{film}*.",
+  "{count} futuros e nenhuma planta na sala.",
+  "Assustador mesmo é reconhecer o formulário. Você reconheceu em *{film}*, e desde *{second_film}* olha feio pra catraca do prédio.",
+]
+guesses = [
+  "Você leu os termos de uso uma vez, né? Deu pra perceber.",
+  "Tem um adesivo na câmera do seu notebook. É de uma fruta.",
+]
+
+[artificial_intelligence]
+name = "Inteligência artificial"
+phrase = "as máquinas que pensam"
+short = "Robô com sentimento"
+evidence = [
+  "A máquina faz uma pausa antes de responder e você já fica do lado dela. *{film}* nem precisou insistir.",
+  "Depois de {count} filmes com máquina que pensa, você fala por favor até com o caixa eletrônico.",
+  "Sempre dão uma voz boa pro robô, e é aí que a gente se lasca. Você caiu em *{film}* e foi cair de novo em *{second_film}*.",
+]
+guesses = [
+  "Seu robô aspirador tem nome. Se não tem robô, o nome já tá escolhido.",
+  "Quando o GPS recalcula, você pede desculpa.",
+]
+
+[aliens]
+name = "Extraterrestres"
+phrase = "os extraterrestres"
+short = "Luz estranha no quintal"
+evidence = [
+  "Vêm de outra galáxia, atravessam sei lá quantos anos de escuro, gastam um combustível que a gente nem imagina, e pousam numa fazenda. Se você entendeu a lógica em *{film}*, me explica.",
+  "Passei pelos seus {count} filmes de extraterrestre e ainda não sei se você tá torcendo pra gente.",
+  "Se eles descessem amanhã você ia querer ir junto. Nem *{film}* nem *{second_film}* te tiraram essa ideia da cabeça.",
+]
+guesses = [
+  "Dez minutos olhando uma luz parada no céu. Era um poste, né?",
+  "Com {count} filmes de extraterrestre nas costas, você já escolheu o que falar quando eles chegarem.",
+]
+
+[post_apocalypse]
+name = "Pós-apocalipse"
+phrase = "o pós-apocalipse"
+short = "Feijão em lata no fim do mundo"
+evidence = [
+  "Acaba o mundo e o cabelo do pessoal continua ótimo. Vou rever *{film}* só pra conferir isso.",
+  "Fim do mundo você já viu {count} vezes, e o meu medo é quem ia molhar as suas plantas.",
+  "Você viu *{film}* e *{second_film}*, então já escolheu o mercado em que vai se trancar. Me fala qual é, por favor.",
+]
+guesses = [
+  "Você guarda pote de sorvete vazio. Tem uns doze.",
+  "Me põe no seu grupo do fim do mundo, eu carrego as coisas.",
+]
+
+[cyberpunk]
+name = "Cyberpunk"
+phrase = "o cyberpunk"
+short = "Macarrão na chuva"
+evidence = [
+  "Inventaram de tudo no futuro e ninguém consertou a goteira. E você saiu de *{film}* querendo morar lá, com balde e tudo.",
+  "{count} cidades do futuro e nenhuma com um pouquinho de sol.",
+  "Uma jaqueta, foi isso que você quis quando acabou *{film}*. Quando acabou *{second_film}* você quis a mesma jaqueta, só que molhada.",
+]
+guesses = [
+  "Eu tenho medo do ninho de fio atrás da sua TV e nem conheço a sua TV.",
+  "Tudo seu é no modo escuro. Até a calculadora.",
+]
+
+[epic_fantasy]
+name = "Fantasia épica"
+phrase = "a fantasia épica"
+short = "Mapa antes do filme começar"
+evidence = [
+  "Eu parei *{film}* pra anotar quem era rei de onde. Você não parou, você já sabia.",
+  "Eles andam. Nossa, como eles andam. De {count} filmes de fantasia, uns dois terços é gente subindo morro, e você não reclamou nenhuma vez.",
+  "Escolheram pra salvar o reino justo quem só queria almoçar. Você ia ser essa pessoa, em *{film}* e em *{second_film}*.",
+]
+guesses = [
+  "Seu wi-fi tem nome de reino.",
+  "Você fez uma trilha de quarenta minutos e conta com mapa.",
+]
+
+[giant_monsters]
+name = "Monstros gigantes"
+phrase = "os monstros gigantes"
+short = "O prédio não merecia"
+evidence = [
+  "Sempre sobra pro prédio. Em *{film}* você ficou com pena da ponte também?",
+  "São {count} monstros gigantes na sua lista e você torceu pra todos, nem vem.",
+  "Primeiro treme a água no copo. Depois de *{film}* e *{second_film}* você olha pro copo toda vez que passa caminhão.",
+]
+guesses = [
+  "Castelo de areia você faz pra pisar no final.",
+  "Você já olhou uma maquete de prédio e fez o barulho.",
+]
+
+# Realidade
+
+[documentaries]
+name = "Documentários"
+phrase = "os documentários"
+short = "Duas horas sobre cogumelo"
+evidence = [
+  "Você não sabia nada sobre o assunto de *{film}* e agora não cala a boca sobre o assunto de *{film}*.",
+  "Começa num jantar, alguém fala uma coisa qualquer sobre peixe, e você, que viu {count} documentários, respira fundo, e a pessoa já sabe que perdeu a noite.",
+  "Não sei o que *{film}* tem a ver com *{second_film}* e acho que você também não sabe. Apareceu, você viu.",
+]
+guesses = [
+  "Quem senta do seu lado no almoço vai ouvir sobre pelo menos um desses {count} documentários.",
+  "Foi ver uma coisa rápida no celular e às duas da manhã tava lendo sobre farol.",
+]
+
+[true_stories]
+name = "Histórias reais"
+phrase = "as histórias reais"
+short = "Aconteceu de verdade"
+evidence = [
+  "Aparece que é baseado em fatos reais e a pessoa já senta direito. Em *{film}* você sentou.",
+  "Aquele textinho no fim, contando o que aconteceu com cada um, passa rápido demais. Se tinha em *{film}*, você voltou pra ler direito.",
+  "“Inspirado em” e “baseado em” são coisas diferentes, e você foi conferir qual das duas era *{film}*. *{second_film}* também.",
+  "{count} histórias reais. Em quantas você falou “ah, isso aí não aconteceu” em voz alta?",
+]
+guesses = [
+  "Você contou o caso real inteiro no almoço. Perguntaram do filme e você nem tinha falado dele ainda.",
+  "No táxi, você pergunta há quanto tempo a pessoa dirige e escuta a resposta inteira.",
+]
+
+[biographies]
+name = "Cinebiografias"
+phrase = "as cinebiografias"
+short = "Nariz de borracha e choro"
+evidence = [
+  "Um nariz de borracha e uma cena de infância, é só disso que precisa pra você chorar. Sobre *{film}* eu nem vou perguntar.",
+  "{count} vidas inteiras, umas duas horas cada. E você com roupa pra dobrar.",
+  "Você fica do lado do parente que ninguém escuta. Tinha um em *{film}*, deve ter em *{second_film}*, quietinho no canto.",
+]
+guesses = [
+  "Você já sabe quem faria você no cinema. E sabe que é exagero.",
+  "Biografia você começa pelas fotos do meio.",
+]
+
+[politics]
+name = "Cinema político"
+phrase = "o cinema político"
+short = "Conversa em voz baixa no corredor"
+evidence = [
+  "Duas pessoas de terno cochichando e você chega mais perto da tela. *{film}* você deve ter visto a um palmo da TV.",
+  "{count} filmes com gente decidindo tudo numa sala fechada. Alguém abre uma janela, por favor.",
+  "Perdi a conta de quem tava mentindo em *{film}*, e com *{second_film}* eu desisti de contar. Você deve ter feito uma tabela.",
+]
+guesses = [
+  "Em reunião você presta atenção em quem ficou quieto.",
+  "Você abre a matéria e lê até o fim. Com os comentários.",
+]
+
+[social_injustice]
+name = "Injustiça social"
+phrase = "os filmes sobre injustiça"
+short = "Filme que fica na garganta"
+evidence = [
+  "Acabou *{film}* e você ficou com o controle na mão, sem apertar nada.",
+  "São {count} filmes sobre injustiça e você não botou nenhum pra relaxar.",
+  "A raiva que dá em *{film}* vai dormir com a gente. Você viu *{second_film}* sabendo disso.",
+]
+guesses = [
+  "Filme que te dá raiva termina com você lavando a louça em silêncio.",
+  "Na cena do jantar chique, você tá olhando pra quem serve a mesa.",
+]
+
+[concert_films]
+name = "Shows filmados"
+phrase = "os shows filmados"
+short = "Show de pijama"
+evidence = [
+  "Você bateu palma em casa no fim de *{film}*. Pode admitir, eu bati também.",
+  "{count} shows sem fila de banheiro.",
+  "O melhor é quando alguém da banda erra e ri. Você volta essa parte em *{film}* e fica caçando uma igual em *{second_film}*.",
+]
+guesses = [
+  "Você canta o solo de guitarra. Com a boca.",
+  "Já gravou um show inteiro no celular e nunca abriu o vídeo.",
+]
+
+# Crime
+
+[gangsters]
+name = "Gângsteres"
+phrase = "os gângsteres"
+short = "Almoço de família com capanga"
+evidence = [
+  "Alguém fala de respeito com a boca cheia de macarrão, o tio ri alto, uma criança passa correndo no meio da sala, e em cinco minutos dá tudo errado. *{film}* te deixou com fome e com medo.",
+  "Nesses {count} filmes de gângster, o primo que fala demais aparece em quantos?",
+  "Não acaba bem, você sabe que não acaba bem, e foi de *{film}* pra *{second_film}* com a maior esperança.",
+]
+guesses = [
+  "Você tem lugar fixo na mesa da família. Sentaram nele uma vez.",
+  "Você fala “fico te devendo” e fica mesmo. Deve ter anotado.",
+]
+
+[serial_killers]
+name = "Assassinos em série"
+phrase = "os assassinos em série"
+short = "O vizinho era tão educado"
+evidence = [
+  "É sempre um vizinho quieto com o quintal impecável. Desde *{film}* você olha torto pra quintal impecável.",
+  "Você viu {count} filmes de assassino em série e dorme bem. Dorme, né?",
+  "Você parou *{film}* pra ver se a janela tava fechada. Tava. E aí foi ver *{second_film}*, não sei por quê.",
+]
+guesses = [
+  "Boa noite, pra você, é podcast de crime.",
+  "Manda a placa do carro de aplicativo pra alguém e depois manda a cor do banco também.",
+]
+
+[whodunits]
+name = "Mistérios de detetive"
+phrase = "os mistérios de detetive"
+short = "Ninguém sai dessa sala"
+evidence = [
+  "Eu ia jurar que era o mordomo em *{film}*. Nem lembro se tinha mordomo.",
+  "Se juntar os suspeitos desses {count} filmes numa sala só, falta cadeira.",
+  "Não me conta o final de *{second_film}*. O de *{film}* você já contou.",
+]
+guesses = [
+  "Comeram o último pedaço de bolo e você tá esperando a pessoa se entregar.",
+  "No meio do filme você fala “foi ele” em voz alta. Erra. Fala de novo.",
+]
+
+[heists]
+name = "Golpes de mestre"
+phrase = "os golpes de mestre"
+short = "O plano era bom"
+evidence = [
+  "Explicou o plano inteiro antes, deu errado. É lei. Você ficou em *{film}* esperando a parte que não contaram.",
+  "{count} assaltos na sua lista e você não consegue abrir um pacote de biscoito sem acordar a casa.",
+  "Eu gosto é de quando vão chamar a equipe um por um, tem o que largou essa vida, tem a que mexe com computador, tem um primo que ninguém queria, e por mim *{film}* podia ser só isso, e *{second_film}* também.",
+]
+guesses = [
+  "Posso ir no seu churrasco? Vi que tem planilha.",
+  "Você abre o micro-ondas no último segundo pra ele não apitar.",
+]
+
+[neo_noir]
+name = "Neo-noir"
+phrase = "o neo-noir"
+short = "Motel com letreiro piscando"
+evidence = [
+  "Alguém dá uma carona que não devia em *{film}* ou eu tô confundindo? Nesses filmes sempre tem uma carona.",
+  "Todo mundo parado dentro do carro, de noite, tomando decisão ruim. Vezes {count}.",
+  "É de noite, tá chovendo, alguém precisa de dinheiro pra ontem, aparece uma pessoa bonita com uma proposta péssima, e você em *{film}* falando não vai, não vai, não vai, e querendo muito que fosse.",
+  "Você se apegou em *{film}* e se deu mal. Em *{second_film}* já entrou sem decorar o nome de ninguém.",
+]
+guesses = [
+  "Tem cara de quem gosta da cidade às três da manhã, com o sinal piscando amarelo.",
+  "Escolhe lanchonete pela luz. A comida a gente vê depois.",
+]
+
+[film_noir]
+name = "Film noir"
+phrase = "o film noir"
+short = "Fumaça e persiana"
+evidence = [
+  "A pessoa entra, acende um cigarro, já dá pra saber que não presta, e em *{film}* você gostou na hora.",
+  "Somando os {count} noir da lista, ninguém nunca acendeu a luz do teto.",
+  "Eu confiei em alguém em *{film}*. Quando chegou *{second_film}* você já tinha me avisado.",
+]
+guesses = [
+  "Na sua casa só fica abajur aceso. Visita tropeça.",
+  "Você já andou na chuva sem abrir o guarda-chuva porque tava bonito.",
+]
+
+[revenge]
+name = "Vingança"
+phrase = "as histórias de vingança"
+short = "Lista com nome riscado"
+evidence = [
+  "Sempre mexem justo com quem tava quieto. Você botou *{film}* e ficou de braço cruzado, esperando a pessoa descobrir a besteira que fez.",
+  "{count} filmes de vingança e você fala que já passou, que nem lembra mais.",
+  "Vingança dá um trabalho. Quem se vinga em *{film}* claramente não tinha mais nada na agenda, e em *{second_film}* a agenda também parecia bem livre.",
+]
+guesses = [
+  "E a caneta que pegaram de você na sétima série, já esqueceu? Imaginei.",
+  "Quando você quer se vingar, indica filme de quatro horas.",
+]
+
+[prison]
+name = "Filmes de prisão"
+phrase = "os filmes de prisão"
+short = "Riscando os dias na parede"
+evidence = [
+  "Alguém guarda um lugar na mesa pra outra pessoa e pronto, seu olho já encheu. *{film}* joga sujo.",
+  "Contei {count} filmes de prisão na sua lista e comecei a olhar diferente pra colher.",
+  "Você perdeu a noção de que dia era vendo *{film}* e ainda foi emendar com *{second_film}*.",
+]
+guesses = [
+  "Em reunião longa você olha pra saída de ar e faz as contas.",
+  "Na fila do cartório você faz amizade.",
+]
+
+[courtrooms]
+name = "Dramas de tribunal"
+phrase = "os dramas de tribunal"
+short = "Protesto, meritíssimo"
+evidence = [
+  "Uma pergunta a mais no tribunal e você larga o celular. *{film}* você deve ter visto sem encostar nele.",
+  "{count} julgamentos, e discussão sobre o lixo com você já vem com prova documental.",
+  "Eu queria ver você no júri. Mudou de ideia umas três vezes com *{film}*, mais umas duas com *{second_film}*, e no fim ia pedir pra ouvir tudo de novo.",
+]
+guesses = [
+  "Tem print com data e hora no seu celular. Só por garantia.",
+  "Já te vi falando “vamos aos fatos” em briga de família.",
+]
+
+# Medo
+
+[slashers]
+name = "Slashers"
+phrase = "os slashers"
+short = "Correndo pro lado errado"
+evidence = [
+  "{count} slashers e até hoje ninguém correu pra rua. É sempre escada acima.",
+  "Por que sempre separam o grupo? Vai todo mundo junto, gente, nem que seja no banheiro. Você falou isso pra TV vendo *{film}*, eu sei.",
+  "Você já sabe quem morre primeiro. Acertou em *{film}*, acertou em *{second_film}*, e não sei se isso é uma qualidade mas parabéns.",
+  "Quando falam “já volto” num slasher você tampa o rosto. Nem sei se falaram em *{film}*, mas a sua mão já tava lá.",
+]
+guesses = [
+  "O elevador abre vazio e você espera o próximo.",
+  "Você nunca fala “já volto”. Nunca.",
+  "Chalé isolado com desconto você nem abre a foto.",
+]
+
+[gore]
+name = "Sangue de mentira"
+phrase = "o sangue de mentira"
+short = "Dois baldes de groselha"
+evidence = [
+  "Eu vi *{film}* por entre os dedos. Você provavelmente tava comendo.",
+  "Deve ter uns 300 litros de groselha nesses {count} filmes.",
+  "Primeiro a gente pensa “que nojo”, depois pensa “como fizeram”, e chega um dia em que já vai direto pro “como fizeram”. *{film}* e *{second_film}* estragaram você.",
+]
+guesses = [
+  "Macarrão com molho vermelho durante filme de sangue, sem problema nenhum.",
+  "Você acha sagu meio bonito.",
+  "Sua fantasia de Halloween dá trabalho pra tirar do ralo.",
+]
+
+[supernatural_horror]
+name = "Terror sobrenatural"
+phrase = "o terror sobrenatural"
+short = "Não tinha ninguém ali"
+evidence = [
+  "No meio de *{film}* você levantou pra ver se era a torneira pingando. Era. Fechou e voltou correndo.",
+  "De dia você não acredita em fantasma. Agora, de noite, com {count} filmes na cabeça, a gente conversa.",
+  "Luz acesa, TV meio baixa, a porta do quarto naquele ponto em que dá pra ver o corredor mas não muito. Foi assim que você viu *{film}*. Com *{second_film}* foi pior.",
+]
+guesses = [
+  "Seu pé não sai do cobertor. Nem em janeiro.",
+  "De madrugada você passa pelo espelho sem olhar.",
+  "Sumiu uma coisa em casa e você pediu de volta em voz alta.",
+]
+
+[haunted_houses]
+name = "Casas mal-assombradas"
+phrase = "as casas mal-assombradas"
+short = "Quatro quartos, um ocupado"
+evidence = [
+  "Casa barata daquele jeito tem motivo. Se o pessoal de *{film}* tivesse te ligado antes de assinar, era outro filme.",
+  "{count} famílias que não vão embora porque a mudança foi cara.",
+  "Se fosse pra você morar numa casa mal-assombrada, *{film}* parece ter mais espaço, mas *{second_film}* deve ser mais sossegado até umas três da manhã.",
+  "Quem dorme no quarto do fim do corredor? Você passou *{film}* querendo saber, com o travesseiro no colo.",
+]
+guesses = [
+  "Você pergunta pro corretor quem morava ali antes.",
+  "Você conhece todos os estalos do seu piso. Quando aparece um novo, senta na cama.",
+]
+
+[zombies]
+name = "Zumbis"
+phrase = "os zumbis"
+short = "Eles são lentos mas chegam"
+evidence = [
+  "Tem sempre alguém escondendo a mordida. Você passou *{film}* olhando a manga de todo mundo.",
+  "Seu plano continua sendo ir pra casa da sua mãe, né? {count} filmes de zumbi pra isso.",
+  "Os zumbis de *{film}* acho que dava pra deixar pra trás andando rápido. Os de *{second_film}* já não sei, e você tá aí com essa calma.",
+]
+guesses = [
+  "Depois de {count} filmes de zumbi, loja de material de construção virou passeio pra você.",
+  "Se der zumbi, já tá decidido quem dirige e quem leva o cachorro.",
+]
+
+[vampires]
+name = "Vampiros"
+phrase = "os vampiros"
+short = "Só entra se chamar"
+evidence = [
+  "O vampiro pede licença antes de entrar e você deixaria. Não mente, eu vi *{film}* na sua lista.",
+  "Viver pra sempre e não ter o que fazer numa quarta de tarde. Penso nisso desde *{film}*.",
+  "Entre passar a eternidade com o pessoal de *{film}* ou com o de *{second_film}*, você já tem a resposta pronta.",
+  "{count} filmes de vampiro. E alho na sua casa só picadinho, pro arroz.",
+]
+guesses = [
+  "Domingo de sol e a sua cortina fechada.",
+  "Você começa a funcionar às onze da noite.",
+]
+
+[found_footage]
+name = "Found footage"
+phrase = "o found footage"
+short = "Larga essa câmera"
+evidence = [
+  "Larga essa câmera e corre, você falou pra TV em *{film}*. Não largaram.",
+  "{count} filmes gravados por gente que devia estar correndo.",
+  "Com a câmera tremendo desse jeito, no escuro, você fica procurando coisa no canto da imagem. Em *{film}* eu juro que tinha. Já *{second_film}*, eu acho que era uma cadeira.",
+]
+guesses = [
+  "Seu celular tem um vídeo de dezoito minutos do bolso da calça.",
+  "Se o síndico liberasse a gravação da portaria, você assistia.",
+]
+
+[psychological_horror]
+name = "Terror psicológico"
+phrase = "o terror psicológico"
+short = "Tem alguma coisa errada aqui"
+evidence = [
+  "Ninguém fez nada ainda em *{film}* e você já tava com o ombro na orelha.",
+  "Em {count} filmes alguém falou que tava tudo bem. Não tava.",
+  "Você também não entendeu o final de *{film}*, né? E foi ver *{second_film}* pra descansar, olha a ideia.",
+]
+guesses = [
+  "Te falam que tá tudo bem e você pergunta de novo.",
+  "Se mudarem uma cadeira de lugar você para na porta e fica olhando.",
+]
+
+[body_horror]
+name = "Horror corporal"
+phrase = "o horror corporal"
+short = "Isso não tava aí ontem"
+evidence = [
+  "Começa sempre com uma manchinha. Durante *{film}* eu não comeria nada, mas você comeu.",
+  "A mão da pessoa tá virando outra coisa e você ali, com a cara a um palmo da tela. {count} vezes.",
+  "Não conta *{film}* pra ninguém no almoço. *{second_film}* nem no jantar.",
+]
+guesses = [
+  "Você vê vídeo de cirurgia e continua almoçando.",
+  "Se o monstro é de borracha você elogia. Se é de computador você percebe e reclama.",
+]
+
+[folk_horror]
+name = "Folk horror"
+phrase = "o folk horror"
+short = "Festa estranha no interior"
+evidence = [
+  "O povo da vila tá sorrindo demais. Desde *{film}* eu não aceito nem copo d'água.",
+  "{count} filmes em que dava pra ter virado o carro e voltado.",
+  "Chamaram pra uma festa, tem criança de branco, o pessoal é um amor, o celular não pega, o carro deu um probleminha, e você em *{film}* já fazendo a mala de cabeça.",
+  "Se te derem uma coroa de flor, vai embora na hora. *{film}* já tinha avisado, e *{second_film}* avisou pra deixar o carro de ré.",
+]
+guesses = [
+  "Em festa junina você fica de olho no tamanho da fogueira.",
+  "Roda de dança você até entra, mas pergunta antes pra que é.",
+]
+
+[survival_horror]
+name = "Terror de sobrevivência"
+phrase = "o terror de sobrevivência"
+short = "Sem sinal e sem bateria"
+evidence = [
+  "Você foi pegar água no meio de *{film}* e se sentiu mal de ter água.",
+  "Acabou a bateria de alguém. Isso {count} vezes. Leva um carregador, gente, custa nada.",
+  "Em *{film}* eu não passava dos primeiros dez minutos. *{second_film}* eu acho que uns quinze, se tivesse de tênis, mas você já tinha achado a corda e feito um mapa.",
+]
+guesses = [
+  "Tem fita adesiva na sua mochila e você não sabe explicar por quê.",
+  "Você compra bota pensando em fuga.",
+]
+
+# Melancolia
+
+[grief]
+name = "Luto"
+phrase = "os filmes sobre luto"
+short = "O casaco ainda no gancho"
+evidence = [
+  "O casaco continua no gancho e ninguém tem coragem de mexer. Filme de luto conhece bem esse casaco, e você viu *{film}* com calma.",
+  "Vi que tem {count} filmes sobre luto aqui. Passei por eles devagar.",
+  "Depois de *{film}* não dá pra botar outro logo em seguida. *{second_film}* ficou pra outra semana, e pelo jeito você também fez assim.",
+]
+guesses = [
+  "Depois de um filme triste você anda um pouco antes de voltar pra casa.",
+  "Você deixa os créditos acabarem sem pegar o celular.",
+]
+
+[loneliness]
+name = "Solidão"
+phrase = "os filmes sobre solidão"
+short = "Janela acesa de madrugada"
+evidence = [
+  "A pessoa janta em pé, na beira da pia, e ninguém explica nada. Você gosta quando deixam a cena assim. Gostei de achar *{film}* aqui.",
+  "Alguém põe a mesa pra uma pessoa só, e isso em {count} filmes. Dá vontade de tocar a campainha.",
+  "Queria apresentar o pessoal de *{film}* pro pessoal de *{second_film}*. Acho que dava certo.",
+]
+guesses = [
+  "Em festa você vai falar com quem tá num canto segurando o copo.",
+  "Andando de noite você olha as janelas acesas e inventa quem mora.",
+]
+
+[family_wounds]
+name = "Feridas de família"
+phrase = "as feridas de família"
+short = "Almoço em que ninguém se olha"
+evidence = [
+  "Começa por causa do arroz, aí alguém lembra de um aniversário de quinze anos atrás, e quando você vê ninguém ali tá falando de arroz. *{film}* deve ter te dado um nó.",
+  "{count} almoços de domingo. Eu já sei onde cada um senta.",
+  "Precisava de uma conversa, esse pessoal de *{film}*. O de *{second_film}* também, só que tirando os pratos da mesa antes.",
+]
+guesses = [
+  "Em filme de família você fica de olho no tio que não abriu a boca.",
+  "Em cena de jantar você percebe a briga antes de alguém largar o garfo.",
+]
+
+[nostalgia]
+name = "Nostalgia"
+phrase = "a nostalgia"
+short = "Saudade de telefone com fio"
+evidence = [
+  "Você ficou com saudade de uma cozinha em *{film}*. Nunca foi nessa cozinha.",
+  "Você sente falta de {count} épocas diferentes, e de algumas nem dá pra ter lembrança.",
+  "Infância em filme é sempre às cinco da tarde. Pode ser *{film}*, pode ser *{second_film}*, a luz é aquela. A minha tinha mosquito.",
+]
+guesses = [
+  "Você guarda um aparelho quebrado por causa do barulho do botão.",
+  "Uma história sua melhora toda vez que você conta.",
+]
+
+[marriages_in_crisis]
+name = "Casamentos em crise"
+phrase = "os casamentos em crise"
+short = "Briga por causa da toalha"
+evidence = [
+  "Em filme de casal começa com uma toalha molhada em cima da cama, e quando você percebe já tão falando de uma viagem de dez anos atrás. Eu vi *{film}* na lista e fui procurar a toalha.",
+  "{count} casamentos acabando e eu já conheço todas as cozinhas.",
+  "Você deu razão pra um lado em *{film}*, depois pro outro. Quando chegou *{second_film}* só queria ir embora da casa deles.",
+]
+guesses = [
+  "Em cena de briga de casal você abaixa o volume por causa do vizinho.",
+  "O casal do filme guarda as compras sem falar nada e você já sabe que acabou.",
+]
+
+[small_towns]
+name = "Cidades pequenas"
+phrase = "as cidades pequenas"
+short = "Todo mundo sabe da sua vida"
+evidence = [
+  "Passa um carro diferente e a cidade inteira vai pra janela. Em *{film}* você também foi.",
+  "Você já sabe até o nome de quem cuida da farmácia. {count} filmes de cidade pequena, né.",
+  "Alguém jura que vai embora e não vai. Você acreditou em *{film}* e ainda foi dar outra chance em *{second_film}*.",
+]
+guesses = [
+  "Na estrada você cumprimenta levantando um dedo do volante.",
+  "Você sabe a vida da rua toda pela fila do pão e diz que não é de fofoca.",
+]
+
+# Inquietação
+
+[surrealism]
+name = "Surrealismo"
+phrase = "o surrealismo"
+short = "A porta dava no mar"
+evidence = [
+  "Te perguntaram do que se tratava *{film}* e você fez um gesto com a mão.",
+  "Uma porta dá num lugar que não devia. Isso em {count} filmes.",
+  "Se *{film}* faz sentido pra você, me liga. Se *{second_film}* também faz, não liga não.",
+  "Eu não entendi *{film}*, contei pra alguém, a pessoa também não entendeu, e aí de noite eu sonhei com uma cena que nem tenho certeza se tem no filme.",
+]
+guesses = [
+  "Você já deixou um sapato no meio da sala uma semana pra ver no que dava.",
+  "Sua lista de compras já teve uma palavra que nem você entendeu.",
+]
+
+[experimental_cinema]
+name = "Cinema experimental"
+phrase = "o cinema experimental"
+short = "Vinte minutos de uma parede"
+evidence = [
+  "Não acontece nada, não acontece nada, e aí muda a luz e você se endireita na cadeira. Eu imagino você assim em *{film}*.",
+  "{count} filmes experimentais e você ainda fala “é rapidinho” pra convencer alguém a ver junto.",
+  "Tenta contar *{film}* pra alguém. Tem um barulho, né? *{second_film}* também tem um barulho, só que outro.",
+]
+guesses = [
+  "A máquina de lavar tem uma janelinha e você já assistiu.",
+  "Me conta de novo do filme de vinte minutos sobre a parede. Você defende tão bem.",
+]
+
+[dreams]
+name = "Sonhos"
+phrase = "os sonhos"
+short = "O elevador era minha avó"
+evidence = [
+  "Sabe quando você tá na sua casa mas tem um cômodo a mais? *{film}* foi isso.",
+  "Contei {count} filmes em que alguém acorda, e em todos eu fico esperando acordar de novo.",
+  "Se você cochilou uns minutos em *{film}*, não fez diferença nenhuma. Pra ver *{second_film}* eu recomendo cochilar também.",
+]
+guesses = [
+  "Você acorda no meio de um sonho bom e deita de novo rápido pra ver se pega.",
+  "Você conta sonho no café da manhã. Com detalhe.",
+]
+
+[philosophical]
+name = "Cinema filosófico"
+phrase = "o cinema filosófico"
+short = "Olhando uma árvore em silêncio"
+evidence = [
+  "Perguntam o sentido da vida e mostram uma árvore. Com *{film}* na lista, imagino que por você tudo bem a árvore.",
+  "São {count} filmes em que alguém olha o mar e pensa. Eu penso junto, mas geralmente em comida.",
+  "Você tava escolhendo tomate no mercado quando bateu a pergunta de *{film}*, e ficou ali, com o tomate na mão, e nem tinha chegado na de *{second_film}* ainda.",
+]
+guesses = [
+  "Você já parou de escovar os dentes no meio por causa de uma ideia.",
+  "Sua conversa leve de bar chega no infinito em quinze minutos.",
+]
+
+[paranoia]
+name = "Paranoia"
+phrase = "os filmes de paranoia"
+short = "Esse carro já passou aqui"
+evidence = [
+  "Você desconfiou de todo mundo em *{film}*, até do porteiro, se é que tinha porteiro.",
+  "O telefone estala e você já fala “boa noite” pra quem mais estiver na linha. {count} filmes de paranoia dão nisso.",
+  "Alguém fecha a cortina bem devagar. Você fechou a sua depois de *{film}*, e em *{second_film}* ela já tava fechada.",
+]
+guesses = [
+  "O mesmo carro passou duas vezes na sua rua e você decorou a placa.",
+  "Em ligação muda, você espera a outra pessoa desistir primeiro.",
+]
+
+[obsession]
+name = "Obsessões"
+phrase = "as obsessões"
+short = "Só mais uma vez"
+evidence = [
+  "{count} filmes sobre gente que não sabe a hora de parar. {count}.",
+  "No começo é um hobby, uns quarenta minutos depois ninguém janta mais naquela casa. Você viu *{film}* com a sua própria janta esfriando.",
+  "Alguém precisava ter levado a pessoa de *{film}* pra tomar um sorvete. Com a de *{second_film}* eu já não sei se adiantava.",
+]
+guesses = [
+  "Música nova você ouve até estragar. Leva uns três dias.",
+  "A ordem da sua estante tem uma lógica. Você explica, se perguntarem. Demora.",
+]
+
+[movies_about_movies]
+name = "Filmes sobre cinema"
+phrase = "os filmes sobre cinema"
+short = "Todo mundo gritando no set"
+evidence = [
+  "Todo mundo gritando, o dinheiro acabando, chovendo no cenário, e você saiu de *{film}* querendo trabalhar com isso.",
+  "{count} filmes sobre fazer filme. Você quer o quê, um crachá?",
+  "Mostram como faz o truque e a gente cai igual. Você caiu em *{film}* e pagou pra cair de novo em *{second_film}*.",
+]
+guesses = [
+  "Você faz o quadradinho com os dedos. Em viagem, na frente das pessoas.",
+  "Você viu um microfone aparecendo no alto da tela uma vez e nunca mais parou de procurar.",
+]
+
+[silent_cinema]
+name = "Cinema mudo"
+phrase = "o cinema mudo"
+short = "Sobrancelha falando"
+evidence = [
+  "Você só lembrou que *{film}* era mudo quando passou uma moto na rua.",
+  "{count} filmes sem ninguém falar. Que paz.",
+  "Uma sobrancelha levantou em *{film}* e você entendeu a vida inteira da pessoa. Com *{second_film}* bastou o ombro.",
+]
+guesses = [
+  "Você conversa do outro lado da sala só com a testa.",
+  "Você já tirou o som da novela e achou que melhorou.",
+]

@@ -98,5 +98,10 @@ CREATE TABLE IF NOT EXISTS letterboxd_film (
     tmdb_id INTEGER,
     checked_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS person_photo (
+    person_id INTEGER PRIMARY KEY,
+    photo_path TEXT,
+    checked_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS catalog_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 """

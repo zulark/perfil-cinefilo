@@ -1,0 +1,126 @@
+# Fragments that show up in almost every reading: who the person goes back to and how they watch.
+# Each variant has to work opening a paragraph or following another one.
+
+director = [
+  "{count:Word} **{person}** movies. {count:Word}. Any day now there'll be a birthday card.",
+  "And there's **{person}** in the corner, pretending it's a coincidence. That's {count} movies.",
+  "You've been back to **{person}**'s place {count} times. You must know where the glasses are by now.",
+  "If **{person}** filmed a grocery list, you'd be there opening night. You're {count} movies in, and *{film}* doesn't seem to have settled the matter.",
+  "Who's **{person}** to you? I'm asking because I see {count} movies here and I don't want to interrupt anything.",
+  "Then **{person}** shows up. And again. I counted and got {count}, with *{film}* in there somewhere, so at this point it's family.",
+  "I thought you were going through a **{person}** phase, but nobody has a phase that's {count} movies long.",
+  "I skipped the {count} **{person}** movies to read them properly later. I'm back. It's a lot, and you must have views on the right order.",
+  "With **{person}** you don't ask any questions, you just press play. {count} times now.",
+  "If I took **{person}** off this list, a wall would come down. That's {count} movies.",
+  "There are {count} **{person}** movies here. You can probably tell by how a door opens.",
+  "And **{person}**, huh? {count} movies. I was going to ask where to start, but you'd talk until tomorrow.",
+  "Somebody said something bad about **{person}** in front of you once. Just once. With {count} movies on here, and *{film}* one of them, I wouldn't risk it either.",
+  "I was going to recommend **{person}**. Then I counted {count} movies and put that away.",
+  "I can already see you explaining *{film}* with a salt shaker and a napkin. {count} **{person}** movies. You'll need the whole table.",
+  "{count} **{person}** movies. I stopped at three and you drove right past me.",
+  "**{person}**, {count} times. One of those you didn't even want to watch, admit it.",
+]
+
+actor = [
+  "**{person}** turned up so often I started saying hi. {count} movies.",
+  "And don't think I missed **{person}** in {count} movies. You go by the poster, you can say it.",
+  "There's one face that won't leave. **{person}**, {count} movies. Might as well cut a spare key.",
+  "When **{person}** walks in, you put your phone down. That's {count} times, and I doubt you picked it back up during *{film}*.",
+  "Do the math with me. {count} movies with **{person}**, two hours each or so. I have cousins I've seen less.",
+  "Okay, and **{person}**? {count} movies. When were you going to tell me?",
+  "I thought **{person}** lived here. {count} movies.",
+  "There's **{person}** in {count} of these. I know who plays the lead in your head.",
+  "If **{person}** knocked on your door selling raffle tickets, you'd buy some. You've shown up for {count} movies already.",
+  "I looked up who's in here most. **{person}**, with {count} movies. I'd have guessed somebody else.",
+  "That's {count} movies with **{person}**. You'd know that walk from behind.",
+  "You watched *{film}* for **{person}**, didn't you? After {count} movies I have to ask.",
+  "And **{person}**, who's in {count} of your movies and never once helped with the popcorn.",
+]
+
+decade = [
+  "You keep going back to the {decade}. Did you leave something there?",
+  "When you don't know what to watch, you end up in the {decade}. Every time. You don't even hide it.",
+  "The {decade} came up so much that I'd started picking up the accent.",
+  "And the {decade}, huh. There's so much of it in here that I looked for a date stamp in the corner of the picture.",
+]
+
+shelf = [
+  "That's {hours} hours of movies. I did the math twice because I thought I'd messed up.",
+  "I added it all up and got {count} movies and {hours} hours of couch. The couch says hello and would like its cushions flipped.",
+  "{count} movies. I was reading, my coffee went cold, and I drank it that way so I wouldn't lose my place.",
+  "{count} movies. I was reading it in line at the bank and lost my spot. They called my number twice.",
+  "All together that's {hours} hours. You could've learned German, but then who'd watch the movies?",
+  "I printed your list, all {count} movies. I'm out of ink, and the last page came out sort of pink.",
+]
+
+[habits.era]
+low = [
+  "A lot of this is older than your fridge. Some of it's older than fridges.",
+  "You trust a movie that crackles. If the picture shakes a little, better, and if somebody smokes inside a hospital you're home.",
+  "Everyone in these movies is wearing a hat. I'm not complaining.",
+]
+high = [
+  "You like them with the paint still wet. Some of these are barely out of theaters and they've already got your opinion stuck on them.",
+  "The movies are new, the popcorn's warm, and you're in the group chat asking who's seen it.",
+  "Old movies can wait their turn. You want to get there before somebody tells you the ending in an elevator.",
+]
+
+[habits.patience]
+low = [
+  "Past two hours you're checking the time. Don't deny it, I looked at the runtimes.",
+  "A good movie, at your place, is over by dinner.",
+  "Ninety minutes and goodnight. I respect it, you still get an evening.",
+]
+high = [
+  "And they're long. There are movies on here where you could bake a cake and wash the pan.",
+  "Three hours doesn't scare you, I've noticed. Just bring a snack, please.",
+  "You have a patience for shots where nothing moves that I don't. I went past one where the kettle boils start to finish.",
+]
+
+[habits.passport]
+low = [
+  "It's nearly all in English over there. You could order eggs at a roadside diner in your sleep.",
+  "That's a lot of white fences and police cars in reverse. You could walk that suburb with your eyes shut.",
+  "Almost everybody here speaks English, which is fine. Let me know when you start dreaming with a studio logo.",
+]
+high = [
+  "You read subtitles faster than you read texts.",
+  "Half your favorite lines, you only know in writing. Bottom of the screen, in yellow.",
+  "With this many languages, I lost count of the ways to say “watch out”. You didn't.",
+]
+
+[habits.tenderness]
+low = [
+  "The violins come in and your arms cross. I saw it.",
+  "A slow-motion hug at the end won't get you. Now, somebody quietly washing one plate...",
+  "A movie that asks you to cry leaves empty-handed. Then someone hangs a coat in a closet and you're a mess.",
+]
+high = [
+  "You cry easily. It's fine, me too, but you cry at the trailer.",
+  "If the dog comes back at the end, that's it, nobody talks to you for ten minutes.",
+  "And keep some tissues near the couch, for everybody's sake.",
+]
+
+[habits.adrenaline]
+low = [
+  "These movies are in no hurry. At most somebody gets up before dessert, and you hold your breath.",
+  "Your idea of an action scene is a dinner where nobody will ask for the salt.",
+  "It's all calm until somebody says “we need to talk”. Then you turn it up.",
+]
+high = [
+  "Ten minutes without anyone running and you're on your phone.",
+  "Your downstairs neighbor must know the explosion schedule by heart.",
+  "You say you watch movies to relax. With a speedboat chase in them.",
+]
+
+[habits.loyalty]
+low = [
+  "You hardly ever see a director twice. You watch one, thank them for having you, and never call.",
+  "I tried to find a name that came up again in the director column and got tired first.",
+  "Every movie's by somebody different. It looks like you're interviewing people for a job.",
+]
+high = [
+  "You like one, you watch them all. Including the one the director pretends never happened.",
+  "You don't let go of a name until the filmography's finished, and then you start on the interviews.",
+  "There are directors here you've seen from start to finish, bad years included. Mostly the bad years.",
+]

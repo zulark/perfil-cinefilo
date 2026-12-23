@@ -9,7 +9,9 @@ from perfil_cinefilo.ingest.letterboxd_export import ExportLimits
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG_PATH = PROJECT_ROOT / "config" / "settings.toml"
 ANALYSIS_CONFIG_PATH = PROJECT_ROOT / "config" / "analysis.toml"
+TRAITS_CONFIG_PATH = PROJECT_ROOT / "config" / "traits.toml"
 ENVIRONMENT_FILE = PROJECT_ROOT / ".env"
+WEB_DIRECTORY = PROJECT_ROOT / "web"
 CONFIG_PATH_VARIABLE = "PERFIL_CINEFILO_CONFIG"
 TMDB_TOKEN_VARIABLE = "TMDB_READ_TOKEN"
 DATA_DIRECTORY_VARIABLE = "PERFIL_CINEFILO_DATA"
@@ -24,12 +26,22 @@ class TmdbSettings:
     max_attempts: int
     timeout_seconds: float
     retry_not_found_days: int
+    photos_timeout_seconds: float
 
 
 @dataclass(frozen=True, slots=True)
 class WikidataSettings:
     batch_size: int
     timeout_seconds: float
+
+
+@dataclass(frozen=True, slots=True)
+class ApiSettings:
+    host: str
+    port: int
+    max_simultaneous_analyses: int
+    max_finished_analyses: int
+    finished_analysis_minutes: float
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,9 +54,12 @@ class Settings:
     collector_max_film_pages: int
     tmdb: TmdbSettings
     wikidata: WikidataSettings
+    api: ApiSettings
+    unmatched_warning_share: float
     catalog_path: Path
     samples_directory: Path
     population_directory: Path
+    web_directory: Path
     analysis: AnalysisConfig
 
 
@@ -52,7 +67,7 @@ def load_settings(path: Path | None = None) -> Settings:
     config_path = path or Path(os.environ.get(CONFIG_PATH_VARIABLE, DEFAULT_CONFIG_PATH))
     with config_path.open("rb") as config_file:
         config = tomllib.load(config_file)
-    ingest, tmdb, wikidata = config["ingest"], config["tmdb"], config["wikidata"]
+    ingest, tmdb, wikidata, api = config["ingest"], config["tmdb"], config["wikidata"], config["api"]
     data_directory = Path(os.environ.get(DATA_DIRECTORY_VARIABLE, PROJECT_ROOT / "data"))
     return Settings(
         export_limits=ExportLimits(
@@ -72,21 +87,33 @@ def load_settings(path: Path | None = None) -> Settings:
             max_attempts=int(tmdb["max_attempts"]),
             timeout_seconds=float(tmdb["timeout_seconds"]),
             retry_not_found_days=int(tmdb["retry_not_found_days"]),
+            photos_timeout_seconds=float(tmdb["photos_timeout_seconds"]),
         ),
         wikidata=WikidataSettings(
             batch_size=int(wikidata["batch_size"]),
             timeout_seconds=float(wikidata["timeout_seconds"]),
         ),
+        api=ApiSettings(
+            host=str(api["host"]),
+            port=int(api["port"]),
+            max_simultaneous_analyses=int(api["max_simultaneous_analyses"]),
+            max_finished_analyses=int(api["max_finished_analyses"]),
+            finished_analysis_minutes=float(api["finished_analysis_minutes"]),
+        ),
+        unmatched_warning_share=float(config["profile"]["unmatched_warning_share"]),
         catalog_path=data_directory / "catalog.sqlite",
         samples_directory=data_directory / "samples",
         population_directory=data_directory / "population",
+        web_directory=WEB_DIRECTORY,
         analysis=load_analysis_config(),
     )
 
 
-def load_analysis_config(path: Path = ANALYSIS_CONFIG_PATH) -> AnalysisConfig:
-    with path.open("rb") as config_file:
-        return parse_analysis_config(tomllib.load(config_file))
+def load_analysis_config(
+    path: Path = ANALYSIS_CONFIG_PATH, traits_path: Path = TRAITS_CONFIG_PATH
+) -> AnalysisConfig:
+    with path.open("rb") as config_file, traits_path.open("rb") as traits_file:
+        return parse_analysis_config(tomllib.load(config_file), tomllib.load(traits_file))
 
 
 def _environment_value(name: str) -> str | None:

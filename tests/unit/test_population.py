@@ -6,10 +6,13 @@ from hypothesis import strategies as st
 
 from perfil_cinefilo.analysis.population import (
     MetricDistribution,
+    ShareDistribution,
+    ShareSample,
     build_population,
     distribution_of,
     population_from_mapping,
     population_to_mapping,
+    share_distribution_of,
 )
 
 
@@ -69,5 +72,42 @@ def test_rn35_rn84_population_is_aggregates_only_and_versioned_by_content():
     mapping = population_to_mapping(population)
 
     assert population.version == same.version != other.version
-    assert set(mapping) == {"version", "profiles", "metrics", "detectors"}
+    assert set(mapping) == {"version", "profiles", "metrics", "detectors", "temperaments", "traits"}
     assert population_from_mapping(json.loads(json.dumps(mapping))) == population
+
+
+def test_rn32a_rn84_shares_keep_only_the_typical_share_and_the_spread():
+    samples = [ShareSample(0.1, 500), ShareSample(0.2, 500), ShareSample(0.3, 500)]
+
+    distribution = share_distribution_of(samples, shrinkage=50)
+
+    assert distribution is not None
+    assert distribution == share_distribution_of(samples[::-1], shrinkage=50)
+    assert distribution.typical == pytest.approx(0.2)
+    assert distribution.spread > 0
+    assert distribution.sample_size == 3
+    population = build_population(3, {}, traits={"slashers": distribution})
+    assert population.version != build_population(3, {}).version
+    mapping = json.loads(json.dumps(population_to_mapping(population)))
+    assert mapping["traits"]["slashers"].keys() == {"typical", "spread", "sample_size"}
+    assert population_from_mapping(mapping) == population
+
+
+def test_rn32a_shares_nobody_has_are_not_a_distribution():
+    assert share_distribution_of([ShareSample(0.0, 100)] * 5, shrinkage=50) is None
+    assert share_distribution_of([ShareSample(0.2, 100)], shrinkage=50) is None
+
+
+def test_rn47c_small_samples_are_pulled_to_the_typical_share():
+    distribution = ShareDistribution(typical=0.1, spread=0.5, sample_size=100)
+
+    assert distribution.ratio(0.4, 10, shrinkage=50) < distribution.ratio(0.4, 1_000, shrinkage=50) < 4
+    assert distribution.ratio(0.1, 10, shrinkage=50) == pytest.approx(1)
+
+
+def test_rn35_a_population_saved_before_the_portrait_still_loads():
+    old = {"version": "antiga", "profiles": 2, "metrics": {}, "detectors": {}}
+
+    population = population_from_mapping(old)
+
+    assert population.temperaments == {} and population.traits == {}

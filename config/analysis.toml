@@ -66,7 +66,7 @@ open_period_years = 10
 [obscurity]
 exclude_recent_years = 2
 
-# RN-42 a RN-44a
+# RN-42 a RN-44a: polo mais forte de cada perfil, para o relatório de calibração
 [title]
 minimum_strength = 0.30
 # RN-40a: pares com |rho| >= 0,6 na população (listas completas, 154 perfis)
@@ -74,16 +74,110 @@ excluded_pairs = [["adrenaline", "tenderness"], ["passport", "tenderness"], ["pa
 # Fidelidade mede mais o tamanho da biblioteca (rho 0,68 com o número de filmes) que o gosto
 excluded_axes = ["loyalty"]
 
+# RN-47a: cada filme vale 1, dividido entre os temperamentos dos traços (config/traits.toml) e dos
+# gêneros abaixo, que pesam menos que um traço
+[temperaments]
+genre_weight = 0.6
+# Encolhimento da amostra, em filmes: com poucos longas, a presença fica perto do comum
+shrinkage = 60
+contrast = 0.55
+
+[temperaments.genres]
+28 = "adrenaline"
+37 = "adrenaline"
+10752 = "adrenaline"
+16 = "enchantment"
+10751 = "enchantment"
+14 = "enchantment"
+10749 = "romance"
+35 = "irony"
+878 = "other_worlds"
+99 = "reality"
+36 = "reality"
+80 = "crime"
+9648 = "crime"
+27 = "fear"
+
+# Só para filme sem traço e sem nenhum dos gêneros acima: drama aparece em metade do cinema
+[temperaments.last_resort_genres]
+18 = "melancholy"
+53 = "disquiet"
+12 = "adrenaline"
+10402 = "enchantment"
+
+[traits]
+shrinkage = 40
+contrast = 0.55
+minimum_films = 5
+maximum_traits = 8
+maximum_per_temperament = 3
+films_each = 4
+# Quanto o tamanho absoluto da presença pesa ao lado do destaque em relação ao comum
+presence_weight = 0.35
+
+# O quanto a pessoa ama um filme, em estrelas
+[affection]
+liked_bonus = 0.75
+liked_without_rating = 4.5
+seen_without_rating = 2.5
+known_from_votes = 200
+variety_tolerance = 0.5
+
+[people]
+directors = 5
+cast = 8
+films_each = 3
+minimum_films = 2
+# Dublagem e documentário não dizem com que ator a pessoa anda
+cast_excluded_genres = [16, 99]
+# Troca quem já apareceu em outra função por alguém com pelo menos esta fração dos filmes dele
+alternative_ratio = 0.6
+
+[portrait]
+highlights = 3
+countries = 8
+
+[portrait.conflict]
+minimum_films = 50
+minimum_level = 0.45
+own_weight = 0.5
+other_weight = 0.0
+# Abaixo disso a pessoa não gostou do filme, e ele não representa lado nenhum
+minimum_affection = 2.5
+traits_each = 3
+
+[portrait.absence]
+minimum_films = 200
+# Fatia da pessoa sobre a fatia comum
+maximum_ratio = 0.4
+
+[portrait.habits]
+maximum = 3
+minimum_strength = 0.6
+# Exigência e Do contra julgam as notas; Garimpo compara com o resto do mundo
+excluded_axes = ["severity", "contrarian", "obscurity"]
+
 # RN-53 a RN-59
 [scoring]
 specificity_bonus = 1.15
-eligible_surprise = 0.70
+eligible_surprise = 0.65
 eligible_confidence = 0.50
 strong_surprise = 0.95
 medium_surprise = 0.85
 maximum_findings = 12
 maximum_per_theme = 2
 short_profile_below = 5
+
+# Como reconhecer o que vários detectores usam
+[signals]
+# Quem chega sozinho a qualquer estante não diz nada sobre a pessoa
+default_countries = ["US", "GB"]
+default_composers = [
+    947,  # Hans Zimmer
+    491,  # John Williams
+]
+animation_genre = 16
+sequel_keywords = ["sequel"]
 
 # Prêmios que contam como cânone (Wikidata)
 [canon]
@@ -96,10 +190,9 @@ awards = [
 world_rating = 8.0
 maximum_votes = 50000
 
-# Detectores do primeiro lote (RN-58a): limiares absolutos, medidos na calibração com as listas
-# completas (154 perfis, mediana de ~1.000 filmes), mirando cerca de 30% de disparo.
-# Amplitude (países, idiomas, movimentos) é dividida pela raiz do número de longas; abaixo de
-# minimum_films a amostra de calibração não cobre e o detector não roda
+# Detectores (RN-58a): limiares absolutos, medidos na calibração com as listas completas (152 perfis,
+# mediana de ~1.000 filmes), mirando cerca de um terço de disparo. "minimum_breadth" é a contagem sobre
+# a raiz do número de longas (RN-58c); abaixo de minimum_films o detector não roda
 [detectors.director_never_disappoints]
 k = 3
 provisional_surprise = 0.85
@@ -116,30 +209,6 @@ maximum_average = 2.5
 provisional_surprise = 0.80
 minimum_share = 0.105
 minimum_films = 30
-
-[detectors.hidden_treasure]
-provisional_surprise = 0.80
-minimum_rating = 4.5
-maximum_votes = 50
-minimum_films = 2
-minimum_share = 0.014
-
-[detectors.obscure_share]
-provisional_surprise = 0.80
-maximum_votes = 1000
-minimum_share = 0.35
-minimum_films = 30
-
-[detectors.personal_canon]
-provisional_surprise = 0.80
-minimum_votes = 200
-minimum_difference = 4.2
-
-[detectors.personal_heresy]
-provisional_surprise = 0.85
-minimum_world_rating = 7.8
-minimum_votes = 5000
-minimum_difference = 6.0
 
 [detectors.country_count]
 provisional_surprise = 0.75
@@ -179,3 +248,85 @@ provisional_surprise = 0.90
 top_rating = 5.0
 lowbrow_world_rating = 6.0
 lowbrow_minimum_votes = 5000
+
+[detectors.actor_devotion]
+k = 3
+provisional_surprise = 0.80
+minimum_films = 8
+minimum_breadth = 0.54
+
+[detectors.director_actor_duo]
+k = 2
+provisional_surprise = 0.80
+minimum_films = 4
+minimum_breadth = 0.2
+
+[detectors.cinematographer_thread]
+k = 3
+provisional_surprise = 0.80
+minimum_films = 6
+minimum_directors = 3
+minimum_breadth = 0.39
+
+[detectors.composer_thread]
+k = 3
+provisional_surprise = 0.80
+minimum_films = 8
+minimum_directors = 4
+minimum_breadth = 0.70
+
+[detectors.decade_home]
+provisional_surprise = 0.80
+minimum_films = 100
+recent_decades = 2
+
+[detectors.decade_gap]
+provisional_surprise = 0.80
+minimum_films = 100
+earliest_decade = 1930
+
+[detectors.country_affair]
+provisional_surprise = 0.75
+minimum_films = 100
+minimum_share = 0.08
+
+[detectors.trait_loved]
+k = 5
+provisional_surprise = 0.75
+minimum_rated = 50
+minimum_films = 10
+shrinkage = 10
+minimum_difference = 0.52
+
+[detectors.trait_complaint]
+k = 5
+provisional_surprise = 0.75
+minimum_rated = 50
+minimum_films = 20
+shrinkage = 10
+minimum_difference = 0.43
+
+[detectors.trait_liked]
+k = 3
+provisional_surprise = 0.75
+minimum_liked = 30
+minimum_films = 6
+shrinkage = 50
+minimum_ratio = 3.2
+minimum_share = 0.05
+
+[detectors.short_films]
+k = 5
+provisional_surprise = 0.75
+minimum_films = 10
+minimum_breadth = 2.5
+
+[detectors.animation_abroad]
+provisional_surprise = 0.80
+minimum_films = 15
+minimum_share = 0.3
+
+[detectors.sequel_loyalty]
+provisional_surprise = 0.75
+minimum_films = 100
+minimum_share = 0.12

@@ -1,0 +1,417 @@
+# RN-60: variants per intensity plus a poster headline, "short" (up to 120 characters once filled in).
+# The headline sits right above the long text, so it never repeats its joke.
+# Every "short" list has a variant without a film title, because titles can be endless.
+
+[director_never_disappoints]
+strong = [
+  "{count} {director} movies and not one under {lowest}. Not one. If tomorrow it's a margarine commercial, you'll watch that too.",
+  "I tried to find the {director} movie you didn't like. I went through all {count}, and the lowest you gave was {lowest}. I quit.",
+]
+medium = [
+  "You've seen {count} {director} movies, and the one you liked least still got {lowest}. I'd like a friend like that.",
+  "Nothing by {director} has let you down yet. That's {count} tries.",
+]
+light = [
+  "You go into {director} blind. {count} movies, never less than {lowest}, and you didn't even read the synopsis for the last one.",
+  "Is {director} on the poster? Then you already like it. {count} in a row, none under {lowest}.",
+]
+short = [
+  "{director} gets one free mistake with you. Still unused.",
+  "{count} {director} movies and zero fights.",
+]
+
+[director_grudge]
+strong = [
+  "{count} {director} movies, averaging {average}. Who's making you do this? Blink twice.",
+  "You don't like {director}. It's all here, {average} on average. Over {count} movies. {count}.",
+]
+medium = [
+  "Every {director} movie is the last one, you swear. You're at {count}.",
+  "You and {director} have something to work out. {count} movies, averaging {average}, and you'll see the next one too.",
+]
+light = [
+  "{count} movies in and you keep giving {director} one more chance. It's sweet, in an exhausting way.",
+  "Somebody should tell you that you can stop watching {director} movies. Averaging {average}, {count} of them.",
+]
+short = [
+  "{director} owes you an apology.",
+  "{count} {director} movies out of pure spite.",
+]
+
+[women_directors]
+strong = [
+  "{count} movies directed by women, {share} of everything you've seen. I started writing down names and halfway through it was a list for me.",
+  "{share} of your list has a woman directing. That's {count} movies, you could run a film club on that. I'll bring coffee.",
+]
+medium = [
+  "There are {count} movies by women directors here, {share} of the lot. Did you pick them one by one or did it just happen?",
+  "I counted how many of these a woman directed and got {count}. Then I started reading the titles and lost an afternoon.",
+]
+light = [
+  "{count} of your {total} movies are directed by women. Which one do I start with?",
+  "{share} of these are directed by women. I'll be calling you for recommendations.",
+]
+short = [
+  "She's the one yelling “action” here. {count} times.",
+  "{count} director's chairs with a woman's name on the back.",
+]
+
+[oldest_film]
+strong = [
+  "*{film}* is from {year}. People took a carriage home from the premiere.",
+  "You went all the way back to {year} for *{film}*. They'd barely sorted out popcorn.",
+]
+medium = [
+  "The oldest movie here is *{film}*, from {year}. Everyone in it is dead and still giving a good performance.",
+  "There's a movie from {year} in the middle of this. *{film}*. I assumed it was a typo.",
+]
+light = [
+  "*{film}*, from {year}. You could've watched anything that night and you went with that.",
+  "And way down at the bottom, being quiet, *{film}*, from {year}. It must have been so happy to have company.",
+]
+short = [
+  "Straight from {year} to your couch.",
+  "{year} called. You picked up.",
+]
+
+[silent_era]
+strong = [
+  "{count} silent movies. Your neighbors must love you.",
+  "I saw *{film}* and figured it was the only one. Nope, {count} silent movies. {count}. Do you read lips?",
+]
+medium = [
+  "{count} movies without a word in them, *{film}* included. Chewing popcorn during one of those must be humiliating.",
+  "You've seen {count} silent movies, which explains the faces you make when you talk. (You do.)",
+]
+light = [
+  "There are {count} silent movies here. Nobody said anything and you understood, or at least you logged it.",
+  "Silent movies, {count} times. You didn't even have to turn it down when the phone rang.",
+]
+short = [
+  "{count} movies where nobody says anything. So peaceful.",
+  "Shh. You're watching a silent movie.",
+]
+
+[longest_film]
+strong = [
+  "*{film}* is {runtime}. You could take a bus across a state in that.",
+  "{runtime}. I sat down to write about *{film}* and when I looked up it was dark out. Did you drink any water, at least?",
+]
+medium = [
+  "*{film}* runs {runtime} and you stayed to the end. Was there an intermission? Tell me there was an intermission.",
+  "One day of your life was *{film}*. The entire day, {runtime}.",
+]
+light = [
+  "{runtime} of *{film}*. The pizza came, went cold, and that was breakfast.",
+  "You said you were putting on a quick movie and it was *{film}*. {runtime}.",
+]
+short = [
+  "A movie that runs {runtime}. Did you tell your family?",
+  "*{film}*, {runtime}. Your leg fell asleep first.",
+]
+
+[movement_passport]
+strong = [
+  "I went past {first}, then {second}, and it came out to {count} film movements. If there's a test, you don't need to study.",
+  "That's {count} different movements, with {first} and {second} near the top. Any day now you'll be correcting me at dinner.",
+]
+medium = [
+  "{count} movements on one list, with {first} and {second} sitting side by side. In person they'd fight over the window.",
+  "You've been through {count} film movements. It starts with {first} and before you know it you're explaining it to somebody in line for bread.",
+]
+light = [
+  "There's {first}, there's {second}, and I ended up with {count} movements. One of them I had to look up.",
+  "You've covered {count} film movements and kept it to yourself. I'd have dropped {first} into a conversation at a party.",
+]
+short = [
+  "{count} movements and you never left the couch.",
+  "There's a manifesto in your popcorn.",
+]
+
+[highbrow_lowbrow]
+strong = [
+  "Five stars for *{highbrow}*. Five stars for *{lowbrow}*. I read it again to be sure, and I respect you so much more now.",
+  "*{highbrow}* and *{lowbrow}* have the same rating on your list. Five, both of them. I'd buy the drinks to watch you defend that in a bar.",
+]
+medium = [
+  "I pictured *{highbrow}* and *{lowbrow}* stuck in an elevator, five stars each, with nothing to talk about.",
+  "When people ask for your favorite movie you say *{highbrow}*. But I saw the five stars on *{lowbrow}*.",
+]
+light = [
+  "*{highbrow}* got five stars and so did *{lowbrow}*. Good. A good movie's a good movie.",
+  "Five stars for *{lowbrow}*. I was going to say something, but *{highbrow}* is right there with the same score and I lost my argument.",
+]
+short = [
+  "Tuxedo on top, pajamas underneath.",
+  "*{highbrow}* and *{lowbrow}*, sharing the top shelf.",
+]
+
+[country_count]
+strong = [
+  "{count} countries. I started marking them on a map and the pen ran out.",
+  "You've seen movies from {count} countries. I tried to find one of them and pointed, very confidently, at the wrong continent.",
+]
+medium = [
+  "{count} countries in {total} movies, and you never got up to have anything stamped.",
+  "If each of these countries sent a fridge magnet, that'd be {count}. The door wouldn't close.",
+]
+light = [
+  "There are {count} countries on the list. You travel well for someone in pajamas.",
+  "I was counting countries and stopped at {count}. I said that was all of them, but really I got tired.",
+]
+short = [
+  "Around the world in {count} countries and one couch.",
+  "{count} countries and no lost luggage.",
+]
+
+[language_count]
+strong = [
+  "{count} languages. You've heard “I love you” in {count} languages and you still answer “k” in the family chat.",
+  "There are {count} languages on this list. You've sworn at traffic in at least one of them without noticing.",
+]
+medium = [
+  "Your movies speak {count} languages. How many do you speak? You don't have to answer.",
+  "{count} languages, all of it read off the bottom of the screen. Rest your eyes a bit.",
+]
+light = [
+  "That's {count} different languages. You could ask for help in nearly any airport.",
+  "I counted {count} languages. You must know how to say “run” in half of them.",
+]
+short = [
+  "You've cried in {count} languages.",
+  "{count} languages. You understood the kiss in all of them.",
+]
+
+[actor_devotion]
+strong = [
+  "{count} movies with {person}. {count}. You have relatives who don't come around that much.",
+  "I counted how often {person} turns up here and got {count}. Do you text when you get home safe?",
+]
+medium = [
+  "{person} in {count} movies. *{film}* I understand, the rest we should talk about.",
+  "If {person} did a bank commercial, you'd open an account. You're at {count} movies.",
+]
+light = [
+  "{person} is in {count} movies on this list. You say you came for the story.",
+  "After {count} movies together, you and {person} should have an inside joke by now.",
+]
+short = [
+  "{person} should be chipping in on your electric bill.",
+  "The {person} fan club, headquartered in your living room.",
+]
+
+[cinematographer_thread]
+strong = [
+  "You wouldn't remember the name, but {person} shot {count} movies you've seen, for {directors} different directors. You recognize the light and can't say from where.",
+  "I found somebody hiding in your list. {person}, cinematographer, {count} movies. You've been following that lamp for a while.",
+]
+medium = [
+  "The light in *{film}* is {person}'s. So is the light in some of your others, {count} in total.",
+  "{directors} different directors and the same person on the camera, {person}. That's {count} movies, and nobody told you.",
+]
+light = [
+  "{person} shot {count} movies you've seen. Go watch one of them on mute.",
+  "If you paused *{film}* just to look at it, that's {person}'s fault. There are {count} of those on the list.",
+]
+short = [
+  "{person} keeps turning the lights on in your movies.",
+  "Behind the camera, {person}. Again.",
+]
+
+[composer_thread]
+strong = [
+  "{person} is in {count} of your movies and you've never seen the face. It's the music.",
+  "If your week had a soundtrack, {person} would be sending the invoice. That's {count} movies, from {directors} different directors.",
+]
+medium = [
+  "Hum the music from *{film}*. There you go, that's {person}, who's in {count} movies on your list.",
+  "{count} movies with music by {person}. You cried at one of them and gave the credit to the script.",
+]
+light = [
+  "{person} wrote the music for {count} movies you've seen. You've whistled at least one in the shower.",
+  "{directors} directors called the same person for music. {person} picked up, and you listened {count} times.",
+]
+short = [
+  "Turn it up, it's {person}.",
+  "{person} lives in your ear, rent free.",
+]
+
+[director_actor_duo]
+strong = [
+  "{director} calls, {actor} shows up and you sit down. {count} times so far.",
+  "{count} movies with {director} directing and {actor} up front. The three of you should have a group chat.",
+]
+medium = [
+  "Wherever {director} goes, {actor} follows, and there you are in the third seat. {count} movies, and *{film}* is one of them.",
+  "{director} and {actor} made {count} movies you've seen. Some bands don't last that long.",
+]
+light = [
+  "You've seen {actor} with {director} in {count} movies. The day one of them doesn't show, you'll notice.",
+  "I don't know if *{film}* was the first. I know you're {count} movies into {director} and {actor}, and you're not even acting surprised.",
+]
+short = [
+  "You're the third wheel for {director} and {actor}.",
+  "{director} and {actor} won't start without you.",
+]
+
+[decade_home]
+strong = [
+  "Every time I scrolled, I landed in the {decade} again. {count} movies, {share} of everything. Do you have a key?",
+  "{share} of your list is from the {decade}. That's {count} movies. You could run for the neighborhood board.",
+]
+medium = [
+  "You could watch a movie from any year and you go to the {decade}. {count} times.",
+  "{share} of these are from the {decade}, *{film}* included. I'd call it a habit, affectionately.",
+]
+light = [
+  "The {decade} have a reserved seat here, {count} movies. *{film}* took the window.",
+  "On purpose or not, {share} of the list is from the {decade}.",
+]
+short = [
+  "Permanent address, the {decade}.",
+  "If anybody's looking for you, try the {decade}.",
+]
+
+[decade_gap]
+strong = [
+  "{total} movies and none from the {decade}. None. What did the {decade} ever do to you?",
+  "You skipped the {decade}. I looked, I scrolled past {total} movies, and all I heard was wind.",
+]
+medium = [
+  "The {decade} have been expecting you. You've been past {total} movies and only waved from the road.",
+  "There's a hole in this list right on top of the {decade}. You could fit a couch in it.",
+]
+light = [
+  "The {decade} are missing. No pressure, but I have some suggestions.",
+  "You've seen {total} movies and walked all the way around the {decade}. Was there a mean dog?",
+]
+short = [
+  "Missing, the {decade}. Last seen nowhere near your list.",
+  "Somebody erased the {decade} from your list.",
+]
+
+[country_affair]
+strong = [
+  "{count} movies from {country}. {count}. Just apply for citizenship.",
+  "So, {country}. That's {count} movies. Do you have family there or was it *{film}*?",
+]
+medium = [
+  "{share} of what you watch comes from {country}. It starts with one movie and ends with you looking up flights.",
+  "I counted {count} movies and they all said {country}. Pack a bag already.",
+]
+light = [
+  "You've got a thing for movies from {country}. That's {count}, and I'd steal *{film}* off your list.",
+  "{count} movies with the same stamp, {country}. You thought I wouldn't notice.",
+]
+short = [
+  "They know your usual order in {country}.",
+  "It's {country} again in your living room tonight.",
+]
+
+[trait_loved]
+strong = [
+  "When it's time to defend {trait}, you get up on the table. That's {count} movies averaging {average}, and *{film}* you don't lend out.",
+  "If I ever need to get on your good side, I'll just bring {trait}. Worked on you {count} times. Averaging {average}.",
+]
+medium = [
+  "It can be the worst day of the year, you run into {trait} and you're fine. {count} movies, averaging {average}.",
+  "You go soft over {trait}. I saw *{film}*, I saw the rating, I saw the others.",
+]
+light = [
+  "You're in a better mood around {trait}. {average} on average over {count} movies.",
+  "I know how to win you over now. It's {trait}, and I've got {count} movies to back me up.",
+]
+short = [
+  "Mess with {trait}, mess with you.",
+  "Five minutes without {trait} and you get homesick.",
+]
+
+[trait_complaint]
+strong = [
+  "You hold back a star for {trait}. Averaging {average}. You still sat through {count}, so somebody here enjoys suffering.",
+  "You see {trait}, grumble and swear you're done. Then you watch another. {count} movies. *{film}* was the closest you came to a compliment.",
+]
+medium = [
+  "I don't get you and {trait}. Averaging {average} over {count} movies. The word is stubborn.",
+  "You and {trait}, what a soap opera. {count} movies in, grumbling all the way, and the next one's lined up.",
+]
+light = [
+  "You pick on {trait} and you won't let go. {count} movies so far.",
+  "So, you and {trait} haven't clicked yet. Averaging {average}. You keep going back though, one of these days it's got to work.",
+]
+short = [
+  "You, on hold with customer service, about {trait}.",
+  "{count} movies and you'd still like to speak to the manager.",
+]
+
+[trait_liked]
+strong = [
+  "Your heart button has a type. You spot {trait} and there you go. {count} times, thinking nobody was looking.",
+  "I read only the ones you liked and walked right into {trait}. {count} times. You're easy to read.",
+]
+medium = [
+  "Show you {trait} and you hit the heart. That's {count} times, and I'd say before the credits.",
+  "*{film}* got a heart and I wasn't shocked. I'd already seen {trait} in {count} of your likes.",
+]
+light = [
+  "I kept finding {trait} in your likes, {count} times by the end. I wrote it down for when I need to get you a present.",
+  "You hit like and move on, but I followed up. You have a thing for {trait}, and I've got {count} likes to prove it.",
+]
+short = [
+  "Your thumb moves faster for {trait}.",
+  "Even the algorithm noticed. You want {trait}.",
+]
+
+[short_films]
+strong = [
+  "{count} shorts. You read the shampoo bottle too, don't you?",
+  "I was going to skip the shorts, but there are {count}. {count}. Then I put on *{film}*, just to have a look.",
+]
+medium = [
+  "You've seen {count} shorts. *{film}* would fit in the time it takes to pick a movie.",
+  "{count} shorts on the list. You say you only have twenty minutes and you mean it.",
+]
+light = [
+  "There are {count} shorts in here, *{film}* for one. Nobody warns you that the short ones hurt too.",
+  "You slip a short in between features. That's {count} so far.",
+]
+short = [
+  "You finished the movie before the microwave did.",
+  "{count} shorts. Your remote needs a break.",
+]
+
+[animation_abroad]
+strong = [
+  "{share} of your animated movies come from far outside Hollywood. That's {count}, with *{film}* up front and you explaining that it's not for kids.",
+  "Somebody said “cartoons” near you and that was the end of the party. You've got {count} animated movies from outside Hollywood, so you have material.",
+]
+medium = [
+  "Of the animation you've seen, {share} is from outside Hollywood. Did somebody show you the way or did you find *{film}* at 2 a.m.?",
+  "{count} animated movies from other corners of the world. I can already hear the speech when someone says cartoon.",
+]
+light = [
+  "Your animation travels, {count} of these never went near Hollywood.",
+  "There's *{film}* and a bunch more animation from far away, {count} in all. Goes well with rain.",
+]
+short = [
+  "Some cartoon mice don't live at Disney.",
+  "{share} of your animation has never met Mickey.",
+]
+
+[sequel_loyalty]
+strong = [
+  "{count} sequels. You can't let anybody leave.",
+  "Part 2, part 3, part 7 in space. That's {count} sequels, {share} of the list, and you still wait for the scene after the credits.",
+]
+medium = [
+  "I counted {count} sequels. If there's a number in the title, you've already made the popcorn.",
+  "*{film}* is a sequel, and there's more, {count} in all. You want to know how they're doing. So do I, but I have limits.",
+]
+light = [
+  "You go back to see how they're doing. You're up to {count} sequels.",
+  "{count} sequels on the list. Somebody has to finish what they start.",
+]
+short = [
+  "“The End” is just a suggestion.",
+  "If they make a ninth one, you're going.",
+]

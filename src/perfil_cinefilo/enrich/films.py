@@ -41,7 +41,7 @@ async def load_films(
     missing = sorted(set(wanted) - store.known_ids(wanted, retry_not_found_before=cutoff))
     failed = await _fetch_missing(missing, store, tmdb, concurrency, clock, on_progress)
 
-    available = set(store.films(wanted))
+    available = store.known_ids(wanted) - store.unavailable_ids(wanted)
     wikidata_checked = 0
     wikidata_failed = False
     if wikidata is not None:

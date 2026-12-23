@@ -1,0 +1,306 @@
+# lead, second and missing: the temperaments scene ({count} films in that temperament).
+# aside: a loose line in the middle of the reading. link: the way into a trait of this temperament.
+# undertone and absent: the end of the reading. label: the side of the conflict when no trait can be named.
+
+[enchantment]
+name = "Enchantment"
+label = "Castles with a witch inside"
+lead = [
+  "{count} movies with a witch or somebody singing. Sometimes it's the witch.",
+  "Enchantment won. I left my coat at your place and it came back talking.",
+]
+second = ["Enchantment's second, with {count} movies and an animal that talks.", "And then, out of nowhere, somebody sings."]
+missing = [
+  "Fairies don't stay long at your place. {count} movies and bye.",
+  "The dragon's still waiting outside.",
+]
+aside = ["I answered the mirror, for the record.", "The cat talked. You didn't blink.", "I left humming."]
+link = ["Oh, and there's the witching hour.", "Then somebody starts singing.", "Now for the part with the wand."]
+undertone = [
+  "Oh, and there are cartoons hidden in here. Were you going to let me leave without mentioning that?",
+  "Every so often you drop all this and spend ninety minutes with a dragon. It's good for you, keep it up.",
+]
+absent = [
+  "Fairies are hard to come by around here. When someone starts singing in the street, you're already feeling around for the remote.",
+  "Not enough wands. I get it, a squirrel sewing a dress is a lot to ask of somebody who worked all day.",
+  "You've tried talking animals {count} times and you still don't trust them. One of them must have sung.",
+]
+guesses = [
+  "One time you pushed on the back of a wardrobe, just to check. It didn't open.",
+  "If a cat stares at you long enough, you ask it what's wrong.",
+]
+
+[romance]
+name = "Romance"
+label = "Kissing at the train station"
+lead = [
+  "{count} movies about people who like each other and won't say so. Somebody call these people.",
+  "Romance came first. You were rooting for them during the opening credits, I know.",
+]
+second = ["Romance is right behind, with {count} movies and slightly crushed flowers.", "Second place is kissing. A lot of it."]
+missing = [
+  "I looked for romance and only found {count}.",
+  "The couple says hi.",
+]
+aside = ["Kiss already.", "I was rooting for them too, I won't lie.", "Somebody should've run after that cab."]
+link = ["Then a couple walks in.", "You've got a heart too, I found it.", "And in the middle of all that, two people look at each other."]
+undertone = [
+  "And you root for the couple even when the movie's about something else. I saw you looking for them in the back of the shot.",
+  "There's a small romance running under all this. One hand that takes too long to let go of another, and you rewound it.",
+]
+absent = [
+  "Romance isn't really your thing. When they finally kiss, you take the chance to get some water.",
+  "That's {count} love stories, and in every one I picture you checking the time while he runs through the airport.",
+  "Where are the couples? Off declaring themselves somewhere else. With music. You're grateful.",
+]
+guesses = [
+  "Two strangers on a bus, and you've got their whole backstory by the next stop.",
+  "You know the exact minute they should've kissed and didn't.",
+]
+
+[youth]
+name = "Youth"
+label = "Notes passed at recess"
+lead = [
+  "{count} movies about a bunch of friends who should've stayed home. You'd have gone along.",
+  "Youth takes it. Shoes off before you step on the rug.",
+]
+second = ["Youth's second, with {count} movies and its backpack open.", "And there's a bunch of kids being loud in the next room."]
+missing = [
+  "You crossed the schoolyard in {count} movies, eyes down.",
+  "Teenagers, just passing through.",
+]
+aside = ["Somebody call their parents.", "They were supposed to be back by ten.", "I'd have hopped the fence too."]
+link = ["Then the bell rings for recess.", "And suddenly everyone's sixteen.", "There's the school part, too."]
+undertone = [
+  "And there are some high school movies in here. You still dream there's a test and you didn't study, don't you.",
+  "Part of you never gave back the locker key. I can see it from here.",
+]
+absent = [
+  "You didn't want much to do with high school. Prom and the first party are in the past, preferably under lock and key.",
+  "People in your movies have bills to pay. Fifteen-year-olds, you nod and keep walking.",
+  "School movies, only {count}. You took that test once and figured once was plenty.",
+]
+guesses = [
+  "You remember the song on the bus during the field trip. All the words.",
+  "There's a notebook of yours with a band name on the cover. It's at your mom's.",
+]
+
+[irony]
+name = "Irony"
+label = "Laughing at the wrong time"
+lead = [
+  "{count} movies that swore they'd be serious and couldn't keep it up.",
+  "Irony came in first. I had a speech ready, but you'd have done an impression of it.",
+]
+second = ["Irony's right behind, with {count} movies and a comment.", "Second place, the joke. It showed up late on purpose."]
+missing = [
+  "Only {count} movies for laughs. The rest you watched frowning.",
+  "Hardly any jokes. Everything all right?",
+]
+aside = ["I laughed. Sorry.", "This part was supposed to be serious.", "Whoever laughed, out."]
+link = ["And in the middle of that, you laugh.", "Then somebody falls off a chair.", "There are jokes too, relax."]
+undertone = [
+  "And you laughed at a good half of this. Including the burial.",
+  "The laughing comes in through the side door. It's a serious scene and you've already spotted the extra tripping in the back.",
+]
+absent = [
+  "There's barely any comedy. You walk into a movie with your coat buttoned and expect it to behave.",
+  "I brought a pie to throw at somebody and ended up holding it for most of the list.",
+  "When a movie winks at you, you turn around to see who it's talking to.",
+]
+guesses = [
+  "There was a church service you had to leave so you could laugh outside.",
+  "The most honest text you ever sent ended in “lol jk”.",
+]
+
+[adrenaline]
+name = "Adrenaline"
+label = "Engine on, short fuse"
+lead = ["{count} movies of people running. I got tired reading.", "Adrenaline won. It came in through the roof."]
+second = ["Adrenaline's right behind, with {count} movies and a smell of burnt rubber.", "Second place, a car going backwards down some stairs."]
+missing = [
+  "The getaway car left the garage {count} times. In first gear.",
+  "Barely an explosion. Your neighbors are grateful.",
+]
+aside = ["Hold on to something.", "I had to sit down.", "That car was a rental."]
+link = ["Then somebody floors it.", "And after that something blows up.", "People are running too."]
+undertone = [
+  "Now and then you just want to watch a truck flip over. It's fine, it happens to all of us.",
+  "And one of your legs won't sit still. It picked some of these, you can tell.",
+]
+absent = [
+  "Not much running around here. If a bomb turned up, you'd all sit down and talk to it.",
+  "Exploding cars don't do much for you. You'd rather have a difficult dinner, with somebody passing the potatoes.",
+  "I went looking for a chase and found two people avoiding each other on the street. Does that count?",
+]
+guesses = [
+  "I can see you coming down a regular staircase ahead of an explosion.",
+  "You hit the brakes from the passenger seat.",
+]
+
+[other_worlds]
+name = "Other worlds"
+label = "Spaceships and doomsday"
+lead = [
+  "{count} movies nowhere near here. Ever thought of dropping by for dinner?",
+  "Other worlds won. Your time zones must be a mess.",
+]
+second = ["Right behind, {count} movies off the planet.", "And there's a green light blinking in the yard."]
+missing = [
+  "Off the planet, only {count} movies. You never even unpacked.",
+  "Spaceships, from a distance. You like it here?",
+]
+aside = ["The gravity's good here too.", "Somebody left the portal open.", "Who's turning off the lights on this planet?"]
+link = ["Then we leave the planet.", "There's a spaceship as well.", "Further down the list it's a different year."]
+undertone = [
+  "And every so often you disappear off the planet. Tell someone first, we worry.",
+  "There are a few spaceships parked in here. You didn't mention it, but I tripped over one.",
+]
+absent = [
+  "You didn't want much to do with space. There's an electric bill down here, I understand.",
+  "When they explain how the portal works, you're looking at their kitchen tiles.",
+  "You visit other planets in {count} movies and you're back for dinner. A two-bedroom apartment is plenty of mystery for you.",
+]
+guesses = [
+  "The speech for the first alien is ready. You wrote it in the shower.",
+  "Elevator doors open and you check it's still the same century.",
+]
+
+[reality]
+name = "Reality"
+label = "People who actually existed"
+lead = [
+  "{count} movies about things that happened. You fact-checked every one, didn't you?",
+  "Reality came out on top. It's got names, it's got dates, and it's got you looking them up on your phone.",
+]
+second = ["Reality's right behind, with {count} movies and the evidence.", "Second place, true stories. With photos over the credits."]
+missing = [
+  "Reality called and you let it ring.",
+  "Documentaries, only to be polite.",
+]
+aside = ["That really happened, okay?", "I looked it up afterwards.", "Their photo's in the credits."]
+link = ["Now for the part that really happened.", "Then come the facts.", "There are people who existed, too."]
+undertone = [
+  "And after the movie you're the one who looks up what became of the real people. At midnight, on your phone, with one eye open.",
+  "There are some true stories in here. I knew you'd correct a date sooner or later.",
+]
+absent = [
+  "There's barely a documentary. Fair enough, you've already seen the news today.",
+  "When “based on a true story” comes up you smell a history test and leave.",
+  "True stories, a handful. You'd like them to make it up, and make it up properly.",
+]
+guesses = [
+  "You pause the movie to look at a photo of the real person.",
+  "Nobody can convince me you don't correct dates at dinner. Yours was right.",
+]
+
+[crime]
+name = "Crime"
+label = "Alibis and back doors"
+lead = [
+  "{count} movies with somebody lying to the police. Where were you Tuesday night?",
+  "It's crime. The doorknob's been wiped already, don't bother.",
+]
+second = ["Crime's right behind, with {count} movies and gloves on, in this heat.", "Second place, a body on the rug."]
+missing = [
+  "Crime, only {count} movies. That's nearly a clean record.",
+  "The detective knocked and you pretended to be out.",
+]
+aside = ["It was the brother-in-law.", "I didn't see anything.", "Nobody leaves the room."]
+link = ["Then a body turns up.", "And there's the police part.", "Now somebody's lying."]
+undertone = [
+  "And you're suspicious. At other people's birthdays you know who left the table and for how long.",
+  "There are some crimes in the middle of this. Small ones. I counted the silverware on my way out.",
+]
+absent = [
+  "Crime, next to nothing. This list pays its rent on time.",
+  "I looked for a body in the library and found books. It might just be a nice house.",
+  "The police only come up here if somebody calls. If there's a lamp hanging over a table, it's for dinner.",
+]
+guesses = [
+  "Where you'd hide the suitcase, you've already thought about. Just curious, sure.",
+  "You take the restaurant seat that faces the door and call it a habit.",
+]
+
+[fear]
+name = "Fear"
+label = "Noises in the basement"
+lead = [
+  "{count} scary movies. Your neighbor's heard you scream and decided not to ask.",
+  "Fear won. I looked under your bed and it's fine, for now.",
+]
+second = ["Fear's right behind, with {count} movies and heavy breathing.", "Second place, a noise upstairs."]
+missing = [
+  "Hardly anything scary. Fair.",
+  "You leave the hallway light on.",
+  "I only found {count} scary ones, and you watched them through your fingers.",
+]
+aside = ["I looked over my shoulder twice reading this.", "The door was open when I got here.", "Did you hear that?"]
+link = ["Oh, and there's the part I read with the lights on.", "Then the hallway bulb goes.", "And there's something under the bed, too."]
+undertone = [
+  "And now and then you turn the lights off on purpose. You pick something terrible for your sleep and go to bed with your feet covered.",
+  "There are a few scares lying around in here. I found one behind the door and actually yelled.",
+]
+absent = [
+  "You answer the door to horror with the chain on. You know better than to go down to that basement, so you don't rent the house.",
+  "Scary, in small doses. You like sleeping and you respect others who like it.",
+  "When the music suddenly stops, you've already got the remote in your hand. And somebody next to you, ideally.",
+]
+guesses = [
+  "You run back from the kitchen after turning the light off. Still.",
+  "You check the back seat before you get in the car.",
+]
+
+[melancholy]
+name = "Melancholy"
+label = "Rain on the kitchen window"
+lead = ["{count} movies with somebody looking out a window. Want to talk?", "Melancholy finished first. It's raining on the entire list."]
+second = ["Melancholy's right behind, with {count} movies and a photo in its pocket.", "Second place, somebody doing the dishes very slowly."]
+missing = [
+  "Barely a sad one. They sent the violinist home.",
+  "Staring out at the rain, only {count} movies. The rest of the time you closed the curtains.",
+]
+aside = ["Drink some water.", "I had to walk around the block.", "Come sit down a minute."]
+link = ["Then it starts raining.", "Now the part that hurts a little.", "There's an empty chair on this list too."]
+undertone = [
+  "And it's raining a little on all of this. You like it when somebody sits in the car five more minutes before going inside.",
+  "There are some sad ones hidden in the middle. I found them. Do you want to talk about it or should I pretend I didn't?",
+]
+absent = [
+  "You avoid sad movies, or you hide them well. When somebody stares out a window too long, you start hoping the phone rings.",
+  "I brought a box of tissues to read your list and went home with it nearly full.",
+  "Sunday afternoon barely made it in here. You saw the rain coming and put on something loud.",
+]
+guesses = [
+  "You've got one song you only play on the bus, by the window.",
+  "You stay through the credits. There's no extra scene. You know there isn't.",
+]
+
+[disquiet]
+name = "Disquiet"
+label = "Mirror at the end of the hall"
+lead = [
+  "{count} movies nobody can quite explain. Including you, admit it.",
+  "Disquiet takes it. That painting was straight when I came in.",
+]
+second = ["Right behind, {count} movies that end without saying why.", "Second place, a hallway that was shorter yesterday."]
+missing = [
+  "Hardly any strange dreams. You sleep well?",
+  "Movies that won't explain themselves, you wave at from across the street.",
+]
+aside = ["I read this page twice. It was a different page.", "Weren't we just in this hallway?", "Ask the mirror."]
+link = ["Then it gets weird.", "And there are a few I had to watch twice.", "From here on nobody's explaining anything."]
+undertone = [
+  "And there's one or two I didn't understand. Were you going to bring it up, or were you waiting for me to ask?",
+  "Now and then you pick one that won't explain itself, and you argue with it in the shower for two days.",
+]
+absent = [
+  "A movie that won't explain itself, you send back. If the ending's open you go over and close it, there's a draft.",
+  "Not a lot of strangeness around here. One horse in an apartment and you'd want to know who brought it up, and in which elevator.",
+  "Dreams inside dreams aren't for you. One's enough work.",
+]
+guesses = [
+  "You've told an entire dream to somebody who'd only said good morning.",
+  "The crooked picture in your living room bothers you. It's been crooked for a year.",
+]

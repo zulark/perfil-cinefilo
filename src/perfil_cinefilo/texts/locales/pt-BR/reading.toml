@@ -1,0 +1,126 @@
+# Trechos que entram em quase toda leitura: quem a pessoa procura e os hábitos dela.
+# Cada variante precisa funcionar abrindo o parágrafo ou vindo depois de outra.
+
+director = [
+  "{count:Word} filmes {person:de} **{person}**. {count:Word}. Daqui a pouco chega cartão de aniversário.",
+  "E tem **{person}** ali no canto, fingindo que é coincidência. São {count} filmes.",
+  "Você voltou {count} vezes pra casa {person:de} **{person}**. A essa altura já sabe onde guardam os copos.",
+  "Se **{person}** filmar uma lista de compras, você vai ver na estreia. Já foram {count} filmes, e *{film}* não parece ter resolvido o assunto.",
+  "Quem é **{person}** pra você? Pergunto porque são {count} filmes e eu não quero atrapalhar.",
+  "Aí aparece **{person}**. Aparece de novo. Fui contar e deu {count}, com *{film}* no meio, então já dá pra chamar de parente.",
+  "Eu achei que era uma fase {person:de} **{person}**, mas {count} filmes não cabem numa fase.",
+  "Os {count} filmes {person:de} **{person}** eu pulei pra ler com calma depois. Voltei. É muita coisa, e você deve ter uma opinião sobre a ordem certa.",
+  "Com **{person}** você não faz pergunta nenhuma, só aperta o play. {count} vezes até agora.",
+  "Se eu tirar **{person}** dessa lista, cai uma parede. São {count} filmes.",
+  "Tem {count} filmes {person:de} **{person}** aqui. Você já deve reconhecer pelo jeito que a porta abre.",
+  "E **{person}**, hein? {count} filmes. Eu ia perguntar por onde começar, mas você ia falar até amanhã.",
+  "Alguém falou mal {person:de} **{person}** perto de você uma vez. Uma vez só. São {count} filmes, e com *{film}* no meio eu também não arriscaria.",
+  "Eu ia te indicar **{person}**. Aí contei {count} filmes e guardei a indicação.",
+  "Já te vejo explicando *{film}* com um saleiro e um guardanapo. São {count} filmes {person:de} **{person}**, vai precisar da mesa inteira.",
+  "{count} filmes {person:de} **{person}**. Eu parei no terceiro e você passou reto por mim.",
+  "Deu **{person}** {count} vezes. Uma delas você nem queria ver, confessa.",
+]
+
+actor = [
+  "**{person}** apareceu tanto que eu comecei a cumprimentar. {count} filmes.",
+  "E não pensa que eu não vi **{person}** em {count} filmes. Você escolhe pelo pôster, pode falar.",
+  "Tem um rosto que não sai daqui, o {person:de} **{person}**, {count} vezes. Já dava pra ter a chave do portão.",
+  "Quando **{person}** entra em cena você larga o telefone. Foram {count} vezes, e em *{film}* duvido que você tenha pegado de volta.",
+  "Faz as contas comigo. {count} filmes com **{person}**, umas duas horas cada. Tem primo que eu vi menos.",
+  "Tá, e **{person}**? {count} filmes. Você ia me contar quando?",
+  "Eu achei que **{person}** morava aqui. {count} filmes.",
+  "Tem **{person}** em {count} desses filmes. Quem faz o papel principal na sua cabeça eu já sei.",
+  "Se **{person}** bater na sua porta vendendo rifa, você compra. Já são {count} filmes.",
+  "Fui ver quem mais aparece e deu **{person}**, {count} filmes. Eu ia chutar outro nome.",
+  "São {count} filmes com **{person}**. Você reconhece até de costas.",
+  "Você viu *{film}* por causa {person:de} **{person}**, não viu? Já são {count} filmes, eu tenho que perguntar.",
+  "E **{person}**, que entrou em {count} filmes seus e nunca ajudou com a pipoca.",
+]
+
+decade = [
+  "Você vive voltando pros {decade}. Esqueceu alguma coisa lá?",
+  "Sem ideia do que ver, você cai nos {decade}. Toda vez. Nem disfarça.",
+  "Os {decade} apareceram tanto que eu já tava falando com o sotaque da época.",
+  "E os {decade}, hein. Tem tanto filme de lá que eu procurei a data no canto da imagem.",
+]
+
+shelf = [
+  "São {hours} horas de filme. Eu fiz a conta duas vezes porque achei que tinha errado.",
+  "No total dá {count} filmes e {hours} horas de sofá. O sofá manda lembranças e pede pra virar a almofada.",
+  "{count} filmes. Eu fui lendo, o café esfriou, e eu tomei gelado mesmo pra não perder a linha.",
+  "{count} filmes. Fui ler na fila do banco e perdi a minha vez. Chamaram a senha duas vezes.",
+  "Somando tudo dá {hours} horas. Dava pra aprender alemão, mas aí quem ia ver os filmes?",
+  "Eu imprimi a sua lista. São {count} filmes, acabou a tinta, e a última página saiu meio rosa.",
+]
+
+[habits.era]
+low = [
+  "Muita coisa aqui é mais velha que a sua geladeira. Algumas são mais velhas que geladeira, de modo geral.",
+  "Você confia em filme que chia. Se a imagem treme um pouco, melhor, e se alguém fuma dentro do hospital você se sente em casa.",
+  "Tá todo mundo de chapéu nesses filmes. Eu não tô reclamando.",
+]
+high = [
+  "Você vê filme com a tinta fresca. Tem coisa aqui que mal saiu do cinema e já tem a sua opinião colada em cima.",
+  "Os filmes são novos, a pipoca ainda tá quente, e você já no grupo perguntando se alguém viu.",
+  "Filme antigo que espere na fila. Você quer ver antes que contem o final no elevador.",
+]
+
+[habits.patience]
+low = [
+  "Passou de duas horas, você já olha o relógio. Nem nega, eu fui ver as durações.",
+  "Filme bom, na sua casa, acaba a tempo da janta.",
+  "Uma hora e meia e tchau. Eu respeito, sobra noite.",
+]
+high = [
+  "E são longos. Tem filme aqui que dá pra assar um bolo e lavar a forma.",
+  "Três horas não te assustam, já percebi. Só leva um lanche, por favor.",
+  "Você tem uma paciência com cena parada que eu não tenho. Passei por um aqui em que a chaleira ferve inteira.",
+]
+
+[habits.passport]
+low = [
+  "Quase todo mundo fala inglês na sua sala. Você já sabe pedir ovo em lanchonete de estrada e nunca precisou.",
+  "É muita cerca branca e muito carro de polícia dando ré. Você anda por aquele subúrbio de olho fechado.",
+  "Os filmes são quase todos em inglês, e tudo bem. Só me avisa quando começar a sonhar com legenda.",
+]
+high = [
+  "Você lê legenda mais rápido do que lê mensagem.",
+  "Metade das suas falas preferidas você só conhece por escrito, lá embaixo, em amarelo.",
+  "De tanta língua diferente eu perdi a conta de como se fala “cuidado”. Você não.",
+]
+
+[habits.tenderness]
+low = [
+  "Entra o violino e você cruza os braços. Eu vi.",
+  "Final com abraço em câmera lenta não te pega. Agora, se alguém lava um prato em silêncio...",
+  "Filme que pede choro sai sem choro. Depois guardam um casaco no armário e você fica mal.",
+]
+high = [
+  "Você chora fácil. Tudo bem, eu também, mas você chora no trailer.",
+  "Se o cachorro volta no final, acabou, ninguém fala com você por dez minutos.",
+  "E deixa uma caixa de lenço perto do sofá, pelo amor.",
+]
+
+[habits.adrenaline]
+low = [
+  "Esses filmes não têm pressa. No máximo alguém levanta da mesa antes da sobremesa, e você segura a respiração.",
+  "Sua cena de ação é um jantar em que ninguém pede o sal.",
+  "Tá tudo calmo até alguém dizer “precisamos conversar”. Aí você aumenta o volume.",
+]
+high = [
+  "Se passam dez minutos sem ninguém correr, você olha o celular.",
+  "O vizinho de baixo já deve saber os horários das explosões.",
+  "Você diz que vê filme pra descansar. Com perseguição de lancha.",
+]
+
+[habits.loyalty]
+low = [
+  "Você quase não repete diretor. Vê um filme, agradece a hospitalidade e nunca mais volta.",
+  "Fui procurar um nome que se repetisse na direção e cansei antes de achar.",
+  "Cada filme é de uma pessoa diferente. Parece que você tá entrevistando todo mundo pra uma vaga.",
+]
+high = [
+  "Gostou de um, vê todos. Até aquele que o próprio diretor finge que não fez.",
+  "Você não larga um nome enquanto não acaba a filmografia, e aí começa a ver as entrevistas.",
+  "Tem diretor aqui que você viu do começo ao fim, incluindo a fase ruim. Principalmente a fase ruim.",
+]

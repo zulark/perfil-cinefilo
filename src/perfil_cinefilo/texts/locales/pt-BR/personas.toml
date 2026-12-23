@@ -1,0 +1,1003 @@
+# Uma persona por par de temperamentos e uma por temperamento sozinho.
+# O par segue a ordem do radar, não a força: "first" é sempre o primeiro da chave, e o texto vale com
+# qualquer um dos dois na frente. {first_trait} e {second_trait} já trazem artigo ("os slashers"): nunca
+# depois de de/em/a/por/pra nem como sujeito. {first_count} é o total de filmes do temperamento.
+
+[pair.enchantment.romance]
+title = "Valsa com a Abóbora"
+taglines = [
+  "Deu meia-noite, a carruagem murchou e os dois ficaram dançando no estacionamento mesmo.",
+  "Ela deixou o sapato cair de propósito. Ele levou o filme inteiro pra entender.",
+]
+tensions = [
+  "Fui lendo e contando os beijos, perdi a conta lá por *{second_film}*. Tem {first_trait:bare}, tem {second_trait:bare}, e tem você torcendo pro sapo se declarar logo porque já são onze e quarenta.",
+  "*{first_film}* e *{second_film}* na mesma lista. Você quer castelo, mas quer alguém esperando na escada do castelo, de preferência com flor na mão e sem saber o que dizer.",
+]
+conflict = [
+  "Dragão e tapete voador você aceita numa boa. O que te tira do sério é eles não se beijarem.",
+  "Se a carruagem vira abóbora com os dois dentro, você acha até melhor.",
+]
+
+[pair.enchantment.youth]
+title = "Castelo no Quintal"
+taglines = [
+  "Dois lençóis, uma cadeira de praia e a guerra para na hora da janta.",
+  "O dragão só pode brincar até as seis. A mãe dele é brava.",
+]
+tensions = [
+  "Alguém aqui ainda faz cabana com o lençol da cama. A prova é {first_trait} dividindo lista com {second_trait}, e *{first_film}* pertinho de *{second_film}*, que foi mais ou menos onde eu desisti de achar um adulto.",
+  "Olha, com *{first_film}* e *{second_film}* juntos eu fiquei procurando o bilhete da sua mãe autorizando. Você já sabe pagar conta de luz e continua do lado de quem tem doze anos.",
+]
+conflict = [
+  "Varinha ou bicicleta, você topa as duas, e volta com terra no joelho.",
+  "Mandaram apagar a luz e você ligou a lanterna embaixo da coberta. Faz tempo já.",
+]
+
+[pair.enchantment.irony]
+title = "A Fada Cobra por Hora"
+taglines = [
+  "São três desejos, só que o terceiro tem taxa de deslocamento.",
+  "A fada chegou às oito, olhou o castelo e pediu pra ver o orçamento.",
+  "A carruagem virou abóbora e ela pediu reembolso.",
+]
+tensions = [
+  "Você entra no castelo achando lindo e em cinco minutos quer saber quem limpa aquele lustre. Tem {first_trait:bare} na lista, com {second_trait:bare} logo do lado, e eu não sei quem convidou quem.",
+  "Você chorou em *{first_film}* e riu de quem chora em *{second_film}*. Tá. Eu vi as duas coisas, não adianta.",
+  "Se a bruxa oferecesse a maçã, você ia perguntar se é orgânica e morder do mesmo jeito. Foi assim que {first_trait} e {second_trait} entraram na mesma lista, e que *{second_film}* foi parar aí.",
+]
+conflict = [
+  "Você bate palma pra fada e cochicha sobre o figurino.",
+  "O feitiço funciona com você, só que com um comentário no meio.",
+  "Você acredita no feitiço e ri do chapéu.",
+]
+
+[pair.enchantment.adrenaline]
+title = "Vassoura Turbo"
+taglines = [
+  "Multada a três mil metros de altura, com um gato no colo.",
+  "O feitiço dura até meia-noite. Com esse trânsito não vai dar.",
+]
+tensions = [
+  "Tapete mágico pra você tem que fazer curva. Acho que é por isso que {first_trait} e {second_trait} se dão tão bem aqui, e que dá pra ver *{first_film}* e *{second_film}* na mesma tarde sem ninguém levantar pra ir ao banheiro.",
+  "De *{first_film}* pra *{second_film}* em dois palitos. Num deles tem magia, no outro tem gente pulando de coisa em movimento, e nos dois você tava inclinando o corpo pro lado no sofá.",
+]
+conflict = [
+  "Que bom que o tapete voa. Quanto ele faz de zero a cem?",
+  "Abriram um portal mágico e você entrou correndo, nem viu pra onde.",
+]
+
+[pair.enchantment.other_worlds]
+title = "Dragão de Estimação"
+taglines = [
+  "Come pouco, dorme no sofá e já queimou duas cortinas.",
+  "O condomínio proíbe animal grande. Ninguém falou nada de asa.",
+  "O mapa dobra em doze e a parte importante fica na dobra.",
+]
+tensions = [
+  "Quantos mapas de lugar que não existe você sabe de cor? É que eu fui juntando {first_trait} com {second_trait}, e quando cheguei em *{second_film}* já tava com saudade de um reino que nunca visitei.",
+  "*{first_film}* tem feitiço, *{second_film}* tem ficha técnica, e você aceita os dois sem piscar. Só não te mandem ver um filme que se passa num escritório, na Terra, numa terça.",
+  "Se alguém te entregasse um cajado e uma missão, você só ia pedir dois minutos pra pegar um casaco. Tá escrito em *{first_film}*, tá escrito em *{second_film}*, e eu queria saber quem vai dar comida pro gato.",
+]
+conflict = [
+  "Vassoura ou nave, você vai na janela.",
+  "Pra sair deste planeta você aceita carona até de bruxa.",
+  "Elfo ou robô, você pergunta de que reino veio.",
+]
+
+[pair.enchantment.reality]
+title = "Baseado em Fadas Reais"
+taglines = [
+  "Os nomes são verdadeiros. As asas também, tem foto.",
+  "A equipe entrevistou a vizinha da bruxa. A bruxa mandou um recado.",
+]
+tensions = [
+  "Fada e gente de verdade, tudo na mesma lista. Você mistura {first_trait} com {second_trait} e deve terminar *{first_film}* pesquisando em que ano aconteceu.",
+  "Depois de *{first_film}* eu não esperava encontrar *{second_film}*. Alguém aí gosta de cair numa mentira bonita e, no dia seguinte, quer ver a nota fiscal.",
+]
+conflict = [
+  "Você acredita em fada se ela mostrar documento com foto.",
+  "Bicho falando, tudo bem, mas alguém gravou?",
+]
+
+[pair.enchantment.crime]
+title = "Quem Matou a Fada Madrinha"
+taglines = [
+  "Todo mundo na floresta tinha motivo, mas só o coelho tinha carro.",
+  "A varinha tava limpa. Limpa demais.",
+]
+tensions = [
+  "Você entrou pela fada e ficou pelo corpo no tapete. Com {first_trait} e {second_trait} dividindo a lista, já imagino você vendo *{first_film}* de olho em quem saiu do baile cedo.",
+  "Entre *{first_film}* e *{second_film}* dá uns quarenta interrogatórios. Magia, sim, com muito gosto, mas alguém vai ter que explicar onde tava às dez da noite.",
+]
+conflict = [
+  "Acharam um sapatinho na escada e você perguntou se já mandaram pra perícia.",
+  "A bruxa boa te pareceu boa demais, confessa.",
+]
+
+[pair.enchantment.fear]
+title = "A Bruxa Tinha Razão"
+taglines = [
+  "Ela avisou pra não comerem a casa. Comeram até a maçaneta.",
+  "Era uma vez, de noite, e a lanterna tava fraca.",
+]
+tensions = [
+  "Te contaram a versão limpinha dos contos e você foi atrás da outra. Ficou assim, {first_trait} dormindo no mesmo quarto com {second_trait}, e *{second_film}* com cara de ser a parte que a vovó pulava.",
+  "Floresta de dia em *{first_film}*, floresta de noite em *{second_film}*. Você foi nas duas. Na segunda nem levou casaco.",
+]
+conflict = [
+  "Uma casa de doce no meio do mato, e você já tava com a mão na maçaneta.",
+  "A bruxa sempre foi a sua personagem preferida, e você nem disfarça mais.",
+]
+
+[pair.enchantment.melancholy]
+title = "O Balão Que Não Voltou"
+taglines = [
+  "O parque fechou às seis e ele ainda tá olhando pra cima.",
+  "Soltaram o balão sem querer. Faz vinte anos.",
+]
+tensions = [
+  "Todo mundo cantando e você chorando. Toda vez. Foi assim em *{first_film}*, eu sei que foi, e com {first_trait} e {second_trait} na mesma lista não tinha muito como escapar.",
+  "Você vê *{first_film}* e já tá com saudade do filme antes de acabar. Aí põe *{second_film}* em seguida, de sobremesa, o que é uma escolha.",
+]
+conflict = [
+  "Fogos em cima do castelo e você pensando em quem vai varrer aquilo amanhã.",
+  "Desenho que te faz ligar pra sua mãe depois. É desse que você gosta.",
+]
+
+[pair.enchantment.disquiet]
+title = "O Coelho Não Tinha Relógio"
+taglines = [
+  "Ele disse que tava atrasado. Ninguém perguntou pra quê, e a toca não acaba.",
+  "O chá é às cinco. São cinco desde ontem.",
+]
+tensions = [
+  "O que colocaram nesse chá? Eu tava indo bem com {first_trait}, aí dei de cara com {second_trait}, e de *{first_film}* até *{second_film}* eu já não sabia o que era toca de coelho e o que era a escada da minha casa.",
+  "Você seguiu o coelho em *{first_film}*. Beleza. Só que em *{second_film}* já não tinha coelho nem toca, e você continuou descendo.",
+]
+conflict = [
+  "Acordar no final estraga, né. Você preferia que a porta tivesse sumido.",
+  "Você atravessou o espelho e mandou avisar que fica.",
+]
+
+[pair.romance.youth]
+title = "Bilhete no Caderno Errado"
+taglines = [
+  "Era pro Rafael da oitava B. Na oitava B tem três.",
+  "Ele ensaiou no espelho o semestre todo e na hora perguntou da prova.",
+  "Escreveram as iniciais na carteira. A carteira era do diretor.",
+]
+tensions = [
+  "Essa lista tem cheiro de corretivo. Eu li {first_trait}, li {second_trait}, e em *{second_film}* você lembrou de alguém da escola, nem adianta fazer essa cara.",
+  "Passei por *{first_film}* e *{second_film}* só pensando em bilhete dobrado em oito. Você torce pra eles ficarem juntos até a formatura. Depois cada um que se vire.",
+  "Dois adolescentes dividindo um fone de ouvido e você prendendo a respiração no sofá. Com {first_trait} e {second_trait} na mesma lista, isso deve acontecer toda semana.",
+]
+conflict = [
+  "Beijo atrás da quadra com o sinal tocando. Você já viu isso umas cinquenta vezes e segura a respiração igual.",
+  "Você sabe que não dura até o fim do ano letivo e torce mesmo assim.",
+  "Ele esqueceu o que ia dizer. Você sabia a fala e soprou.",
+]
+
+[pair.romance.irony]
+title = "Eu Te Amo, Mas Com Aspas"
+taglines = [
+  "Ele se declarou rindo, ela riu também, e lá se foi o último trem.",
+  "Os dois juraram que era brincadeira. Na frente do juiz de paz.",
+]
+tensions = [
+  "Você chora no casamento e imita o discurso do padrinho na volta, no carro. Só assim {first_trait} e {second_trait} convivem sem barraco, com *{second_film}* tão perto de *{first_film}*.",
+  "Em *{first_film}* tá todo mundo falando sério e eu sei que você fez um comentário. Baixinho. Depois de ver *{second_film}* na lista eu até entendo.",
+]
+conflict = [
+  "Você quer que eles fiquem juntos, mas quer que ele tropece no caminho.",
+  "Declaração de amor, só com um garçom derrubando coisa ao fundo.",
+]
+
+[pair.romance.adrenaline]
+title = "Te Amo, Agora Pula"
+taglines = [
+  "Faltam dez segundos e eles resolveram discutir a relação.",
+  "Se conheceram numa explosão. O segundo encontro foi mais calmo, só teve tiro.",
+]
+tensions = [
+  "Casal bom é casal que se conhece fugindo, pelo menos na sua casa. Deve ser por isso que {first_trait} e {second_trait} ocupam o mesmo sofá, e que em *{second_film}* a sua preocupação era se ia dar tempo de alguém se despedir.",
+  "Vi *{first_film}* na lista e achei fofo. Vi *{second_film}* logo depois e fui pegar um capacete.",
+]
+conflict = [
+  "O prédio caindo e você gritando pra eles se beijarem logo.",
+  "Ponte explodindo você perdoa. Os dois indo embora em carros separados, aí não.",
+]
+
+[pair.romance.other_worlds]
+title = "Saudade em Gravidade Zero"
+taglines = [
+  "Ela responde de Saturno em quarenta minutos. Ele mora no prédio da frente e leva três dias.",
+  "O jantar saiu flutuando e ninguém quis ir atrás.",
+]
+tensions = [
+  "Duas pessoas separadas por uma galáxia e você fazendo conta de quando elas conseguem se ligar. Vai juntando {first_trait} com {second_trait}, põe *{second_film}* no meio, e depois fala que foi cisco.",
+  "De *{first_film}* pra *{second_film}* a distância aumenta uns quatro anos-luz e o problema continua sendo que ninguém fala o que sente. Nem com rádio.",
+]
+conflict = [
+  "O universo acaba daqui a dez minutos e você quer saber se ele ligou pra ela.",
+  "Com uma máquina do tempo na mão, você voltaria numa festa pra dizer oi.",
+]
+
+[pair.romance.reality]
+title = "Carta com Firma Reconhecida"
+taglines = [
+  "Ele escreveu que era pra sempre. O cartório pediu duas vias.",
+  "Casaram na quinta. O documentário começa na sexta.",
+]
+tensions = [
+  "Acabou o filme e você foi pesquisar se eles continuam juntos. Com {first_trait} e {second_trait} na mesma lista, imagino que a resposta tenha estragado o seu jantar umas duas vezes.",
+  "*{first_film}* é bonito, *{second_film}* aconteceu, e você queria as duas coisas no mesmo filme. De preferência com foto deles velhinhos nos créditos.",
+]
+conflict = [
+  "Você se derrete com a carta e vira pra ver se tem data.",
+  "História de amor com entrevista da filha no final. Pronto, acabou a sua noite.",
+]
+
+[pair.romance.crime]
+title = "Cúmplice Procura Cúmplice"
+taglines = [
+  "Ela mentiu pra polícia por ele. Ele achou que era um bom sinal.",
+  "Combinaram de fugir às nove. A polícia chegou às oito e meia, com fome.",
+]
+tensions = [
+  "Ela tá mentindo, você sabe, e mesmo assim queria que ele entrasse no carro. Junta {first_trait} com {second_trait} e é isso que acontece, em *{second_film}* eu também entrei.",
+  "Fui de *{first_film}* até *{second_film}* sem confiar em ninguém que tava de luva. Você confiou. Duas vezes, inclusive.",
+]
+conflict = [
+  "Se perguntarem onde eles tavam às dez, você diz que era com você.",
+  "O corpo tá na sala e você reparando no jeito que eles se olham.",
+]
+
+[pair.romance.fear]
+title = "Beijo no Escuro"
+taglines = [
+  "Um barulho na cozinha, e os dois foram ver de mão dada.",
+  "Ela sentiu alguém respirando no pescoço e torceu pra ser ele.",
+  "Primeiro encontro numa cabana sem sinal. Ele levou vinho e ela levou uma pá.",
+]
+tensions = [
+  "De longe parece a lista de duas pessoas dividindo a mesma conta. Uma pôs *{second_film}* às duas da manhã, a outra pôs *{first_film}* e dormiu com o travesseiro molhado.",
+  "São {second_count} filmes de gente correndo de alguma coisa, e no meio *{first_film}*, quietinho, com duas pessoas que não conseguem se falar. Não sei o que me deu mais aflição.",
+  "Você gosta do corredor escuro. Quem vem vindo é que varia, às vezes é o assassino, às vezes é o amor da vida dela, e com {first_trait} e {second_trait} dividindo o corredor eu parei de tentar adivinhar.",
+]
+conflict = [
+  "Alguém sobe a escada devagar e você não sabe se arruma o cabelo ou se apaga a luz.",
+  "Se tocarem a campainha de madrugada, você abre. Nos dois tipos de filme.",
+]
+
+[pair.romance.melancholy]
+title = "Duas Xícaras, Um Café"
+taglines = [
+  "Ela foi embora numa terça e ele ainda compra pão pra dois.",
+  "Combinaram de não olhar pra trás. Ele olhou na esquina.",
+  "Ninguém traiu ninguém, ninguém gritou. É bem pior.",
+]
+tensions = [
+  "Tá tudo bem? Pergunto porque vim lendo {first_trait}, depois {second_trait}, e quando apareceu *{second_film}* eu tive que parar um pouco e tomar água.",
+  "Eles se amam em *{first_film}*, e em *{second_film}* sobra um prato na mesa. Você viu os dois sabendo o que ia acontecer. Levou lenço e tudo.",
+  "Você começa *{first_film}* torcendo e lá pela metade já tá escolhendo a música da separação. Isso é prática, né. Com *{second_film}* na lista, é bastante prática.",
+]
+conflict = [
+  "Você separa os lenços na cena em que eles se conhecem.",
+  "Final feliz você até aceita, com uma cara meio assim.",
+]
+
+[pair.romance.disquiet]
+title = "Sonhei Com Seu Casaco"
+taglines = [
+  "Ele nunca viu aquela mulher, mas sabe em que gaveta ela guarda a tesoura.",
+  "O casaco voltou pra casa. Só o casaco.",
+]
+tensions = [
+  "Você me perde um pouco aqui. Começa com {first_trait}, tudo bem, todo mundo já quis alguém, e de repente é *{second_film}* e eu não sei mais se ela existe.",
+  "Vi *{first_film}* na sua lista e entendi. Vi *{second_film}* e mandei mensagem pra um amigo perguntando se ele tinha entendido. Você mostraria os dois num primeiro encontro, e isso me preocupa.",
+]
+conflict = [
+  "Se ela sumir no meio do filme e voltar com outro nome, melhor ainda.",
+  "Você quer saber se eles ficam juntos e também quantos deles existem.",
+]
+
+[pair.youth.irony]
+title = "Suspensão com Louvor"
+taglines = [
+  "O diretor leu o bilhete em voz alta e teve que esperar a turma parar de rir.",
+  "Zero em comportamento e dez em imitação do professor de química.",
+]
+tensions = [
+  "Fundão, certeza. Quem senta na frente não junta {first_trait} com {second_trait}, e não ri onde você deve ter rido em *{second_film}*.",
+  "*{first_film}* leva aquela briga de corredor muito a sério, e você também, até alguém cair da cadeira. Aí vira *{second_film}* e acabou o respeito.",
+]
+conflict = [
+  "Você chora na formatura e faz voz de narrador no discurso do diretor.",
+  "Drama de adolescente, pode pôr. Com uma piada péssima no pior minuto.",
+]
+
+[pair.youth.adrenaline]
+title = "Sem Freio e Sem Carteira"
+taglines = [
+  "O carro é do tio. O tio tá no porta-malas.",
+  "Tinham que voltar até as dez. São onze e tem um helicóptero.",
+]
+tensions = [
+  "Quem deixou você com a chave do carro? Tô vendo {first_trait}, tô vendo {second_trait}, e *{second_film}* ali no meio com o motor ligado.",
+  "Entre *{first_film}* e *{second_film}* ninguém avisou em casa. A sua lista é uma turma fazendo besteira em velocidades diferentes.",
+]
+conflict = [
+  "O plano é péssimo e você já tá no banco de trás.",
+  "Joelho ralado, pra você, conta como efeito especial.",
+]
+
+[pair.youth.other_worlds]
+title = "Recreio em Saturno"
+taglines = [
+  "O sinal tocou e metade da turma ainda tava flutuando.",
+  "Tinha uma luz no mato atrás da escola. Eles foram de bicicleta, lógico.",
+]
+tensions = [
+  "Se tem criança de bicicleta e uma luz estranha no céu, você já sentou. Achei {first_trait}, achei {second_trait}, e só não achei em *{second_film}* o recado da mãe mandando voltar pra jantar.",
+  "*{first_film}* num quarto com pôster na parede, *{second_film}* a uns milhões de quilômetros dali. E é a mesma turma, né, só trocaram o uniforme.",
+]
+conflict = [
+  "Você dividiria o lanche com o ET e ainda pediria pra conhecer a nave.",
+  "Contato com outra civilização, tudo bem, contanto que acabe antes da janta.",
+]
+
+[pair.youth.reality]
+title = "Redação: Minhas Férias"
+taglines = [
+  "Trinta linhas sobre o que ele fez em janeiro. A professora chamou a mãe.",
+  "Ela escreveu tudo do jeito que foi. Deu reunião.",
+]
+tensions = [
+  "Você tem um fraco por gente que tá descobrindo as coisas na marra. Eu vim anotando {first_trait} e {second_trait}, e em *{second_film}* você com certeza brigou com a televisão.",
+  "Uma hora é *{first_film}*, a turma na calçada sem nada pra fazer. Outra hora é *{second_film}* e o mundo lá fora resolveu entrar na sala de aula. Você fica com raiva junto.",
+]
+conflict = [
+  "Você defende os alunos e confere a data no quadro.",
+  "Sua parte preferida da excursão era fazer pergunta difícil pro guia.",
+]
+
+[pair.youth.crime]
+title = "A Gangue do Fundão"
+taglines = [
+  "Roubaram a prova de matemática e erraram na divisão do lucro.",
+  "O álibi era bom, mas foi assinado pela mãe errada.",
+]
+tensions = [
+  "Toda turma tem um que planeja e um que vai contar tudo. Você devia ser quem guardava o dinheiro. Concluí isso vendo {first_trait} junto com {second_trait}, e *{second_film}* eu prefiro nem comentar.",
+  "Em *{first_film}* eles mentem pra mãe. Em *{second_film}* já é pro delegado. Você foi acompanhando a carreira.",
+]
+conflict = [
+  "Você pularia o muro e voltaria pra buscar a mochila.",
+  "“Ninguém vai descobrir”, disse alguém, e você puxou a cadeira pra mais perto.",
+]
+
+[pair.youth.fear]
+title = "Ninguém Sai do Acampamento"
+taglines = [
+  "O lago tá ótimo. O monitor sumiu com o apito.",
+  "Saíram em seis e voltaram em sete.",
+]
+tensions = [
+  "Alguém te contou uma história de terror cedo demais e você pediu outra. O resultado tá aqui, {first_trait} com {second_trait}, e *{second_film}* com cara de ter sido visto escondido.",
+  "*{first_film}* e *{second_film}* podiam ser no mesmo verão, com a mesma turma. Só que num deles é melhor ninguém ir buscar lenha.",
+]
+conflict = [
+  "“Vamos nos separar”, disse o mais bonito, e você já tava rindo.",
+  "Você iria no acampamento. Sabendo de tudo. Com a lanterna sem pilha.",
+]
+
+[pair.youth.melancholy]
+title = "O Verão Acabou Ontem"
+taglines = [
+  "A mala voltou com areia e ninguém quis sacudir.",
+  "Prometeram se escrever toda semana. A primeira semana foi linda.",
+  "A turma inteira na última foto, e um já olhando pro carro.",
+]
+tensions = [
+  "Você sente saudade das férias no primeiro dia das férias. Só pode. Olha {first_trait}, olha {second_trait}, e olha *{second_film}* ali, esperando todo mundo ir embora pra começar.",
+  "Acabou *{first_film}* e você ficou com o controle na mão, pensando numa turma que nem era sua. Depois ainda foi ver *{second_film}*. Ninguém te segura.",
+]
+conflict = [
+  "É a última noite do verão e você já com cara de segunda-feira.",
+  "Tem despedida na rodoviária? Então você aprovou o filme.",
+]
+
+[pair.youth.disquiet]
+title = "O Armário Dava para o Mar"
+taglines = [
+  "Escola nova, e tem água salgada escorrendo do armário 43.",
+  "O sinal tocou e o corredor tinha crescido uns vinte metros.",
+]
+tensions = [
+  "Tava tudo normal, {first_trait}, uniforme, prova na sexta, lanche ruim. Aí eu cheguei em *{second_film}* e o corredor da escola não acabava mais. Com {second_trait} na lista eu devia ter desconfiado.",
+  "Você lembra que ter quinze anos era esquisito e não deixa ninguém contar diferente. *{first_film}* passa no teste, *{second_film}* passa com o teto pingando.",
+]
+conflict = [
+  "Você levaria o sonho estranho pra contar no recreio, e contaria inteiro.",
+  "A turma foi pra festa e você ficou olhando o pôster, que piscou.",
+]
+
+[pair.irony.adrenaline]
+title = "Explosão com Nota de Rodapé"
+taglines = [
+  "Ele pulou do décimo andar. A produção pede desculpas pela física.",
+  "O herói tinha uma arma e uma piada. A arma falhou.",
+]
+tensions = [
+  "O prédio explode e você comenta o cabelo do dublê. Eu sei disso porque vi {first_trait}, vi {second_trait}, e *{second_film}* ninguém vê em silêncio.",
+  "Se a bomba tem visor, você ri. Se ela explode, você aumenta o volume. *{second_film}* você viu desse jeito, e *{first_film}* só piorou a situação.",
+]
+conflict = [
+  "Faltam três segundos pra bomba e você perguntando por que todo fio é colorido.",
+  "Perseguição boa derruba uma barraca de fruta. Duas, melhor.",
+]
+
+[pair.irony.other_worlds]
+title = "O Fim do Mundo Atrasou"
+taglines = [
+  "O asteroide remarcou pra quinta. Quinta é ruim pra todo mundo.",
+  "Eles vieram em paz e preencheram o formulário errado.",
+]
+tensions = [
+  "Você não confia na humanidade nem pra organizar festa de firma, e aí vai ver {second_trait} pra conferir. Com {first_trait} na outra ponta da lista, já sei de que lado você fica quando a nave pousa.",
+  "*{second_film}* queria que você pensasse no destino da espécie. Você pensou. Depois lembrou de *{first_film}* e riu na parte séria.",
+]
+conflict = [
+  "O mundo acaba e você quer saber se amanhã tem expediente.",
+  "Chega o sinal dos alienígenas e você responde “quem é?”.",
+]
+
+[pair.irony.reality]
+title = "Tudo Verdade, Infelizmente"
+taglines = [
+  "O roteirista tentou inventar um absurdo e já tinham feito na terça.",
+  "Aconteceu mesmo. Até o terno.",
+]
+tensions = [
+  "Você lê notícia esperando a piada, e quando ela não vem põe *{first_film}*. Isso explica {first_trait} e {second_trait} dividindo a mesma lista, eu achei que era erro de digitação.",
+  "Vi *{second_film}* e achei que você tava querendo aprender alguma coisa. Vi *{first_film}* e desisti dessa teoria.",
+]
+conflict = [
+  "Você ri da reportagem, fica mal, e depois ri de novo.",
+  "Documentário sério, com um senhor caindo da cadeira ao fundo. Você voltou a cena.",
+]
+
+[pair.irony.crime]
+title = "Quem Ri por Último Enterra"
+taglines = [
+  "O morto era o mais engraçado da família. A lista de suspeitos é longa.",
+  "Cavaram a cova na medida errada e tão discutindo até agora por causa da trena.",
+  "O assalto era às nove. Às nove e dez um deles lembrou do carro.",
+]
+tensions = [
+  "Crime perfeito não te interessa. Você quer ver o sujeito esquecer a carteira no local. Tá tudo aqui, {first_trait} com {second_trait}, e *{second_film}* com você rindo bem na hora do corpo.",
+  "Em *{second_film}* alguém planejou tudo num guardanapo. Em *{first_film}* alguém assoou o nariz no guardanapo. Você é fã dos dois.",
+]
+conflict = [
+  "Tem um corpo no tapete e você querendo saber se o tapete era caro.",
+  "Você confia mais no bandido atrapalhado. Eu também, pra falar a verdade.",
+]
+
+[pair.irony.fear]
+title = "Socorro, Que Engraçado"
+taglines = [
+  "Metade da sala gritou, a outra metade pediu pra voltar a cena.",
+  "O assassino tropeçou no tapete, levantou e ainda chegou na frente.",
+]
+tensions = [
+  "Você grita, olha pro lado e ri do próprio grito. Com {first_trait} e {second_trait} se revezando na lista, ver *{second_film}* com você deve ser ótimo ou insuportável.",
+  "Quem guarda *{first_film}* e *{second_film}* na mesma lista ri em velório. Falei.",
+]
+conflict = [
+  "Ele desceu ao porão de meia. Você reparou na meia.",
+  "O fantasma apareceu atrás dela e você falou “agora vai”.",
+]
+
+[pair.irony.melancholy]
+title = "Piada de Velório"
+taglines = [
+  "O falecido teria rido. A viúva riu, e agora ninguém sabe onde pôr a mão.",
+  "Ele fazia o prédio inteiro rir e jantava em pé, na pia.",
+  "Na hora do discurso o microfone apitou. Foi a melhor parte.",
+]
+tensions = [
+  "Você ri na hora errada. Anotei {first_trait} e {second_trait} como prova, e em *{second_film}* eu também ri, mas olhei pros lados antes.",
+  "*{first_film}* me fez rir e depois eu fiquei com uma coisa aqui na garganta. *{second_film}* foi o contrário. Você pôs os dois na mesma lista e foi jantar.",
+]
+conflict = [
+  "O bolo caiu no meio do velório e você não conseguiu segurar.",
+  "Você conta a história mais triste da família e todo mundo ri. É o jeito que você conta.",
+]
+
+[pair.irony.disquiet]
+title = "A Piada Que Olhou de Volta"
+taglines = [
+  "A plateia inteira riu. Aí acenderam a luz e eram manequins.",
+  "O fim da piada tá atrasado. Faz três dias.",
+]
+tensions = [
+  "Eu ri em *{first_film}*, aí pensei, aí parei de rir. Você junta {first_trait} com {second_trait} de propósito, né?",
+  "Alguém puxa a cadeira em *{first_film}*. Em *{second_film}* não tem chão. Você achou graça nas duas quedas e ficou esperando o barulho da segunda.",
+]
+conflict = [
+  "Você explicou a piada e agora ninguém dorme.",
+  "Um cavalo entrou na cozinha e você só perguntou se ele queria café.",
+]
+
+[pair.adrenaline.other_worlds]
+title = "Cinto de Segurança Lunar"
+taglines = [
+  "Ela parou a nave em fila dupla e o universo inteiro começou a buzinar.",
+  "Nove segundos pra salvar o planeta, e alguém perguntou qual.",
+  "O manual dizia pra não apertar. Tava em outra língua.",
+  "O planeta novo tem duas luas e nenhum lugar pra estacionar.",
+]
+tensions = [
+  "São {first_count} filmes de correria e {second_count} em lugar que nem tem ar. Quando você descansa? *{second_film}* não vale.",
+  "Explicaram como funciona o motor da nave em *{second_film}* e você só queria saber se dava pra bater em alguém com ela. Eu culpo *{first_film}*.",
+  "Tem {first_trait:bare}, tem {second_trait:bare}, e nenhuma dessas pessoas usa cinto. Em *{first_film}* eu segurei no braço do sofá. Você deve ter soltado.",
+  "A nave tá pegando fogo e você quer saber se dá pra ir mais rápido. *{first_film}* e *{second_film}* na mesma semana, calculo, porque depois de juntar {first_trait} com {second_trait} ninguém volta a ver gente tomando chá.",
+]
+conflict = [
+  "Explica a física depois, a nave já saiu.",
+  "O monstro tem seis braços e você quer ver ele dirigindo.",
+  "Primeiro contato com outra espécie, e foi com o para-choque.",
+  "Você escolheria a nave pela buzina.",
+]
+
+[pair.adrenaline.reality]
+title = "Perseguição com Fonte Citada"
+taglines = [
+  "O carro capotou três vezes. O perito só confirma duas.",
+  "Aconteceu numa segunda, às sete da manhã, com todo mundo de crachá.",
+]
+tensions = [
+  "Você segura no braço do sofá e pergunta se foi assim mesmo. Ao mesmo tempo. Com {first_trait} e {second_trait} na lista, imagino *{first_film}* sendo pausado a cada dez minutos pra consulta.",
+  "*{first_film}* tinha dublê. O pessoal de *{second_film}* não teve essa sorte, e eu fiquei pensando nisso uns dez minutos. Imagino que você também, porque foi dormir tarde.",
+]
+conflict = [
+  "Explodiu um caminhão e você quis saber o ano.",
+  "Você viu a batalha inteira em pé e depois foi ler sobre a ponte.",
+]
+
+[pair.adrenaline.crime]
+title = "Fuga pela Porta da Frente"
+taglines = [
+  "Saíram do banco às nove e quinze. O motorista tinha ido comprar pão.",
+  "O cofre abriu fácil. A garagem é que fechava às dez.",
+  "O plano A deu certo e ninguém tinha ensaiado essa parte.",
+]
+tensions = [
+  "Você torce pro assalto dar certo e gosta mais quando dá errado. Mistura {first_trait} com {second_trait}, e em *{second_film}* já devia tá no volante antes deles.",
+  "Eles levam uma hora planejando a saída em *{second_film}*. Em *{first_film}* o pessoal sai pela janela mesmo. Você tem um carinho pela hora em que o plano vira janela.",
+  "Se você entrasse no bando, ia ser quem pergunta se a van tem seguro e dirige mesmo assim. Eu concluí isso lendo {first_trait} e {second_trait}, e *{second_film}* a gente nem precisa discutir.",
+]
+conflict = [
+  "Relógios sincronizados, todo mundo em posição, e você olhando a porta dos fundos.",
+  "Com sirene atrás você dirige até melhor. No sofá, digo.",
+  "O assalto levou quatro minutos. Você quer ver os quatro de novo.",
+]
+
+[pair.adrenaline.fear]
+title = "Corre Que É Sexta-Feira"
+taglines = [
+  "Ela correu e ele foi andando. Chegaram juntos.",
+  "A chave do carro caiu na lama. Claro que caiu.",
+]
+tensions = [
+  "Seu coração não tem um dia de folga. É {first_trait} numa noite, {second_trait} na outra, e em *{second_film}* você gritou “pro outro lado” pra uma pessoa que não te ouve.",
+  "Dá pra sair na mão com o problema em *{first_film}*. Em *{second_film}* é melhor achar uma porta. Nos dois você já tava escolhendo qual móvel empurrar.",
+]
+conflict = [
+  "Você correria, sim, mas voltaria pra pegar o taco de beisebol.",
+  "Ninguém nesses filmes acha a chave certa de primeira. Você já sabe e grita igual.",
+]
+
+[pair.adrenaline.melancholy]
+title = "Nocaute em Câmera Lenta"
+taglines = [
+  "Ele ganhou a luta e ficou no vestiário até o zelador pedir pra sair.",
+  "O cinturão tá em cima da geladeira. Faz tempo que ninguém comenta.",
+]
+tensions = [
+  "Soco, soco, soco, e aí um homem quieto na cozinha. É mais ou menos o que acontece quando {first_trait} e {second_trait} dividem apartamento. *{second_film}* é a parte da cozinha.",
+  "Você viu *{first_film}* pela pancadaria e ficou pensando no cara que perdeu. Eu sei, porque em seguida tem *{second_film}*, e ali ninguém bate em ninguém.",
+]
+conflict = [
+  "O herói venceu e você querendo saber quem foi buscar ele.",
+  "Explosão ao fundo, e você olhando a foto no painel do carro.",
+]
+
+[pair.adrenaline.disquiet]
+title = "Perseguindo o Retrovisor"
+taglines = [
+  "Faz seis horas que ele foge do carro de trás. O carro de trás também é dele.",
+  "A estrada acabou no quilômetro doze. Eles tão no quarenta.",
+]
+tensions = [
+  "Você gosta de correr, mas prefere que não digam pra onde. Achei {first_trait}, achei {second_trait} logo depois, e em *{second_film}* ninguém tinha ideia de onde ficava a saída. Nem o diretor.",
+  "*{first_film}* acaba com sirene. *{second_film}* acaba com você olhando pro teto às três da manhã. Eu contaria os dois como filme de ação.",
+]
+conflict = [
+  "O carro tá a duzentos por hora e a paisagem não muda. Você notou antes do motorista.",
+  "Perseguição em que ninguém lembra quem tava perseguindo. Pode pôr mais uma.",
+]
+
+[pair.other_worlds.reality]
+title = "Ata da Reunião em Marte"
+taglines = [
+  "Pauta única da reunião, quem comeu a última batata.",
+  "O futuro chegou, e o encanamento continua ruim.",
+]
+tensions = [
+  "Você quer saber como vai ser e como foi, e o que tá acontecendo agora que espere. Com {first_trait} e {second_trait} na lista, *{first_film}* vira quase uma reportagem do ano que vem.",
+  "Cheguei em *{second_film}* vindo de *{first_film}*, e o planeta mais esquisito dos dois era o nosso.",
+]
+conflict = [
+  "Descobriram vida em Marte e você quer ver o relatório. Com anexo.",
+  "Nave, sim. E quanto custou o parafuso?",
+]
+
+[pair.other_worlds.crime]
+title = "O Robô Tem Álibi"
+taglines = [
+  "Ele tava carregando na hora do crime. A tomada confirma.",
+  "Chove faz cem anos nesta cidade e o detetive ainda sai sem guarda-chuva.",
+]
+tensions = [
+  "Futuro com chuva e delegacia de luz ruim. É ali que {first_trait} e {second_trait} se encontram pra tomar café, e o pessoal de *{first_film}* já tá sendo interrogado.",
+  "Em *{second_film}* querem saber quem fez. Em *{first_film}* ainda precisam descobrir se quem fez tem umbigo. Você anota tudo.",
+]
+conflict = [
+  "O suspeito tem seis dedos e você achou normal. O que te incomodou foi o álibi.",
+  "Inventaram a máquina perfeita e você já pensou em como roubar com ela.",
+]
+
+[pair.other_worlds.fear]
+title = "Tem Alguém Nesta Nave"
+taglines = [
+  "Cinco tripulantes, seis pratos na mesa.",
+  "A escotilha foi aberta por dentro, e dentro não tinha ninguém.",
+  "O manual cobre incêndio e vazamento. De arranhão na porta não fala nada.",
+]
+tensions = [
+  "Você iria pro espaço. Eu li {first_trait}, li {second_trait}, passei por *{second_film}*, e mesmo com tudo isso na cabeça você iria e ainda ficava com o turno da noite.",
+  "*{first_film}* tem um corredor comprido e *{second_film}* também. Muda a gravidade. Nos dois eu não iria ver o que fez barulho, e você já tava indo.",
+  "São {second_count} filmes em que era melhor ter ficado em casa, e você ainda foi ver *{first_film}* pra conferir se lá fora tá melhor. Não tá.",
+]
+conflict = [
+  "“Deve ser só a ventilação.” Você sabia que não era.",
+  "Chegou um pedido de socorro de uma nave vazia. Você quer responder, né.",
+  "Acharam um ovo no porão da nave. Você ficaria com ele.",
+]
+
+[pair.other_worlds.melancholy]
+title = "Último Áudio da Terra"
+taglines = [
+  "O áudio tem quarenta segundos. Trinta são dele procurando a chave.",
+  "Levou pro espaço um travesseiro e a voz dela falando de mercado.",
+]
+tensions = [
+  "Por que você faz isso? Manda a pessoa pra outra galáxia e fica olhando quem deu tchau da varanda. Foi juntar {first_trait} com {second_trait} e *{first_film}* acabou em silêncio no sofá.",
+  "A nave de *{first_film}* vai longe que dá medo. A família de *{second_film}* não atravessa a sala. Você ficou triste igual.",
+]
+conflict = [
+  "Tanta estrela lá fora e você olhando a foto colada no painel.",
+  "Ele salvou o planeta e perdeu três aniversários da filha. Você contou os aniversários.",
+]
+
+[pair.other_worlds.disquiet]
+title = "A Lua Piscou Primeiro"
+taglines = [
+  "Apontaram o telescópio pra lá, e de lá alguém ajustou o foco.",
+  "Foram até o fim do universo e era a cozinha de casa.",
+]
+tensions = [
+  "Eu entendi a nave, entendi o planeta, e em *{second_film}* parei de entender e fiquei olhando. Você deve gostar bem dessa parte, com {first_trait} e {second_trait} ocupando a lista desse jeito.",
+  "*{first_film}* me explicou as regras. *{second_film}* tirou uma sem avisar qual. Você também foi conferir o relógio do micro-ondas depois? Eu fui.",
+]
+conflict = [
+  "Acharam vida inteligente e ela tava usando a sua voz.",
+  "Voltaram todos da viagem no tempo. Você contou e tem um a mais.",
+]
+
+[pair.reality.crime]
+title = "O Vizinho Deu Entrevista"
+taglines = [
+  "“Era uma pessoa tranquila”, disse ele, segurando a pá.",
+  "Nove anos de investigação. A chave tava embaixo do vaso.",
+]
+tensions = [
+  "Tem caderninho, não tem? Quem junta {first_trait} com {second_trait} tem caderninho. Em *{second_film}* você já desconfiava do cunhado aos vinte minutos.",
+  "*{second_film}* acaba com você sabendo quem foi. *{first_film}* acaba e você ainda passa uma hora lendo o que aconteceu com aquela gente depois. São duas da manhã.",
+]
+conflict = [
+  "Você ouviu o depoimento e pediu pra ver a nota do estacionamento.",
+  "O vizinho acenou de manhã e você anotou o horário.",
+]
+
+[pair.reality.fear]
+title = "Fantasma com CPF"
+taglines = [
+  "Ele paga o condomínio em dia. O problema são as correntes depois das dez.",
+  "A escritura tava em ordem. A antiga dona também, no quarto dos fundos.",
+]
+tensions = [
+  "“Baseado em fatos reais” é a frase que mais te assusta, e você vai atrás dela. Achei {first_trait}, achei {second_trait}, e *{second_film}* você deve ter pesquisado antes de dormir. Péssima ideia.",
+  "Depois de *{second_film}* você checou a janela. Depois de *{first_film}* checou o noticiário. Eu dormiria melhor com o fantasma.",
+]
+conflict = [
+  "Bateram três vezes na parede. Você chamou o encanador e ficou olhando ele trabalhar.",
+  "Se a casa é assombrada, você quer ver a planta.",
+]
+
+[pair.reality.melancholy]
+title = "Álbum de Família Alheia"
+taglines = [
+  "Compraram o álbum numa feira por cinco reais e já choraram três vezes.",
+  "No verso da foto tem um nome e a palavra “desculpa”.",
+  "A carta chegou quarenta anos depois. O endereço ainda era o mesmo.",
+]
+tensions = [
+  "Você se apega a gente que nunca viu na vida. Com sobrenome e tudo. Junta {first_trait} com {second_trait}, termina *{first_film}* e fica com vontade de ligar pra alguém, sem saber quem.",
+  "Fiquei uns minutos em *{first_film}* pensando na família deles. Aí vi que você também tem *{second_film}* e fui fazer um café pra gente.",
+  "Você guarda ingresso velho, não guarda? Eu li {first_trait}, li {second_trait}, parei em *{second_film}* e já tava imaginando a gaveta.",
+]
+conflict = [
+  "Na foto tem oito pessoas e você perguntando quem tirou.",
+  "Você ouviu o depoimento da senhora e lembrou da cozinha da sua avó.",
+  "Acabou o depoimento e a cadeira ficou vazia. Você ficou olhando a cadeira.",
+]
+
+[pair.reality.disquiet]
+title = "O Documentário Me Filmou"
+taglines = [
+  "A equipe chegou na terça. As imagens são de segunda.",
+  "Ela respondeu a pergunta que o entrevistador ainda ia fazer.",
+]
+tensions = [
+  "Começa com fato e termina com você desconfiando da câmera. Toda vez. Eu ia só anotar {first_trait} e {second_trait}, mas *{first_film}* me fez olhar quem tava segurando o microfone.",
+  "*{first_film}* jura que foi assim. *{second_film}* nem jura nada. Você acredita mais no segundo, eu acho, e fui ficando com medo de perguntar por quê.",
+]
+conflict = [
+  "Tem uma pessoa a mais na gravação. Você voltou a fita e agora são duas.",
+  "Era pra ser um documentário sobre abelhas. Ninguém sabe como a sua sala foi parar ali.",
+]
+
+[pair.crime.fear]
+title = "Digitais no Porão"
+taglines = [
+  "O detetive desceu com a lanterna. A lanterna voltou.",
+  "O suspeito tem um álibi ótimo, morreu em 1952.",
+  "Isolaram a casa com fita amarela. Faltou perguntar de que lado ele tava.",
+]
+tensions = [
+  "Você quer saber quem foi, e quer saber com ele ainda dentro da casa. Junta {first_trait} com {second_trait}, e em *{first_film}* eu já tava de olho no armário.",
+  "Em *{first_film}* a pergunta é quem fez. Em *{second_film}* é onde ele tá agora. Você prefere a segunda, de madrugada, com a louça por lavar.",
+  "São {second_count} filmes em que alguém devia ter acendido a luz. E ainda sobrou noite pra *{first_film}*, onde a luz tá acesa e é pior.",
+]
+conflict = [
+  "A polícia mandou esperar lá fora e você foi olhar o porão.",
+  "Tinha uma pista na geladeira. Você abriu, lógico.",
+]
+
+[pair.crime.melancholy]
+title = "O Detetive Chorou no Carro"
+taglines = [
+  "Caso encerrado. Faz vinte minutos que ele tá com o carro ligado.",
+  "Descobriram quem foi e ninguém quis comemorar.",
+  "A arma tava na gaveta, embaixo das cartas que ele não mandou.",
+]
+tensions = [
+  "O caso fecha e o detetive fica ali, com o casaco no colo. É nessa hora que você se ajeita no sofá. Eu li {first_trait} e {second_trait}, passei por *{second_film}*, e queria saber se alguém fez uma sopa pra esse homem.",
+  "Quem atirou em *{first_film}* eu já esqueci. Lembro da cara de quem teve que avisar a mãe. Com *{second_film}* na lista, acho que você também.",
+]
+conflict = [
+  "Prenderam o culpado e você olhando a xícara que ficou na mesa.",
+  "Todo investigador da sua lista precisava ter ido pra casa mais cedo.",
+]
+
+[pair.crime.disquiet]
+title = "O Culpado Sou Eu, Parece"
+taglines = [
+  "Seguiu as pegadas por três dias. Calçam o número dele.",
+  "Todas as pistas dão num quarto que o hotel não tem.",
+  "Confessou, voltou atrás e pediu pra ver a fita de novo.",
+]
+tensions = [
+  "Acabou *{second_film}* e você ainda tá interrogando as pessoas. Eu reconheço o método, {first_trait} primeiro, {second_trait} depois, e no fim ninguém sabe mais de quem era a mala.",
+  "Todo mundo tem álibi em *{first_film}*. Em *{second_film}* eu não tenho certeza nem de que todo mundo existe. Você adorou, né.",
+  "O caso tava quase resolvido e aí o detetive entrou num quarto vermelho. Você se ajeitou no sofá. Com {first_trait} e {second_trait} na lista, *{second_film}* devia ser o filme de relaxar.",
+]
+conflict = [
+  "O detetive montou o quadro de pistas e a foto do meio é dele.",
+  "Explicaram tudo no final e você ficou de cara feia.",
+  "Acharam a arma do crime dentro do sonho de alguém. Você anotou.",
+]
+
+[pair.fear.melancholy]
+title = "O Fantasma Pediu Colo"
+taglines = [
+  "Ele arrasta corrente porque ninguém ofereceu cadeira.",
+  "A casa é assombrada por alguém que só quer saber se vocês jantaram.",
+  "Ela trancou a porta com pena, ele tinha batido tão direitinho.",
+]
+tensions = [
+  "Você ficou com pena do fantasma. De novo. Com {first_trait} e {second_trait} na mesma casa, *{first_film}* dá susto e dá vontade de perguntar se ele comeu.",
+  "Em *{first_film}* alguém volta do além. Em *{second_film}* ninguém volta. Adivinha qual dos dois me deixou pior.",
+]
+conflict = [
+  "Barulho no quarto vazio. Você foi ver com medo e com um cobertor.",
+  "A assombração chorou e você fez chá.",
+]
+
+[pair.fear.disquiet]
+title = "A Porta Sonhou Comigo"
+taglines = [
+  "Ela acordou do pesadelo. O pesadelo ficou deitado.",
+  "O corredor tem doze portas de dia. De noite é melhor não contar.",
+  "Não tinha nada embaixo da cama. A cama é que não tava ali ontem.",
+]
+tensions = [
+  "Susto com música alta você já nem pisca. O seu é o outro, o da sala vazia filmada por tempo demais. Achei {first_trait}, achei {second_trait}, e parei em *{second_film}* porque tava de noite.",
+  "Depois de *{first_film}* eu olhei embaixo da cama. Depois de *{second_film}* eu não quis olhar pra parede. Você dorme bem? É pergunta séria.",
+  "Tem {second_count} filmes aqui em que uma parede se mexe, ou parece que se mexe, e você não avisou ninguém. *{second_film}* eu vi de costas pra parede, por garantia.",
+]
+conflict = [
+  "O monstro apareceu e você ficou olhando o papel de parede, que se mexeu primeiro.",
+  "Explicaram o monstro e você perdeu o interesse. A porta ninguém explicou.",
+  "O espelho piscou antes de você. Você achou educado.",
+]
+
+[pair.melancholy.disquiet]
+title = "Insônia com Vista para o Mar"
+taglines = [
+  "Quatro da manhã, janela aberta, e o mar também sem sono.",
+  "Hotel vazio, quarto pra um. Alguém tá tomando banho.",
+  "Ele dormiu num filme e acordou em outro, com a mesma saudade.",
+]
+tensions = [
+  "Você escolhe filme às quatro da manhã, só pode. Com {first_trait}, com {second_trait}, com *{second_film}* terminando e você ainda na frente da tela apagada.",
+  "*{first_film}* me deixou triste e eu sabia por quê. *{second_film}* me deixou triste e até agora eu não sei. Você guardou os dois, que coisa.",
+]
+conflict = [
+  "Você lembra da cena direitinho, só que ela não tá no filme.",
+  "Os créditos acabaram faz tempo e você ali. Vai dormir.",
+]
+
+[solo.enchantment]
+title = "Era Uma Vez de Novo"
+taglines = [
+  "O livro acabou e o dragão pediu mais um capítulo.",
+  "A fada tirou folga. A abóbora assumiu o volante.",
+]
+tensions = [
+  "Tem purpurina nessa lista inteira e agora tem na minha mão também. Foram {first_count} filmes com algum feitiço no meio, e em *{first_film}* eu já tava respondendo pro bule.",
+  "Se um bicho falasse com você na rua, você responderia. Com educação ainda. A lista é isso do começo ao fim, gente cantando do nada e você achando a coisa mais normal do mundo.",
+  "*{first_film}* e *{second_film}*, e isso porque eu ainda tô no começo. Fora {first_trait}. Você confere o fundo do armário quando viaja? Em hotel também?",
+]
+
+[solo.romance]
+title = "Corrida até o Portão 12"
+taglines = [
+  "O embarque fechou faz dez minutos e ele ainda tá no estacionamento.",
+  "Ele correu o aeroporto inteiro. Era no outro terminal.",
+]
+tensions = [
+  "Beijo, estação de trem, beijo de novo. São {first_count} filmes assim. Cheguei em *{first_film}* e já tava torcendo junto, contra a minha vontade. Você faz isso comigo.",
+  "Você escolhe a música do casal antes de eles se conhecerem. Se ninguém se olha direito nos primeiros vinte minutos, você começa a procurar entre os figurantes.",
+  "Li {first_trait}, li *{first_film}*, li *{second_film}*, aí perdi a conta porque entrou uma cena na chuva. Tem muita chuva aqui.",
+]
+
+[solo.youth]
+title = "Férias Sem Data de Volta"
+taglines = [
+  "Janeiro acabou e ninguém avisou a turma.",
+  "Saíram pra comprar gelo. Isso foi em dezembro.",
+]
+tensions = [
+  "Vi {first_trait} e pensei que era fase. São {first_count} filmes. Fase não dura {first_count} filmes.",
+  "Você ainda sabe o horário do recreio. Não me pergunta como eu descobri, tá escrito na lista, todo mundo tem dezesseis anos e um plano muito ruim.",
+  "Tem bicicleta largada na entrada da sua lista. *{first_film}*, *{second_film}*, e ninguém aí trabalha amanhã.",
+]
+
+[solo.irony]
+title = "Com Todo o Respeito, Não"
+taglines = [
+  "Ele foi chamado pra dizer umas palavras. Disse.",
+  "O discurso ia bem até a parte em que ele começou a falar.",
+]
+tensions = [
+  "Eu queria fazer uma leitura séria da sua lista. Aí chegou *{first_film}*, aí chegou *{second_film}*, e agora eu tô aqui rindo no trabalho.",
+  "Se alguém escorrega numa cena triste, é de você que eu lembro. Você já riu em hora proibida e saiu da sala fingindo tosse.",
+  "São {first_count} filmes fazendo graça do que não devia, com {first_trait} na frente ainda por cima. E você com essa cara de quem não fez nada.",
+]
+
+[solo.adrenaline]
+title = "Freio É Opcional"
+taglines = [
+  "O carro dele para em qualquer lugar. Menos no sinal.",
+  "Prometeu chegar às oito. Chegou pelo telhado.",
+]
+tensions = [
+  "Senta um pouco. São {first_count} filmes de gente correndo e você nem suou. *{first_film}* eu tive que ver em pé.",
+  "Você freia no banco do passageiro e inclina o corpo na curva. No sofá também, sem carro nenhum.",
+  "Juntando {first_trait} com *{first_film}* e *{second_film}*, não sobrou um vidro inteiro nessa lista.",
+]
+
+[solo.other_worlds]
+title = "Endereço: Outra Galáxia"
+taglines = [
+  "Mudou de planeta e esqueceu de avisar o correio.",
+  "A encomenda chega em quatro mil anos, úteis.",
+]
+tensions = [
+  "Cadê a Terra? Procurei em *{first_film}*, procurei em *{second_film}*, e só achei você fazendo a mala.",
+  "Se uma luz estranha parasse em cima da sua casa, você descia de chinelo pra ver. Levava um casaco, no máximo, porque nave costuma ter ar-condicionado forte.",
+  "Com {first_trait} na lista e {first_count} filmes longe daqui, eu imagino você na fila do banco pensando em outra dimensão.",
+]
+
+[solo.reality]
+title = "Nada Foi Inventado"
+taglines = [
+  "Mantiveram os nomes. Mantiveram até a cor do sofá.",
+  "Ele jura que foi assim. A vizinha jura que não.",
+]
+tensions = [
+  "Você termina *{first_film}* e vai direto ler sobre a pessoa. Eu fiz a mesma coisa em *{second_film}*, então não tô em posição de falar nada.",
+  "Filme, com você, acaba umas duas horas depois de acabar, quando você já leu tudo sobre o caso e tá explicando pra alguém que só queria jantar.",
+  "São {first_count} filmes sobre coisa que aconteceu. Uma vez eu falei que era tudo inventado e você me corrigiu. Com {first_trait} então, nem se fala.",
+]
+
+[solo.crime]
+title = "Todo Mundo Tem Álibi"
+taglines = [
+  "Onze pessoas na sala e só uma pediu pra ir ao banheiro.",
+  "O mordomo tava de folga. Procuraram outro.",
+]
+tensions = [
+  "Quem foi? Não fala ainda, eu sei que você sabe. Foram {first_count} filmes de treino, e em *{first_film}* você acertou antes da polícia.",
+  "Você senta de frente pra porta no restaurante. Já viu quem pagou em dinheiro e quem pediu pra trocar de mesa. É muito filme de crime, isso.",
+  "Abri a lista, vi {first_trait}, vi *{first_film}* e *{second_film}*, e escondi a minha carteira por reflexo.",
+]
+
+[solo.fear]
+title = "Eu Disse Pra Não Descer"
+taglines = [
+  "Ele desceu.",
+  "A luz do porão queimou. A lâmpada é nova.",
+]
+tensions = [
+  "Você tá bem? São {first_count} filmes de medo. Eu fui lendo de dia, com a janela aberta, e em *{first_film}* fechei o computador.",
+  "Sua casa deve ter um corredor que você atravessa mais rápido que o resto. E mesmo assim, toda noite, você escolhe mais um desses.",
+  "Com {first_trait}, com *{first_film}* e com *{second_film}* no mesmo lugar, ninguém nessa lista chega vivo no café da manhã. E você já pondo a mesa.",
+]
+
+[solo.melancholy]
+title = "Domingo, Seis da Tarde"
+taglines = [
+  "Amanhã tem aula. Faz trinta anos que não tem, mas a sensação ficou.",
+  "A televisão tá ligada na sala e ninguém tá vendo.",
+]
+tensions = [
+  "Ô. Vem cá. *{first_film}*, depois *{second_film}*, e nenhum deles acaba com alguém rindo. Comeu alguma coisa hoje?",
+  "Você gosta de filme em que a pessoa lava a louça olhando pela janela e a gente sabe exatamente o que aconteceu. Ninguém falou nada. Você já tava com o lenço.",
+  "São {first_count} filmes em que a janta esfria na mesa. Comecei a ler {first_trait} com um café quente e terminei com outro, frio.",
+]
+
+[solo.disquiet]
+title = "A Escada Dava no Teto"
+taglines = [
+  "O elevador parou entre o terceiro e a semana passada.",
+  "Ele perguntou as horas e o relógio perguntou por quê.",
+]
+tensions = [
+  "Não entendi. Voltei, vi *{first_film}* de novo, vi *{second_film}*, continuo sem entender, e agora desconfio que você também não entendeu e achou ótimo.",
+  "Se um filme termina e todo mundo entendeu, você se sente no prejuízo. Bom é sair sem saber se aquela porta abria pra dentro.",
+  "Tem {first_trait:bare}, tem *{first_film}*, e no total tem {first_count} filmes que eu não sei explicar pra minha mãe. Nem ia tentar.",
+]

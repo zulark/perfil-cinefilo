@@ -13,7 +13,7 @@ DETAILS_APPENDIX = "credits,keywords,translations"
 RETRYABLE_STATUSES = frozenset({HTTPStatus.TOO_MANY_REQUESTS, *range(500, 600)})
 MAXIMUM_RETRY_WAIT_SECONDS = 30.0
 
-MoviePayload = dict[str, Any]
+Payload = dict[str, Any]
 
 
 class TmdbAuthenticationError(Exception):
@@ -36,19 +36,22 @@ class TmdbClient:
         self._sleep = sleep
         self.request_count = 0
 
-    async def movie_details(self, movie_id: int) -> MoviePayload | None:
+    async def movie_details(self, movie_id: int) -> Payload | None:
         params = {"append_to_response": DETAILS_APPENDIX, "language": "en-US"}
         return await self._get(f"{API_BASE_URL}/movie/{movie_id}", params)
 
-    async def search_movies(self, query: str, **filters: int) -> list[MoviePayload]:
+    async def person_details(self, person_id: int) -> Payload | None:
+        return await self._get(f"{API_BASE_URL}/person/{person_id}", {"language": "en-US"})
+
+    async def search_movies(self, query: str, **filters: int) -> list[Payload]:
         params = {"query": query, "include_adult": "false"} | {
             name: str(value) for name, value in filters.items()
         }
         payload = await self._get(f"{API_BASE_URL}/search/movie", params)
         results = cast(list[Any], (payload or {}).get("results") or [])
-        return [cast(MoviePayload, result) for result in results if isinstance(result, dict)]
+        return [cast(Payload, result) for result in results if isinstance(result, dict)]
 
-    async def _get(self, url: str, params: dict[str, str]) -> MoviePayload | None:
+    async def _get(self, url: str, params: dict[str, str]) -> Payload | None:
         for attempt in range(1, self._max_attempts + 1):
             await self._rate_limiter.acquire()
             self.request_count += 1
@@ -58,7 +61,7 @@ class TmdbClient:
                 await self._wait_before_retry(attempt, None)
                 continue
             if response.status_code == HTTPStatus.OK:
-                payload: MoviePayload = response.json()
+                payload: Payload = response.json()
                 return payload
             if response.status_code == HTTPStatus.NOT_FOUND:
                 return None

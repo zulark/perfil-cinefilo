@@ -39,7 +39,7 @@ def test_config_lists_the_nine_axes_with_their_minimums():
         data = tomllib.load(config_file)
     data["axes"] = {"era": {"metric": "median_release_year", "minimum": 4}}
     data["detectors"]["director_grudge"]["minimum_films"] = 6
-    parsed = parse_analysis_config(data)
+    parsed = parse_analysis_config(data, {})
     assert parsed.axes[0].minimum == 4
     assert parsed.detectors["director_grudge"].value("minimum_films") == 6
 

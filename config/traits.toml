@@ -1,0 +1,792 @@
+# Traços de gosto: cada um pertence a um temperamento e é reconhecido por keywords e gêneros do TMDB.
+# Um filme tem o traço se tiver uma das keywords (nome exato, em minúsculas) ou se tiver todos os
+# gêneros de "genres". "exclude_keywords" tira falsos positivos dos dois caminhos.
+#
+# Condições extras, todas opcionais:
+#   keyword_genres: a keyword só vale se o filme tiver um destes gêneros ("dragão" só conta em fantasia)
+#   exclude_genres: o caminho dos gêneros não vale se o filme também tiver um destes
+#   languages: o caminho dos gêneros só vale para estes idiomas originais (anime = animação em japonês)
+#   before_year: o caminho dos gêneros só vale para filmes lançados antes deste ano
+#   weight: peso do traço na conta do temperamento; sem ele, 1
+#
+# Ficam de fora os adjetivos de clima que o TMDB passou a aplicar em massa ("absurd", "nostalgic",
+# "philosophical", "melancholy"…): eles marcam qualquer filme popular e não dizem do que o filme trata.
+
+[fairy_tales]
+temperament = "enchantment"
+keywords = [
+    "fairy tale", "based on fairy tale", "fairytale", "modern fairy tale", "dark fairy tale",
+    "fractured fairy tale", "fairy", "fairy godmother", "tooth fairy", "enchanted forest", "folktale",
+    "folk tale", "storybook", "beautiful princess", "cursed princess", "evil stepmother", "sleeping beauty",
+    "cinderella",
+]
+
+[magic]
+temperament = "enchantment"
+keywords = [
+    "magic", "wizard", "sorcerer", "sorcery", "sorceress", "magic land", "magic world", "magical object",
+    "magic spell", "casting spells", "spellcasting", "magic lamp", "magic mirror", "magic book",
+    "magic potion", "magic ring", "magical creature", "magical girl", "sorcerer's apprentice",
+    "school of witchcraft",
+]
+exclude_keywords = ["black magic", "superhero", "space opera"]
+
+[musicals]
+temperament = "enchantment"
+keywords = [
+    "musical", "jukebox musical", "musical comedy", "broadway musical", "rock musical", "dance musical",
+    "stage musical", "musical proshot", "horror musical", "tap dancing", "song and dance", "musical journey",
+]
+
+[hand_drawn_animation]
+temperament = "enchantment"
+keywords = ["hand drawn animation", "2d animation", "european animation"]
+exclude_keywords = [
+    "3d animation", "computer animation", "stop motion", "claymation", "puppet", "puppetry", "anime",
+]
+genres = [16]
+languages = ["en", "fr", "cs", "ru", "pt", "es", "it", "de", "hu", "pl"]
+before_year = 1998
+
+[anime]
+temperament = "enchantment"
+keywords = ["anime", "shounen", "shoujo", "seinen", "original video animation (ova)", "edited from ova"]
+exclude_keywords = ["live action and animation"]
+genres = [16]
+languages = ["ja"]
+
+[stop_motion]
+temperament = "enchantment"
+keywords = ["stop motion", "claymation", "puppet animation", "puppetry", "anthropomorphic puppets"]
+
+[talking_animals]
+temperament = "enchantment"
+keywords = [
+    "talking animal", "talking dog", "talking cat", "talking pig", "talking fish", "talking to animals",
+    "anthropomorphism", "anthropomorphic animal", "anthropomorphic", "animal protagonist", "cartoon animal",
+    "cartoon dog", "cartoon mouse", "cartoon cat", "cartoon donkey", "cartoon bear",
+]
+exclude_keywords = [
+    "toy comes to life", "based on toy", "inanimate objects come to life", "car race", "superhero",
+]
+
+[christmas]
+temperament = "enchantment"
+keywords = [
+    "christmas", "santa claus", "christmas eve", "christmas party", "christmas tree", "christmas spirit",
+    "saving christmas", "christmas romance", "christmas horror", "christmastime", "xmas",
+]
+exclude_keywords = ["wizard"]
+
+[witches]
+temperament = "enchantment"
+keywords = [
+    "witch", "witchcraft", "witch hunt", "witch burning", "witch trial", "coven (akelarre)", "evil witch",
+    "teen witch", "salem witch trials", "witches", "wicca",
+]
+exclude_keywords = ["wizard", "school of witchcraft", "superhero", "sword and sorcery", "pirate", "puppeteer"]
+
+[love_stories]
+temperament = "romance"
+keywords = [
+    "love", "falling in love", "love at first sight", "love story", "romance", "romantic drama", "true love",
+    "soulmates", "tragic love", "tragic romance", "love of one's life", "lost love", "love letter",
+    "young love", "whirlwind romance", "summer romance", "unexpected romance",
+]
+keyword_genres = [10749]
+
+[romcoms]
+temperament = "romance"
+keywords = ["romcom", "screwball comedy", "comedy of remarriage", "holiday romance"]
+exclude_keywords = ["superhero", "adult animation"]
+genres = [35, 10749]
+exclude_genres = [18, 28, 12, 878, 27, 53, 80, 16, 14]
+
+[forbidden_love]
+temperament = "romance"
+keywords = [
+    "forbidden love", "secret love", "star crossed lovers", "impossible love", "love affair",
+    "extramarital affair", "illicit affair", "unrequited love", "in love with enemy", "secret lover",
+    "interracial romance", "one-sided love", "forbidden relationship",
+]
+keyword_genres = [10749, 18]
+
+[love_triangles]
+temperament = "romance"
+keywords = [
+    "love triangle", "romantic triangle", "friends love same woman", "romantic rivalry", "romantic rival",
+    "threesome", "polyamory", "polyamorous",
+]
+
+[period_romance]
+temperament = "romance"
+keywords = [
+    "period drama", "period romance", "costume drama", "19th century", "18th century", "17th century",
+    "1900s", "1910s", "1920s", "1930s", "1940s", "victorian england", "victorian era",
+    "georgian or regency era", "edwardian england", "jane austen", "gothic romance", "arranged marriage",
+    "aristocracy",
+]
+keyword_genres = [10749]
+
+[queer_cinema]
+temperament = "romance"
+keywords = [
+    "lgbt", "gay theme", "male homosexuality", "female homosexuality", "homosexuality", "lesbian",
+    "lesbian relationship", "lesbian love", "lesbian couple", "lgbt teen", "coming out", "in the closet",
+    "closeted homosexual", "boys' love (bl)", "girls' love (gl)", "bisexuality", "drag queen", "transgender",
+    "trans woman", "trans man", "queer", "gay relationship", "gay romance", "gay pride", "gay rights",
+    "black lgbt", "gay teenager", "gay artist",
+]
+
+[weddings]
+temperament = "romance"
+keywords = [
+    "wedding", "bride", "imminent wedding", "wedding ceremony", "wedding reception", "wedding party",
+    "wedding planner", "wedding dress", "wedding vows", "destination wedding", "bridesmaid", "bride-to-be",
+    "bride and groom", "marriage proposal", "broken engagement", "engagement party", "best friend's wedding",
+    "vegas wedding", "daughter's wedding", "wedding rehearsal", "honeymoon",
+]
+keyword_genres = [10749, 35, 18]
+exclude_keywords = ["superhero", "space opera"]
+
+[coming_of_age]
+temperament = "youth"
+keywords = [
+    "coming of age", "late coming of age", "adolescence", "growing up", "becoming an adult", "puberty",
+    "loss of innocence", "teen angst", "teenage angst", "first love", "first time", "teenage love",
+    "teenage romance", "teenage crush", "teen drama", "sexual awakening", "loss of virginity",
+]
+
+[high_school]
+temperament = "youth"
+keywords = [
+    "high school", "high school student", "japanese high school", "high school teacher",
+    "high school friends", "high school graduation", "high school romance", "high school sports",
+    "high school reunion", "prom", "prom queen", "cheerleader", "teen movie", "teen comedy", "school life",
+    "high school classmates", "high school crush", "high school rivalry", "school dance",
+]
+
+[friendship]
+temperament = "youth"
+keywords = [
+    "friendship", "female friendship", "male friendship", "best friend", "best friends", "childhood friends",
+    "group of friends", "unlikely friendship", "teenage friendship", "enduring friendship",
+    "lifelong friendship", "reunited friends", "old friends", "buddy comedy", "buddy movie", "bromance",
+    "male female friendship",
+]
+
+[summer]
+temperament = "youth"
+keywords = [
+    "summer", "summer vacation", "summer camp", "summer job", "summer romance", "summertime",
+    "summer holiday", "summer holidays", "midsummer", "summer night", "summer residence", "summer cottage",
+    "beach house", "family vacation", "beach party",
+]
+
+[road_trips]
+temperament = "youth"
+keywords = [
+    "road trip", "roadtrip", "road movie", "on the road", "hitchhiker", "hitchhiking", "car journey",
+    "route 66", "cross country trip",
+]
+
+[rock_and_roll]
+temperament = "youth"
+keywords = [
+    "rock 'n' roll", "punk rock", "rock band", "rock music", "rock star", "rock concert", "rock singer",
+    "hard rock", "heavy metal", "punk band", "hardcore punk", "alternative rock", "indie rock",
+    "progressive rock", "grunge", "guitar player", "groupie", "rockumentary", "girl band", "psychedelic rock",
+    "riot grrrl",
+]
+
+[rebellion]
+temperament = "youth"
+keywords = [
+    "juvenile delinquent", "juvenile delinquency", "delinquent", "rebellious youth", "teenage rebellion",
+    "teen rebel", "rebellious daughter", "troubled teen", "troubled youth", "aimless youth", "lost youth",
+    "youth gang", "youth culture", "counterculture", "hippie", "hippies", "beat generation", "biker",
+    "biker gang", "motorcycle gang", "student protest", "anarchist", "anarchism", "anarchy", "runaway teen",
+    "reform school", "sexual revolution",
+]
+exclude_keywords = ["space opera", "superhero"]
+
+[dark_comedy]
+temperament = "irony"
+keywords = ["dark comedy", "black humor", "black comedy", "caper comedy", "crime comedy"]
+keyword_genres = [35, 80, 18, 53]
+
+[satire]
+temperament = "irony"
+keywords = [
+    "satire", "social satire", "political satire", "religious satire", "media satire", "war satire",
+    "dark satire", "media manipulation",
+]
+
+[absurdism]
+temperament = "irony"
+keywords = [
+    "absurdism", "absurdist", "absurdist humor", "anarchic comedy", "deadpan", "deadpan comedy", "kafkaesque",
+    "surreal comedy", "nonsense cinema", "franz kafka", "social absurdity",
+]
+
+[parody]
+temperament = "irony"
+keywords = [
+    "parody", "spoof", "horror spoof", "horror parody", "james bond spoof", "slasher spoof", "military spoof",
+    "superhero spoof", "superhero parody", "news spoof", "western spoof", "spy spoof", "spoof film",
+    "self parody",
+]
+
+[mockumentary]
+temperament = "irony"
+keywords = ["mockumentary", "faux documentary", "fake documentary", "comedy mockumentary", "docu-comedy"]
+exclude_keywords = ["found footage"]
+
+[slapstick]
+temperament = "irony"
+keywords = [
+    "slapstick comedy", "slapstick humor", "physical comedy", "farce", "crude humor", "silent comedy", "gag",
+    "screwball", "vaudeville", "clowning",
+]
+keyword_genres = [35]
+
+[martial_arts]
+temperament = "adrenaline"
+keywords = [
+    "martial arts", "kung fu", "wuxia", "karate", "swordplay", "hand to hand combat", "ninja",
+    "ninja fighter", "martial arts tournament", "martial arts master", "martial artist",
+    "martial arts training", "kung fu master", "female martial artist", "underground fighting",
+    "mixed martial arts (mma)", "shaolin", "shaolin kung fu", "shaolin monk", "kickboxing", "judo",
+    "thai boxing", "drunken boxing", "taekwondo", "muay thai",
+]
+keyword_genres = [28, 12, 10751, 35]
+
+[superheroes]
+temperament = "adrenaline"
+keywords = [
+    "superhero", "superhero team", "masked superhero", "teen superhero", "superhero teamup", "super villain",
+    "supervillain", "aging superhero", "female superhero", "marvel cinematic universe (mcu)",
+    "dc extended universe (dceu)", "dc animated movie universe (dcamu)", "dc animated universe (dcau)",
+    "dc universe (dcu)", "masked vigilante",
+]
+
+[spies]
+temperament = "adrenaline"
+keywords = [
+    "spy", "spies", "secret agent", "espionage", "undercover agent", "double agent", "spy thriller",
+    "british spy", "female spy", "american spy", "russian spy", "nazi spy", "soviet spy", "spy ring",
+    "spycraft", "spy hero", "james bond", "mi6", "kgb", "cia agent", "ex-cia agent",
+    "secret intelligence service", "intelligence officer", "international espionage", "teen spy",
+]
+exclude_keywords = ["superhero"]
+
+[car_chases]
+temperament = "adrenaline"
+keywords = [
+    "car race", "car chase", "street race", "street racing", "street racers", "race car", "race car driver",
+    "racing", "car racing", "drag racing", "getaway driver", "getaway car", "high-speed chase", "road rage",
+    "stock car racing", "stunt driver", "motorsport", "racing driver",
+]
+exclude_keywords = ["horse racing", "superhero"]
+
+[war]
+temperament = "adrenaline"
+keywords = [
+    "world war ii", "world war i", "vietnam war", "iraq war", "korean war (1950-53)", "american civil war",
+    "napoleonic wars", "pacific war", "algerian war (1954-62)", "war hero", "prisoner of war",
+    "normandy, france", "anti war",
+]
+keyword_genres = [10752, 36]
+exclude_keywords = ["superhero"]
+genres = [10752]
+
+[sports]
+temperament = "adrenaline"
+keywords = [
+    "sports", "sport", "football (soccer)", "boxing", "boxer", "basketball", "american football", "baseball",
+    "baseball player", "olympic games", "olympic athlete", "surfing", "surfer", "tennis player",
+    "ice skating", "figure skating", "ice hockey", "swimmer", "extreme sports", "sport competition",
+    "boxing trainer", "boxing champion", "bodybuilding", "sports documentary", "motorsport",
+    "american football coach", "marathon", "rock climbing", "cycling", "tennis pro", "golf tournament",
+]
+exclude_keywords = ["superhero"]
+
+[disasters]
+temperament = "adrenaline"
+keywords = [
+    "disaster", "disaster movie", "natural disaster", "tsunami", "avalanche", "sinking ship",
+    "airplane crash", "plane crash", "environmental disaster", "human made disaster", "storm chaser",
+    "end of the world", "crash landing",
+]
+exclude_keywords = ["superhero", "zombie", "space opera", "sword and sorcery", "slasher", "romcom"]
+
+[samurai]
+temperament = "adrenaline"
+keywords = [
+    "samurai", "ronin", "chanbara", "jidaigeki", "feudal japan", "zatoichi", "shogun", "bushido", "shogunate",
+    "code of the samurai", "sengoku period",
+]
+
+[westerns]
+temperament = "adrenaline"
+keywords = [
+    "spaghetti western", "neo-western", "wild west", "gunslinger", "old west", "western",
+    "revisionist western", "modern-day western", "western noir", "horror western", "asian western",
+    "outlaw gang", "frontier town", "small western town",
+]
+genres = [37]
+
+[space]
+temperament = "other_worlds"
+keywords = [
+    "space", "outer space", "space travel", "spaceship", "astronaut", "space opera", "space station",
+    "space mission", "space adventure", "space battle", "space colony", "space exploration", "space shuttle",
+    "space war", "nasa", "alien planet", "planet mars", "moon landing", "moon base", "galaxy", "deep space",
+    "trapped in space", "star wars collection", "cosmos", "space marine", "space race",
+]
+exclude_keywords = ["superhero"]
+
+[time_travel]
+temperament = "other_worlds"
+keywords = [
+    "time travel", "time machine", "time loop", "time paradox", "time warp", "alternate timeline",
+    "back in time", "changing the past or future", "change the past", "parallel universe",
+    "alternate universe", "multiverse", "temporal agent",
+]
+exclude_keywords = ["superhero"]
+
+[dystopia]
+temperament = "other_worlds"
+keywords = [
+    "dystopia", "dystopian sci-fi", "dystopian nightmare", "dark future", "totalitarian regime",
+    "totalitarianism", "surveillance state", "authoritarian regime", "future noir", "youth dystopia",
+    "oppressive system", "mass surveillance",
+]
+exclude_keywords = ["space opera"]
+
+[artificial_intelligence]
+temperament = "other_worlds"
+keywords = [
+    "artificial intelligence (a.i.)", "robot", "android", "cyborg", "killer robot", "humanoid robot",
+    "man vs machine", "super computer", "human android relationship", "robot companion", "sentient robot",
+    "female cyborg", "robot cop", "android horror", "hologram", "computer simulation", "ai rebellion",
+    "robotics", "talking robot",
+]
+exclude_keywords = ["giant robot", "superhero", "space opera"]
+
+[aliens]
+temperament = "other_worlds"
+keywords = [
+    "alien", "aliens", "alien invasion", "alien life-form", "alien abduction", "alien contact",
+    "alien spaceship", "alien monster", "alien infection", "alien race", "alien technology", "alien creature",
+    "alien attack", "alien friendship", "alien encounter", "alien language", "alien parasites",
+    "human vs alien", "extraterrestrial", "extraterrestrial technology", "extraterrestrial life form", "ufo",
+    "flying saucer", "first contact", "martian", "ufo sighting",
+]
+exclude_keywords = ["superhero"]
+
+[post_apocalypse]
+temperament = "other_worlds"
+keywords = [
+    "post-apocalyptic future", "post-apocalyptic", "apocalypse", "zombie apocalypse", "wasteland",
+    "desert wasteland", "nuclear war", "nuclear holocaust", "post nuclear", "human extinction",
+    "sole survivor", "last man on earth", "robot apocalypse", "nuclear winter",
+]
+exclude_keywords = ["superhero"]
+
+[cyberpunk]
+temperament = "other_worlds"
+keywords = [
+    "cyberpunk", "tech noir", "virtual reality", "hacker", "computer hacker", "cyberspace",
+    "simulated reality ", "transhumanism", "megacorporation", "simulation",
+]
+keyword_genres = [878]
+exclude_keywords = ["superhero"]
+
+[epic_fantasy]
+temperament = "other_worlds"
+keywords = [
+    "sword and sorcery", "high fantasy", "epic fantasy", "dragon", "elves", "dwarf", "hobbit",
+    "mythical creature", "chosen one", "epic battle", "greek mythology", "norse mythology", "fictional war",
+    "epic adventure", "dungeons and dragons",
+]
+keyword_genres = [14]
+exclude_keywords = ["superhero"]
+
+[giant_monsters]
+temperament = "other_worlds"
+keywords = [
+    "giant monster", "kaiju", "godzilla", "king kong", "dinosaur", "prehistoric creature", "sea monster",
+    "giant insect", "giant animal", "giant ape", "giant creature", "giant lizard", "giant crab",
+    "giant octopus", "monster movie", "monster island", "mothra", "monsterverse", "water monster",
+]
+keyword_genres = [878, 27, 28]
+exclude_keywords = ["superhero", "sword and sorcery", "wizard"]
+
+[documentaries]
+temperament = "reality"
+keywords = [
+    "documentary", "social documentary", "nature documentary", "observational documentary",
+    "political documentary", "poetic documentary", "essay film", "direct cinema",
+]
+exclude_keywords = [
+    "mockumentary", "faux documentary", "fake documentary", "pseudo-documentary", "concert film",
+    "stand-up comedy", "behind the scenes", "making of", "stunt", "prank", "stuntman",
+]
+genres = [99]
+
+[true_stories]
+temperament = "reality"
+keywords = [
+    "based on true story", "based on real person", "inspired by real events", "docudrama", "true crime",
+    "based on memoir or autobiography", "docufiction", "investigative journalism",
+]
+exclude_keywords = ["found footage", "possession", "supernatural horror"]
+
+[biographies]
+temperament = "reality"
+keywords = [
+    "biography", "biopic", "biographical", "biographical drama", "biographical documentary", "autobiography",
+    "autobiographical", "life and career", "historical figure", "musical biopic", "biographical comedy",
+    "documentary portrait",
+]
+
+[politics]
+temperament = "reality"
+keywords = [
+    "politics", "political corruption", "political thriller", "political activism", "usa politics",
+    "election campaign", "fascism", "dictatorship", "military dictatorship",
+    "brazilian military dictatorship", "brazilian politics", "coup d'etat", "political assassination",
+    "political repression", "labor union", "socialism", "revolutionary", "activism", "activist",
+    "political documentary", "government corruption", "corrupt politician", "political campaign",
+    "cuban revolution", "russian revolution (1917)", "watergate scandal",
+]
+exclude_keywords = ["superhero", "alien invasion", "space opera"]
+
+[social_injustice]
+temperament = "reality"
+keywords = [
+    "racism", "racist", "poverty", "class differences", "class society", "social class", "social issues",
+    "social injustice", "injustice", "racial segregation", "racial discrimination", "discrimination",
+    "homophobia", "xenophobia", "sexism", "misogyny", "slavery", "apartheid", "colonialism", "colonisation",
+    "civil rights", "human rights", "working class", "homelessness", "slum", "favela", "refugee",
+    "refugee camp", "illegal immigration", "undocumented immigrant", "genocide", "social realism",
+    "socially deprived family", "indigenous peoples", "social prejudice",
+]
+exclude_keywords = ["superhero", "space opera"]
+
+[concert_films]
+temperament = "reality"
+keywords = [
+    "concert film", "live concert", "music concert", "concert footage", "music documentary",
+    "benefit concert", "farewell concert", "live performance",
+]
+keyword_genres = [10402]
+genres = [99, 10402]
+
+[gangsters]
+temperament = "crime"
+keywords = [
+    "gangster", "organized crime", "mafia", "yakuza", "mobster", "mafia boss", "mob boss", "crime boss",
+    "crime family", "criminal underworld", "gang war", "drug lord", "drug cartel", "drug trafficking",
+    "sicilian mafia", "bratva (russian mafia)", "chinese mafia", "triad", "chinese triad", "irish mob",
+    "mob hit", "mob", "female yakuza", "heroic bloodshed", "mafia war",
+]
+exclude_keywords = ["superhero"]
+
+[serial_killers]
+temperament = "crime"
+keywords = [
+    "serial killer", "series of murders", "female serial killer", "copycat killer", "jack the ripper",
+    "zodiac killer", "spree killer", "sadistic psychopath",
+]
+exclude_keywords = ["supernatural horror", "superhero", "slasher"]
+
+[whodunits]
+temperament = "crime"
+keywords = [
+    "whodunit", "whodunnit", "murder mystery", "murder investigation", "private detective",
+    "private investigator", "private eye", "amateur detective", "sherlock holmes", "locked room mystery",
+    "locked room", "criminal investigation", "murder suspect", "unsolved mystery", "giallo",
+    "homicide investigation", "detective inspector", "detective story",
+]
+keyword_genres = [9648]
+
+[heists]
+temperament = "crime"
+keywords = [
+    "heist", "bank robbery", "bank heist", "bank robber", "jewelry heist", "diamond heist", "art heist",
+    "heist gone wrong", "botched robbery", "armored car robbery", "train robbery", "master thief",
+    "art thief", "safecracker", "jewel thief", "professional thief", "cat burglar", "gentleman thief",
+    "robbery crew", "money heist", "gold heist", "casino heist",
+]
+keyword_genres = [80, 53, 35, 28]
+exclude_keywords = ["superhero"]
+
+[neo_noir]
+temperament = "crime"
+keywords = [
+    "neo-noir", "hitman", "contract killer", "japanese noir", "nordic noir", "british noir", "western noir",
+    "future noir", "erotic thriller", "femme fatale", "double cross", "noir thriller", "action noir",
+]
+exclude_keywords = ["film noir", "superhero"]
+
+[film_noir]
+temperament = "crime"
+keywords = ["film noir", "french noir", "hardboiled detective"]
+exclude_keywords = ["neo-noir"]
+
+[revenge]
+temperament = "crime"
+keywords = [
+    "revenge", "vengeance", "vigilante", "vigilante justice", "vigilantism", "revenge killing",
+    "revenge thriller", "rape and revenge", "rape revenge", "retribution", "revenge motive",
+    "revenge mission", "revenge plot", "vendetta", "personal vendetta", "payback",
+]
+exclude_keywords = ["superhero", "slasher", "vengeful ghost"]
+
+[prison]
+temperament = "crime"
+keywords = [
+    "prison", "prison escape", "women's prison", "prison break", "prison guard", "prison warden",
+    "prison riot", "prison sentence", "prison brutality", "prison drama", "death row", "inmate",
+    "wrongful imprisonment", "alcatraz prison", "island prison", "release from prison",
+    "maximum security prison", "women in prison", "penitentiary", "incarceration",
+]
+keyword_genres = [18, 53, 80, 28]
+exclude_keywords = ["superhero"]
+
+[courtrooms]
+temperament = "crime"
+keywords = [
+    "courtroom", "courtroom drama", "court case", "trial", "defense lawyer", "defense attorney",
+    "district attorney", "legal thriller", "legal drama", "murder trial", "jury trial", "wrongful conviction",
+    "falsely accused", "supreme court", "criminal trial", "courthouse", "court martial",
+    "miscarriage of justice",
+]
+keyword_genres = [18, 80, 53, 36, 99]
+exclude_keywords = ["superhero"]
+
+[slashers]
+temperament = "fear"
+keywords = [
+    "slasher", "proto-slasher", "slasher horror", "masked killer", "psycho killer", "axe murder", "chainsaw",
+    "killer clown", "killer doll", "giallo", "american giallo", "teen slasher", "megaslasher",
+    "revenge slasher", "teenage killer", "final girl", "killer santa claus",
+]
+keyword_genres = [27]
+
+[gore]
+temperament = "fear"
+keywords = [
+    "gore", "splatter horror", "blood and gore", "splatter", "extreme violence", "brutal violence",
+    "torture porn", "dismemberment", "decapitation", "video nasty", "body mutilation", "mutilation", "snuff",
+    "snuff film", "cannibal", "cannibalism", "sadistic horror", "new french extremism", "torture chamber",
+    "bloodbath", "bloody", "extreme cinema", "vomit gore trilogy",
+]
+keyword_genres = [27]
+
+[supernatural_horror]
+temperament = "fear"
+keywords = [
+    "supernatural horror", "demonic possession", "possession", "exorcism", "exorcist", "demon", "evil spirit",
+    "vengeful ghost", "ghost", "curse", "poltergeist", "satanic ritual", "satanic cult", "satanism", "devil",
+    "devil's son", "pact with the devil", "devil worship", "possessed doll", "cursed object",
+    "paranormal activity", "paranormal phenomena", "paranormal investigation", "ghost child", "occult",
+    "haunting", "j-horror", "religious horror", "demonic", "demonic spirit", "supernatural",
+]
+keyword_genres = [27]
+
+[haunted_houses]
+temperament = "fear"
+keywords = [
+    "haunted house", "haunted hotel", "haunted mansion", "haunted castle", "haunted apartment",
+    "haunted hospital", "old dark house", "creepy house", "old mansion", "poltergeist", "haunted",
+    "haunted manor",
+]
+keyword_genres = [27, 9648, 53, 14]
+
+[zombies]
+temperament = "fear"
+keywords = [
+    "zombie", "zombie apocalypse", "zombie horror", "zombie comedy", "living dead", "undead", "infected",
+    "zombie animals", "zombie survival", "zombie outbreak", "undead army",
+]
+keyword_genres = [27, 28, 53]
+
+[vampires]
+temperament = "fear"
+keywords = [
+    "vampire", "dracula", "nosferatu", "vampire hunter (slayer)", "vampire hunter",
+    "vampiress (female vampire)", "vampirism", "child vampire", "vampire human love", "reluctant vampire",
+    "human vampire relationship",
+]
+
+[found_footage]
+temperament = "fear"
+keywords = ["found footage", "screenlife"]
+keyword_genres = [27, 53]
+
+[psychological_horror]
+temperament = "fear"
+keywords = [
+    "psychological horror", "descent into madness", "psychological thriller", "arthouse horror", "psychosis",
+    "insanity", "psychotic", "existential horror", "surreal horror", "asylum", "insane asylum",
+]
+keyword_genres = [27]
+
+[body_horror]
+temperament = "fear"
+keywords = [
+    "body horror", "parasite", "mutation", "metamorphosis", "human experiment", "medical experiment",
+    "alien infection", "body modification", "physical deformity", "parasite underneath skin",
+    "body snatchers", "alien parasites", "self-cannibalism", "deformity",
+]
+keyword_genres = [27]
+
+[folk_horror]
+temperament = "fear"
+keywords = [
+    "folk horror", "paganism", "pagan", "human sacrifice", "ritual sacrifice", "religious cult", "witchcraft",
+    "based on myths, legends or folklore", "folklore", "isolated community", "superstition", "irish folklore",
+    "norwegian folklore", "japanese folklore",
+]
+keyword_genres = [27]
+
+[survival_horror]
+temperament = "fear"
+keywords = [
+    "survival horror", "home invasion", "animal horror", "animal attack", "shark attack", "killer shark",
+    "great white shark", "crocodile attack", "trapped in a house", "trapped in building", "backwoods",
+    "hunted", "creature feature", "struggle for survival", "cabin in the woods", "trapped underground",
+    "fight for survival", "nature run amok",
+]
+keyword_genres = [27]
+
+[grief]
+temperament = "melancholy"
+keywords = [
+    "grief", "mourning", "bereavement", "grieving widower", "loss of child", "loss of mother", "loss of son",
+    "loss of wife", "loss of a friend", "death of a child", "death of son", "death of daughter",
+    "death of husband", "death of wife", "death of brother", "death of sister", "death of best friend",
+    "death of lover", "terminal illness", "terminal cancer", "dying mother",
+]
+keyword_genres = [18]
+exclude_keywords = ["superhero", "gangster"]
+
+[loneliness]
+temperament = "melancholy"
+keywords = [
+    "loneliness", "solitude", "loner", "social isolation", "lonely woman", "lonely man", "lonely",
+    "alienation", "outsider", "social outcast", "misfit", "recluse", "queer loneliness", "urban loneliness",
+    "depression", "existential emptiness", "isolation",
+]
+keyword_genres = [18, 10749]
+
+[family_wounds]
+temperament = "melancholy"
+keywords = [
+    "dysfunctional family", "family conflict", "family drama", "family secrets", "childhood trauma",
+    "traumatic childhood", "difficult childhood", "abusive father", "alcoholic father", "abusive mother",
+    "estranged father", "father son conflict", "troubled childhood", "child abuse", "difficult parents",
+    "divorced parents", "family tragedy", "estranged family member",
+]
+keyword_genres = [18]
+
+[nostalgia]
+temperament = "melancholy"
+keywords = [
+    "nostalgia", "memories", "childhood memory", "childhood", "reminiscing", "journey in the past",
+    "return to hometown", "past love", "retrospective", "childhood sweetheart", "childhood home",
+    "painful memories", "passage of time", "semi autobiographical", "aging",
+]
+keyword_genres = [18]
+
+[marriages_in_crisis]
+temperament = "melancholy"
+keywords = [
+    "marriage crisis", "dysfunctional marriage", "unhappy marriage", "failing marriage", "marriage problems",
+    "troubled marriage", "loveless marriage", "sexless marriage", "failed marriage", "abusive marriage",
+    "marital separation", "divorce", "divorced couple", "infidelity", "adultery", "adulterous wife",
+    "unfaithful wife", "cheating husband", "husband wife estrangement", "estranged couple", "open marriage",
+    "marital infidelity", "deceived husband", "deceived wife",
+]
+keyword_genres = [18]
+
+[small_towns]
+temperament = "melancholy"
+keywords = [
+    "small town", "small village", "village life", "rural life", "rural area", "countryside", "rural setting",
+    "provincial life", "province", "return to hometown", "hometown", "mountain village", "fishing village",
+    "remote village", "small community", "americana", "american midwest", "farm life", "farming community",
+    "small town girl", "rural japan", "rural ireland", "small town america",
+]
+keyword_genres = [18]
+
+[surrealism]
+temperament = "disquiet"
+keywords = [
+    "surrealism", "surreal", "surrealistic", "dreamlike", "oneiric", "magic realism", "magical realism",
+    "surreal horror", "surreal psychological drama", "experimental surrealism", "french surrealism",
+    "czech surrealism", "psychedelic", "dream like experience", "luis buñuel", "dream logic",
+]
+exclude_keywords = ["superhero"]
+
+[experimental_cinema]
+temperament = "disquiet"
+keywords = [
+    "experimental cinema", "experimental film", "experimental", "avant-garde", "avant garde",
+    "avant garde film", "slow cinema", "art house", "arthouse", "art film", "non-narrative",
+    "experimental narrative", "video art", "underground film", "essay film", "contemplative cinema",
+    "no wave", "experimental documentary", "structural film",
+]
+
+[dreams]
+temperament = "disquiet"
+keywords = [
+    "dreams", "dream", "dream sequence", "dream world", "dream within a dream", "recurring dream",
+    "nightmare becomes reality", "sleepwalking", "subconscious", "subconsciousness", "daydreaming",
+    "daydream", "sleep paralysis", "dreaming",
+]
+exclude_keywords = ["space opera"]
+
+[philosophical]
+temperament = "disquiet"
+keywords = [
+    "philosophy", "existentialism", "existentialist", "existential crisis", "nihilism", "meaning of life",
+    "the meaning of life", "loss of faith", "free will", "consciousness", "human nature", "human condition",
+    "spirituality",
+]
+exclude_keywords = ["superhero", "slasher"]
+
+[paranoia]
+temperament = "disquiet"
+keywords = [
+    "paranoia", "paranoid", "conspiracy", "conspiracy theory", "conspiracy thriller", "government conspiracy",
+    "political conspiracy", "corporate conspiracy", "cover-up", "government cover-up", "surveillance",
+    "gaslighting", "brainwashing", "wiretapping",
+]
+keyword_genres = [53, 9648, 18, 878, 27]
+exclude_keywords = ["superhero"]
+
+[obsession]
+temperament = "disquiet"
+keywords = [
+    "obsession", "sexual obsession", "obsessive love", "obsessed fan", "voyeurism", "voyeur", "stalker",
+    "stalking", "perfectionist", "obsessed with a woman", "obsessed with a man", "psychotic obsessions",
+    "obsessive quest", "fanatic", "possessiveness",
+]
+exclude_keywords = ["superhero", "slasher", "sword and sorcery", "serial killer", "masked killer"]
+
+[movies_about_movies]
+temperament = "disquiet"
+keywords = [
+    "filmmaking", "movie business", "cinema on cinema", "cinema history", "film director", "film in film",
+    "film within a film", "movie set", "portrait of a filmmaker", "filmmaker", "film crew", "old hollywood",
+    "hollywood star", "film industry", "horror filmmaking", "silent film star", "film critic",
+    "documentary filmmaking", "western filmmaking",
+]
+
+[silent_cinema]
+temperament = "disquiet"
+keywords = ["silent film", "silent cinema", "silent comedy", "soviet montage"]

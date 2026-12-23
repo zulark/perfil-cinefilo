@@ -3,6 +3,8 @@ from dataclasses import dataclass
 from typing import Any
 
 from perfil_cinefilo.analysis.movements import MovementRule
+from perfil_cinefilo.analysis.traits import TraitCatalog, parse_trait_catalog
+from perfil_cinefilo.domain.portrait import Temperament
 
 DEFAULT_CONFIDENCE_K = 10.0
 
@@ -41,6 +43,88 @@ class CanonSettings:
 
 
 @dataclass(frozen=True, slots=True)
+class PresenceSettings:
+    # Quanto a presença de um gosto se destaca do comum: encolhimento da amostra e contraste da escala
+    shrinkage: float
+    contrast: float
+
+
+@dataclass(frozen=True, slots=True)
+class TemperamentSettings:
+    genres: Mapping[int, Temperament]
+    last_resort_genres: Mapping[int, Temperament]
+    genre_weight: float
+    presence: PresenceSettings
+
+
+@dataclass(frozen=True, slots=True)
+class TraitSettings:
+    presence: PresenceSettings
+    minimum_films: int
+    maximum_traits: int
+    maximum_per_temperament: int
+    films_each: int
+    presence_weight: float
+
+
+@dataclass(frozen=True, slots=True)
+class AffectionSettings:
+    # Sem nota, a curtida ou a falta dela viram uma nota estimada
+    liked_bonus: float
+    liked_without_rating: float
+    seen_without_rating: float
+    known_from_votes: int
+    # Diferença de afeto aceita para trocar um filme por outro de diretor diferente
+    variety_tolerance: float
+
+
+@dataclass(frozen=True, slots=True)
+class PeopleSettings:
+    directors: int
+    cast: int
+    films_each: int
+    minimum_films: int
+    cast_excluded_genres: frozenset[int]
+    alternative_ratio: float
+
+
+@dataclass(frozen=True, slots=True)
+class ConflictSettings:
+    minimum_films: int
+    minimum_level: float
+    own_weight: float
+    other_weight: float
+    minimum_affection: float
+    traits_each: int
+
+
+@dataclass(frozen=True, slots=True)
+class AbsenceSettings:
+    minimum_films: int
+    maximum_ratio: float
+
+
+@dataclass(frozen=True, slots=True)
+class PortraitSettings:
+    conflict: ConflictSettings
+    absence: AbsenceSettings
+    highlights: int
+    countries: int
+    maximum_habits: int
+    habit_minimum_strength: float
+    habit_excluded_axes: frozenset[str]
+
+
+@dataclass(frozen=True, slots=True)
+class SignalSettings:
+    # Países e compositores que chegam a todo mundo, e como reconhecer animação e continuação
+    default_countries: frozenset[str]
+    default_composers: frozenset[int]
+    animation_genre: int
+    sequel_keywords: frozenset[str]
+
+
+@dataclass(frozen=True, slots=True)
 class DetectorSettings:
     k: float
     provisional_surprise: float
@@ -65,10 +149,17 @@ class AnalysisConfig:
     scoring: ScoringSettings
     canon: CanonSettings
     detectors: Mapping[str, DetectorSettings]
+    traits: TraitCatalog
+    temperaments: TemperamentSettings
+    trait_presence: TraitSettings
+    affection: AffectionSettings
+    people: PeopleSettings
+    portrait: PortraitSettings
+    signals: SignalSettings
 
 
-def parse_analysis_config(data: Mapping[str, Any]) -> AnalysisConfig:
-    # Recebe o TOML já lido: a leitura do arquivo fica fora do núcleo
+def parse_analysis_config(data: Mapping[str, Any], traits: Mapping[str, Mapping[str, Any]]) -> AnalysisConfig:
+    # Recebe os dois TOML já lidos: a leitura dos arquivos fica fora do núcleo
     title, scoring, canon = data["title"], data["scoring"], data["canon"]
     return AnalysisConfig(
         minimum_distinct_films=int(data["library"]["minimum_distinct_films"]),
@@ -112,6 +203,89 @@ def parse_analysis_config(data: Mapping[str, Any]) -> AnalysisConfig:
         detectors={
             detector: _detector_settings(settings) for detector, settings in data.get("detectors", {}).items()
         },
+        traits=parse_trait_catalog(traits),
+        temperaments=_temperament_settings(data["temperaments"]),
+        trait_presence=_trait_settings(data["traits"]),
+        affection=_affection_settings(data["affection"]),
+        people=_people_settings(data["people"]),
+        portrait=_portrait_settings(data["portrait"]),
+        signals=SignalSettings(
+            default_countries=frozenset(str(country) for country in data["signals"]["default_countries"]),
+            default_composers=frozenset(int(person) for person in data["signals"]["default_composers"]),
+            animation_genre=int(data["signals"]["animation_genre"]),
+            sequel_keywords=frozenset(str(keyword) for keyword in data["signals"]["sequel_keywords"]),
+        ),
+    )
+
+
+def _presence_settings(settings: Mapping[str, Any]) -> PresenceSettings:
+    return PresenceSettings(shrinkage=float(settings["shrinkage"]), contrast=float(settings["contrast"]))
+
+
+def _temperament_settings(settings: Mapping[str, Any]) -> TemperamentSettings:
+    def by_genre(name: str) -> dict[int, Temperament]:
+        return {int(genre): Temperament(temperament) for genre, temperament in settings[name].items()}
+
+    return TemperamentSettings(
+        genres=by_genre("genres"),
+        last_resort_genres=by_genre("last_resort_genres"),
+        genre_weight=float(settings["genre_weight"]),
+        presence=_presence_settings(settings),
+    )
+
+
+def _trait_settings(settings: Mapping[str, Any]) -> TraitSettings:
+    return TraitSettings(
+        presence=_presence_settings(settings),
+        minimum_films=int(settings["minimum_films"]),
+        maximum_traits=int(settings["maximum_traits"]),
+        maximum_per_temperament=int(settings["maximum_per_temperament"]),
+        films_each=int(settings["films_each"]),
+        presence_weight=float(settings["presence_weight"]),
+    )
+
+
+def _affection_settings(settings: Mapping[str, Any]) -> AffectionSettings:
+    return AffectionSettings(
+        liked_bonus=float(settings["liked_bonus"]),
+        liked_without_rating=float(settings["liked_without_rating"]),
+        seen_without_rating=float(settings["seen_without_rating"]),
+        known_from_votes=int(settings["known_from_votes"]),
+        variety_tolerance=float(settings["variety_tolerance"]),
+    )
+
+
+def _people_settings(settings: Mapping[str, Any]) -> PeopleSettings:
+    return PeopleSettings(
+        directors=int(settings["directors"]),
+        cast=int(settings["cast"]),
+        films_each=int(settings["films_each"]),
+        minimum_films=int(settings["minimum_films"]),
+        cast_excluded_genres=frozenset(int(genre) for genre in settings["cast_excluded_genres"]),
+        alternative_ratio=float(settings["alternative_ratio"]),
+    )
+
+
+def _portrait_settings(settings: Mapping[str, Any]) -> PortraitSettings:
+    conflict, absence, habits = settings["conflict"], settings["absence"], settings["habits"]
+    return PortraitSettings(
+        conflict=ConflictSettings(
+            minimum_films=int(conflict["minimum_films"]),
+            minimum_level=float(conflict["minimum_level"]),
+            own_weight=float(conflict["own_weight"]),
+            other_weight=float(conflict["other_weight"]),
+            minimum_affection=float(conflict["minimum_affection"]),
+            traits_each=int(conflict["traits_each"]),
+        ),
+        absence=AbsenceSettings(
+            minimum_films=int(absence["minimum_films"]),
+            maximum_ratio=float(absence["maximum_ratio"]),
+        ),
+        highlights=int(settings["highlights"]),
+        countries=int(settings["countries"]),
+        maximum_habits=int(habits["maximum"]),
+        habit_minimum_strength=float(habits["minimum_strength"]),
+        habit_excluded_axes=frozenset(str(axis) for axis in habits["excluded_axes"]),
     )
 
 

@@ -1,3 +1,4 @@
+import statistics
 from collections import Counter
 from collections.abc import Sequence
 
@@ -9,7 +10,9 @@ from perfil_cinefilo.analysis.engine import Profile
 from perfil_cinefilo.analysis.population import Population
 from perfil_cinefilo.domain.library import RawLibrary
 from perfil_cinefilo.domain.locale import Locale
+from perfil_cinefilo.domain.portrait import Temperament
 from perfil_cinefilo.enrich.films import FilmLoadReport
+from perfil_cinefilo.texts.bank import TextBank
 from perfil_cinefilo.texts.findings import render_finding
 from perfil_cinefilo.texts.formatting import (
     format_date,
@@ -19,8 +22,10 @@ from perfil_cinefilo.texts.formatting import (
     format_stars,
 )
 from perfil_cinefilo.texts.messages import Messages
+from perfil_cinefilo.texts.reading import render_portrait
 
 HISTOGRAM_WIDTH = 30
+PORTRAITS_LISTED = 12
 
 
 def library_summary(library: RawLibrary, messages: Messages, title: str) -> str:
@@ -228,8 +233,8 @@ def axes_report(
     return "\n".join(lines)
 
 
-def calibration_report(result: CalibrationResult, config: AnalysisConfig, messages: Messages) -> str:
-    locale = messages.locale
+def calibration_report(result: CalibrationResult, config: AnalysisConfig, bank: TextBank) -> str:
+    messages, locale = bank.messages, bank.locale
     population = result.population
     lines = ["", messages.render("cli.calibrate.axis_title")]
     for definition in config.axes:
@@ -258,6 +263,19 @@ def calibration_report(result: CalibrationResult, config: AnalysisConfig, messag
         limit = 0.08 if key == UNTITLED else 0.12
         flag = " ⚠" if share > limit else ""
         lines.append(f"  {label}: {count} ({format_decimal(share * 100, locale, places=0)}%){flag}")
+
+    def temperament_names(key: str) -> str:
+        # "fear" ou o par "romance.fear"
+        return " + ".join(bank.temperament_name(Temperament(part)) for part in key.split("."))
+
+    for title, counts in (("leaders_title", result.leaders), ("conflicts_title", result.conflicts)):
+        lines += ["", messages.render(f"cli.calibrate.{title}")]
+        for key, count in sorted(counts.items(), key=lambda item: (-item[1], item[0]))[:PORTRAITS_LISTED]:
+            label = (
+                messages.render("cli.calibrate.no_conflict") if key == UNTITLED else temperament_names(key)
+            )
+            share = format_decimal(count / population.profiles * 100, locale, places=0)
+            lines.append(f"  {label}: {count} ({share}%)")
     lines += ["", messages.render("cli.calibrate.detectors_title")]
     for detector, distribution in sorted(population.detectors.items(), key=lambda item: -item[1].fire_rate):
         rate = distribution.fire_rate
@@ -272,48 +290,82 @@ def calibration_report(result: CalibrationResult, config: AnalysisConfig, messag
             short=sum(1 for count in result.eligible_counts if count < config.scoring.short_profile_below),
             profiles=population.profiles,
         ),
+        messages.render(
+            "cli.calibrate.selected",
+            median=format_decimal(statistics.median(result.selected_counts or (0,)), locale),
+        ),
     ]
     return "\n".join(lines)
 
 
-def title_text(profile: Profile, messages: Messages) -> str:
-    main, complement = profile.title.main, profile.title.complement
-    if main is None:
-        return messages.render("cli.analyze.untitled")
-    name = messages.render(f"axes.{main.axis}.{main.pole.value}")
-    if complement is None:
-        return messages.render("cli.analyze.title", title=name)
-    return messages.render(
-        "cli.analyze.title_with_complement",
-        title=name,
-        complement=messages.render(f"axes.{complement.axis}.{complement.pole.value}_complement"),
-    )
-
-
-def profile_report(profile: Profile, messages: Messages, explain: bool) -> str:
-    locale = messages.locale
-    lines = [title_text(profile, messages), ""]
-    lines += [f"• {render_finding(item.finding, messages)}" for item in profile.selected]
+def profile_report(profile: Profile, bank: TextBank) -> str:
+    messages = bank.messages
+    text = render_portrait(profile.portrait, bank)
+    lines = [text.persona, text.tagline]
+    for paragraph in (*text.reading, text.verdict):
+        lines += ["", paragraph]
+    if profile.selected:
+        fingerprint = profile.portrait.fingerprint
+        lines += ["", messages.render("cli.analyze.findings_title")]
+        lines += [f"• {render_finding(item, bank, fingerprint).text}" for item in profile.selected]
     if profile.short:
         eligible = sum(1 for item in profile.candidates if item.eligible)
         lines += ["", messages.render("cli.analyze.short", count=eligible)]
     if profile.population_version is None:
         lines += ["", messages.render("cli.analyze.provisional")]
-    if explain:
-        chosen = {id(item) for item in profile.selected}
-        lines += ["", messages.render("cli.analyze.explain_title")]
-        for item in profile.candidates:
-            mark = "✓" if id(item) in chosen else "·" if item.eligible else "✗"
-            lines.append(
-                "  "
-                + messages.render(
-                    "cli.analyze.explain_line",
-                    mark=mark,
-                    detector=item.finding.detector,
-                    surprise=format_decimal(item.surprise, locale, places=2),
-                    confidence=format_decimal(item.confidence, locale, places=2),
-                    score=format_decimal(item.score, locale, places=2),
-                    text=render_finding(item.finding, messages),
-                )
+    return _without_markup("\n".join(lines))
+
+
+def explanation_report(profile: Profile, bank: TextBank) -> str:
+    messages, locale, portrait = bank.messages, bank.locale, profile.portrait
+
+    def percentage(share: float) -> str:
+        return f"{format_decimal(share * 100, locale)}%"
+
+    lines = ["", messages.render("cli.analyze.temperaments_title")]
+    for reading in sorted(portrait.temperaments, key=lambda reading: -reading.level):
+        lines.append(
+            "  "
+            + messages.render(
+                "cli.analyze.temperament_line",
+                name=bank.temperament_name(reading.temperament),
+                level=format_decimal(reading.level, locale, places=2),
+                share=percentage(reading.share),
+                count=reading.film_count,
             )
-    return "\n".join(lines)
+        )
+    lines += ["", messages.render("cli.analyze.traits_title")]
+    for trait in portrait.traits:
+        lines.append(
+            "  "
+            + messages.render(
+                "cli.analyze.trait_line",
+                name=bank.trait_name(trait.trait),
+                trait=trait.trait,
+                count=trait.film_count,
+                share=percentage(trait.share),
+                strength=format_decimal(trait.strength, locale, places=2),
+            )
+        )
+    chosen = {id(item) for item in profile.selected}
+    lines += ["", messages.render("cli.analyze.explain_title")]
+    for item in profile.candidates:
+        mark = "✓" if id(item) in chosen else "·" if item.eligible else "✗"
+        lines.append(
+            "  "
+            + messages.render(
+                "cli.analyze.explain_line",
+                mark=mark,
+                detector=item.finding.detector,
+                surprise=format_decimal(item.surprise, locale, places=2),
+                confidence=format_decimal(item.confidence, locale, places=2),
+                score=format_decimal(item.score, locale, places=2),
+                text=render_finding(item, bank, portrait.fingerprint).text,
+            )
+        )
+    return _without_markup("\n".join(lines))
+
+
+def _without_markup(text: str) -> str:
+    # Asterisco que faz parte de um título já chega trocado pelo banco de textos
+    return text.replace("*", "")

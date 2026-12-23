@@ -1,13 +1,17 @@
+import json
 from pathlib import Path
+from typing import Any
 
 import httpx
+import pytest
 import respx
-from typer.testing import CliRunner
+from typer.testing import CliRunner, Result
 
 from perfil_cinefilo.catalog.store import WikidataFacts
 from perfil_cinefilo.catalog.wikidata import SPARQL_ENDPOINT
 from perfil_cinefilo.cli.main import app
 from perfil_cinefilo.settings import DEFAULT_CONFIG_PATH
+from support.contract import contract_differences, contract_example
 from support.letterboxd_export_builder import sample_archive
 from support.tmdb_payloads import movie_payload, sparql_response
 
@@ -287,20 +291,81 @@ def test_axes_refuses_profiles_with_too_few_films(isolated_environment: Path, mo
     assert "Só 2 filmes reconhecidos" in result.output
 
 
-def test_analyze_prints_title_findings_and_the_explanation(isolated_environment: Path, monkeypatch):
+def analyze_sample(
+    isolated_environment: Path, monkeypatch, *arguments: str, calibrated: bool = True
+) -> Result:
+    # Amostra toda local; só os serviços externos que a análise ainda procura são simulados
     save_sample_profiles(isolated_environment, profiles=5)
     monkeypatch.setenv("TMDB_READ_TOKEN", "token")
     with respx.mock(assert_all_called=False) as router:
         router.post(SPARQL_ENDPOINT).mock(return_value=httpx.Response(200, json=sparql_response([])))
-        runner.invoke(app, ["calibrate"])
-        result = runner.invoke(app, ["analyze", "perfil_0", "--explain"])
-        english = runner.invoke(app, ["analyze", "perfil_0", "--locale", "en"])
-
+        router.get(url__regex=r"https://api\.themoviedb\.org/3/person/(?P<person_id>\d+)").mock(
+            side_effect=lambda request, person_id: httpx.Response(
+                200, json={"id": int(person_id), "profile_path": f"/pessoa-{person_id}.jpg"}
+            )
+        )
+        if calibrated:
+            runner.invoke(app, ["calibrate"])
+        result = runner.invoke(app, ["analyze", "perfil_0", *arguments])
     assert result.exit_code == 0, result.output
-    assert result.output.splitlines()[0].startswith("Alma de Cinemateca")
-    assert "Todas as observações candidatas" in result.output
-    assert english.exit_code == 0, english.output
-    assert english.output.splitlines()[0].startswith("Cinematheque Soul")
+    return result
+
+
+@pytest.mark.parametrize(("locale", "findings_title"), [("pt-BR", "Observações"), ("en", "Findings")])
+def test_analyze_prints_the_portrait_and_the_findings(
+    isolated_environment: Path, monkeypatch, locale: str, findings_title: str
+):
+    # Cinco perfis de mentira quase iguais não surpreendem ninguém; sem população vale a surpresa provisória
+    output = analyze_sample(isolated_environment, monkeypatch, "--locale", locale, calibrated=False).output
+    portrait_text, _, findings = output.partition(f"\n{findings_title}\n")
+
+    # Persona, tagline, pelo menos um parágrafo de leitura e o veredito
+    assert len([line for line in portrait_text.splitlines() if line]) >= 4
+    assert findings.startswith("• ")
+    assert "*" not in output
+
+
+def test_analyze_explains_temperaments_traits_and_every_candidate(isolated_environment: Path, monkeypatch):
+    output = analyze_sample(isolated_environment, monkeypatch, "--explain").output
+
+    assert "Temperamentos (altura no radar · fatia · filmes)" in output
+    assert "Traços na frente (filmes · fatia · força)" in output
+    assert "Todas as observações candidatas" in output
+
+
+@pytest.mark.parametrize("locale", ["pt-BR", "en"])
+def test_analyze_json_prints_only_the_contract(isolated_environment: Path, monkeypatch, locale: str):
+    result = analyze_sample(isolated_environment, monkeypatch, "--json", "--locale", locale)
+    profile = json.loads(result.stdout)
+
+    assert contract_differences(profile, contract_example()) == []
+    assert profile["locale"] == locale
+    assert profile["username"] == "perfil_0"
+    assert profile["credits"]["director"]["photo_path"] == "/pessoa-100.jpg"
+
+
+def test_serve_only_listens_on_this_machine_and_keeps_paths_out_of_the_log(monkeypatch):
+    calls: list[dict[str, Any]] = []
+    monkeypatch.setenv("TMDB_READ_TOKEN", "token")
+    monkeypatch.setattr("uvicorn.run", lambda app, **options: calls.append(options))
+
+    default = runner.invoke(app, ["serve"])
+    chosen = runner.invoke(app, ["serve", "--host", "0.0.0.0", "--port", "9000", "--locale", "en"])
+
+    assert default.exit_code == 0, default.output
+    assert "http://127.0.0.1:8000" in default.output
+    assert chosen.exit_code == 0, chosen.output
+    assert [(call["host"], call["port"]) for call in calls] == [("127.0.0.1", 8000), ("0.0.0.0", 9000)]
+    assert all(call["access_log"] is False for call in calls)
+
+
+def test_serve_requires_the_tmdb_token(monkeypatch):
+    monkeypatch.setattr("uvicorn.run", lambda *_, **__: pytest.fail("não devia subir"))
+
+    result = runner.invoke(app, ["serve"])
+
+    assert result.exit_code == 1
+    assert "Falta o token do TMDB" in result.output
 
 
 def test_collect_films_downloads_matches_and_enriches(isolated_environment: Path, monkeypatch):

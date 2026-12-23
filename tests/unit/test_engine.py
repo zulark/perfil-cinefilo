@@ -16,10 +16,8 @@ from perfil_cinefilo.analysis.population import (
 from perfil_cinefilo.analysis.scoring import score_finding, select_findings
 from perfil_cinefilo.analysis.title import choose_title
 from perfil_cinefilo.domain.finding import Finding, Intensity, ScoredFinding, Theme
-from perfil_cinefilo.domain.locale import Locale
-from perfil_cinefilo.texts.findings import render_finding
-from perfil_cinefilo.texts.messages import load_messages
-from support.libraries import analysis_config, film, library
+from perfil_cinefilo.domain.portrait import Temperament
+from support.libraries import analysis_config, cast, crew, film, library
 
 CONFIG = analysis_config()
 
@@ -116,37 +114,33 @@ def test_rn43_rn44_untitled_below_minimum_and_ties_follow_axis_order():
 
 
 def golden_library():
-    # Biblioteca sintética fixa: um filme mudo, um longo e uma heresia contra um clássico
-    films = [
-        film(index, release_date=f"{1990 + index}-01-01", vote_count=20_000, vote_average=7.0, runtime=100)
-        for index in range(1, 11)
-    ]
-    films += [
-        film(20, release_date="1915-01-01", vote_count=8_000, vote_average=7.8, runtime=80),
-        film(21, release_date="2005-01-01", vote_count=90_000, vote_average=8.6, runtime=300),
-    ]
+    # Biblioteca sintética fixa: um filme mudo e um longo, cada filme com a sua equipe
+    def shelved(movie_id: int, year: int, runtime: int):
+        credits = {"cast": cast(1_000 + movie_id), "crew": crew("Director", 2_000 + movie_id)}
+        return film(
+            movie_id, release_date=f"{year}-01-01", vote_count=20_000, runtime=runtime, credits=credits
+        )
+
+    films = [shelved(index, 1990 + index, 100) for index in range(1, 11)]
+    films += [shelved(20, 1915, 80), shelved(21, 2005, 300)]
     ratings = {index: 3.5 for index in range(1, 11)} | {20: 4.5, 21: 1.0}
     return library(films, ratings=ratings)
 
 
 def test_golden_profile_is_stable():
     profile = build_profile(golden_library(), CONFIG, None)
-    messages = load_messages(Locale.PORTUGUESE)
 
-    # RN-57: longest_film e personal_heresy empatam na pontuação; vale a ordem alfabética
-    assert [item.finding.detector for item in profile.selected] == [
-        "longest_film",
-        "personal_heresy",
-        "oldest_film",
-    ]
-    assert render_finding(profile.selected[1].finding, messages) == (
-        "★ pra Stalker (Brasil), um dos queridinhos do público. Alguém precisava ter coragem."
-    )
+    # Sem população, a pontuação usa a surpresa provisória de cada detector (RN-52)
+    assert [item.finding.detector for item in profile.selected] == ["longest_film", "oldest_film"]
+    assert profile.selected[1].finding.slots["year"] == 1915
     assert profile.short
     assert profile.population_version is None
+    assert profile.portrait.film_count == 12
+    assert profile.portrait.timeline is not None
+    assert profile.portrait.timeline.oldest.tmdb_id == 20
 
 
-def test_rn35_calibration_is_deterministic_and_reports_titles():
+def test_rn35_calibration_is_deterministic_and_reports_the_profiles():
     libraries = [golden_library()] + [
         replace(golden_library(), ratings={index: 2.0 + index / 10 for index in range(1, 11)})
         for _ in range(3)
@@ -160,6 +154,9 @@ def test_rn35_calibration_is_deterministic_and_reports_titles():
     assert set(first.titles) <= {UNTITLED} | {
         f"{definition.axis}.{pole.value}" for definition in CONFIG.axes for pole in Pole
     }
+    assert sum(first.leaders.values()) == sum(first.conflicts.values()) == 4
+    assert set(first.leaders) <= set(Temperament)
+    assert len(first.selected_counts) == 4
     assert first.population.detectors["oldest_film"].fire_rate == 1.0
     assert first.population.detectors["silent_era"].fire_rate == 0.0
     assert first.population.detectors["highbrow_lowbrow"].fire_rate == 0.0

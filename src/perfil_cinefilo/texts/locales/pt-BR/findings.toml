@@ -1,0 +1,418 @@
+# RN-60: variantes por intensidade e a manchete do cartaz, "short" (até 120 caracteres já preenchida).
+# A manchete fica logo acima do texto longo, então não repete a piada dele.
+# {trait} é a frase do traço com artigo ("os slashers"): nunca depois de de/em/a/por/pra nem como sujeito.
+# Toda lista "short" tem uma variante sem título de filme, porque título pode ser enorme.
+
+[director_never_disappoints]
+strong = [
+  "{count} filmes {director:de} {director} e nenhum abaixo de {lowest}. Nenhum. Se amanhã for propaganda de margarina, você vai ver também.",
+  "Eu procurei o filme {director:de} {director} de que você não gostou. São {count}, fui um por um, e a nota mais baixa é {lowest}. Desisti.",
+]
+medium = [
+  "Você viu {count} filmes {director:de} {director}, e o que menos te pegou levou {lowest}. Queria ter um amigo assim.",
+  "Nada {director:de} {director} te decepcionou até agora. {count} tentativas.",
+]
+light = [
+  "Com {director} você vai no escuro. {count} filmes, nunca menos de {lowest}, e nem leu a sinopse do último.",
+  "Tem {director} no pôster? Então você já gostou. {count} vezes seguidas, nenhuma abaixo de {lowest}.",
+]
+short = [
+  "{director} tem um erro de crédito com você. Ainda não usou.",
+  "{count} filmes {director:de} {director} e zero briga.",
+]
+
+[director_grudge]
+strong = [
+  "{count} filmes {director:de} {director}, média {average}. Quem tá te obrigando? Pisca duas vezes.",
+  "Você não gosta {director:de} {director}. Tá tudo aqui, média {average}. E são {count} filmes. {count}.",
+]
+medium = [
+  "Cada filme {director:de} {director} você jura que é o último. Já foram {count}.",
+  "Você e {director} têm alguma coisa mal resolvida. {count} filmes, média {average}, e o próximo você também vai ver.",
+]
+light = [
+  "{count} filmes {director:de} {director} e você continua dando mais uma chance. É bonito, de um jeito cansativo.",
+  "Alguém devia te contar que dá pra parar de ver os filmes {director:de} {director}. Média {average}, {count} filmes.",
+]
+short = [
+  "{director} te deve um pedido de desculpas.",
+  "{count} filmes {director:de} {director} por pura birra.",
+]
+
+[women_directors]
+strong = [
+  "{count} filmes dirigidos por mulheres, {share} de tudo o que você viu. Eu fui anotando os nomes e no meio já tava fazendo uma lista pra mim.",
+  "{share} da sua lista tem uma mulher na direção. São {count} filmes, dá pra montar um cineclube com isso. Eu levo o café.",
+]
+medium = [
+  "Tem {count} filmes de diretoras aqui, {share} do total. Você escolheu um por um ou foi acontecendo?",
+  "Fui contar quantos desses filmes uma mulher dirigiu e deu {count}. Aí fui ver os títulos e perdi uma tarde.",
+]
+light = [
+  "{count} dos seus {total} filmes são de diretoras. Por qual eu começo?",
+  "{share} de filmes dirigidos por mulheres. Vou te ligar quando precisar de indicação.",
+]
+short = [
+  "Quem grita “ação” aqui é ela. {count} vezes.",
+  "{count} cadeiras de direção com nome de mulher atrás.",
+]
+
+[oldest_film]
+strong = [
+  "*{film}* é de {year}. Quem viu na estreia voltou pra casa de charrete.",
+  "Você foi até {year} buscar *{film}*. Não tinha nem pipoca direito.",
+]
+medium = [
+  "O filme mais velho da lista é *{film}*, de {year}. Todo mundo ali já morreu e continua atuando bem.",
+  "Tem um filme de {year} no meio disso. *{film}*. Eu achei que era erro de digitação.",
+]
+light = [
+  "*{film}*, de {year}. Você podia ter visto qualquer coisa naquela noite e escolheu essa.",
+  "E lá no fim da lista, quietinho, *{film}*, de {year}. Deve ter ficado feliz com a visita.",
+]
+short = [
+  "Direto de {year} pro seu sofá.",
+  "{year} ligou. Você atendeu.",
+]
+
+[silent_era]
+strong = [
+  "Seus vizinhos devem te adorar. {count} filmes mudos.",
+  "Vi *{film}* na lista e pensei que era um só. São {count} filmes mudos. {count}. Você lê lábios?",
+]
+medium = [
+  "{count} filmes sem uma palavra, *{film}* no meio. Mastigar pipoca nesses deve dar uma vergonha.",
+  "Você viu {count} filmes mudos, o que explica por que faz tanta cara enquanto conversa. (Faz, sim.)",
+]
+light = [
+  "Tem {count} filmes mudos aqui. Ninguém disse nada e você entendeu, ou pelo menos marcou que viu.",
+  "Filme mudo, {count} vezes. Nem precisou abaixar o volume quando o telefone tocou.",
+]
+short = [
+  "{count} filmes em que ninguém fala nada. Que paz.",
+  "Psiu. Você tá vendo filme mudo.",
+]
+
+[longest_film]
+strong = [
+  "*{film}* tem {runtime}. Dá pra atravessar um estado de ônibus nesse tempo.",
+  "{runtime}. Eu sentei pra escrever sobre *{film}* e quando vi tinha escurecido. Você bebeu água, pelo menos?",
+]
+medium = [
+  "*{film}* dura {runtime} e você ficou até o fim. Teve intervalo? Me diz que teve intervalo.",
+  "Teve um dia da sua vida que foi *{film}*. O dia inteiro, {runtime}.",
+]
+light = [
+  "{runtime} de *{film}*. A pizza chegou, esfriou e virou café da manhã.",
+  "Você disse que ia ver um filminho e era *{film}*. {runtime}.",
+]
+short = [
+  "Um filme de {runtime}. Avisou a família?",
+  "*{film}*, {runtime}. Sua perna dormiu primeiro.",
+]
+
+[movement_passport]
+strong = [
+  "Eu vi {first}, vi {second}, e a conta fechou em {count} movimentos do cinema. Se cair na prova você nem estuda.",
+  "São {count} movimentos diferentes, {first} e {second} entre os que mais aparecem. Daqui a pouco você me corrige no jantar.",
+]
+medium = [
+  "{count} movimentos na mesma lista, com {first} e {second} lado a lado. Ao vivo iam brigar pela janela.",
+  "Você já andou por {count} movimentos do cinema. Começa com {first} e quando vê já tá explicando pra alguém na fila do pão.",
+]
+light = [
+  "Tem {first}, tem {second}, e no total dá {count} movimentos. Um deles eu tive que pesquisar.",
+  "Você viu {count} movimentos do cinema e guardou essa informação. Eu teria soltado {first} no meio de uma festa.",
+]
+short = [
+  "{count} movimentos e você nem saiu do sofá.",
+  "Tem manifesto no meio da sua pipoca.",
+]
+
+[highbrow_lowbrow]
+strong = [
+  "Cinco estrelas pra *{highbrow}*. Cinco estrelas pra *{lowbrow}*. Eu li de novo pra ter certeza, e te respeito muito mais agora.",
+  "*{highbrow}* e *{lowbrow}* têm a mesma nota na sua lista. Cinco, os dois. Eu pagava a conta pra ver você defendendo isso numa mesa de bar.",
+]
+medium = [
+  "Imaginei *{highbrow}* e *{lowbrow}* no mesmo elevador, cinco estrelas cada, sem saber o que conversar.",
+  "Quando perguntam seu filme preferido você diz *{highbrow}*. Mas eu vi as cinco estrelas em *{lowbrow}*.",
+]
+light = [
+  "*{highbrow}* levou cinco estrelas e *{lowbrow}* também. Tá certo, filme bom é filme bom.",
+  "Cinco estrelas em *{lowbrow}*. Eu ia comentar, mas logo ali tem *{highbrow}* com a mesma nota e perdi o argumento.",
+]
+short = [
+  "Smoking em cima, pijama embaixo.",
+  "*{highbrow}* e *{lowbrow}* dividindo a prateleira de cima.",
+]
+
+[country_count]
+strong = [
+  "{count} países. Eu comecei a marcar no mapa e acabou a caneta.",
+  "Você já viu filme de {count} países. Teve um que eu fui procurar e apontei com toda a confiança pro continente errado.",
+]
+medium = [
+  "{count} países em {total} filmes, e você nem levantou pra carimbar nada.",
+  "Se cada país desses mandasse um ímã de geladeira, eram {count}. A porta não fechava.",
+]
+light = [
+  "São {count} países na lista. Você viaja bem pra quem tá de pijama.",
+  "Fui contando os países e parei no {count}. Falei que tinha acabado, mas eu cansei mesmo.",
+]
+short = [
+  "Volta ao mundo em {count} países e um sofá.",
+  "{count} países e nenhuma mala perdida.",
+]
+
+[language_count]
+strong = [
+  "{count} línguas. Você já ouviu “eu te amo” em {count} línguas e continua respondendo “ok” no grupo da família.",
+  "Tem {count} idiomas nessa lista. Em algum deles você já xingou no trânsito sem perceber.",
+]
+medium = [
+  "Seus filmes falam {count} idiomas. Você fala quantos? Não precisa responder.",
+  "{count} idiomas, tudo lido no rodapé. Descansa a vista um pouco.",
+]
+light = [
+  "São {count} línguas diferentes. Dá pra pedir socorro em quase qualquer aeroporto.",
+  "Eu contei {count} idiomas. Dizer “corre” você deve saber na metade.",
+]
+short = [
+  "Você já chorou em {count} idiomas.",
+  "{count} idiomas e você entendeu o beijo em todos.",
+]
+
+[actor_devotion]
+strong = [
+  "{count} filmes com {person}. {count}. Tem parente seu que não aparece tanto.",
+  "Fui contar quantas vezes {person} aparece aqui e deu {count}. Você liga avisando que chegou bem?",
+]
+medium = [
+  "{person} em {count} filmes. *{film}* eu entendo, o resto a gente precisa conversar.",
+  "Se {person} aparecer num comercial de banco, você abre a conta. Já são {count} filmes.",
+]
+light = [
+  "Tem {person} em {count} filmes da lista. Você diz que foi pela história.",
+  "Com {count} filmes juntos, você e {person} já podiam ter uma piada interna.",
+]
+short = [
+  "{person} devia dividir a conta de luz com você.",
+  "Fã-clube {person:de} {person}, com sede na sua sala.",
+]
+
+[cinematographer_thread]
+strong = [
+  "Esse nome você não ia lembrar, mas {person} fotografou {count} filmes que você viu, pra {directors} diretores diferentes. Você reconhece a luz e não sabe de onde.",
+  "Achei uma pessoa escondida na sua lista. É {person}, da direção de fotografia, em {count} filmes. Você vem seguindo essa lâmpada faz tempo.",
+]
+medium = [
+  "A luz de *{film}* é {person:de} {person}. A de outros filmes seus também, {count} no total.",
+  "{directors} diretores diferentes e a mesma pessoa cuidando da luz, {person}. São {count} filmes, e ninguém te avisou.",
+]
+light = [
+  "{person} cuidou da fotografia de {count} filmes que você viu. Vai lá ver um deles sem som.",
+  "Se você pausou *{film}* pra olhar a imagem, a culpa é {person:de} {person}. São {count} filmes assim na lista.",
+]
+short = [
+  "Quem acende a luz dos seus filmes é {person}.",
+  "Atrás da câmera, {person}. De novo.",
+]
+
+[composer_thread]
+strong = [
+  "{person} tá em {count} filmes seus e você nunca viu a cara. É a música.",
+  "Se a sua semana tivesse trilha, era {person:de} {person}. Tem {count} filmes aqui com essa música, de {directors} diretores diferentes.",
+]
+medium = [
+  "Cantarola aí a música de *{film}*. Pronto, é {person:de} {person}, que tá em {count} filmes da sua lista.",
+  "{count} filmes com música {person:de} {person}. Em algum deles você chorou e achou que era o roteiro.",
+]
+light = [
+  "{person} fez a música de {count} filmes que você viu. Uma dessas você já assobiou no banho.",
+  "{directors} diretores ligaram pra mesma pessoa pedindo música. {person} atendeu, e você ouviu {count} vezes.",
+]
+short = [
+  "Aumenta o volume que é {person}.",
+  "{person} mora no seu ouvido e não paga aluguel.",
+]
+
+[director_actor_duo]
+strong = [
+  "{director} chama, {actor} aparece e você senta. Já foram {count} vezes.",
+  "{count} filmes com {director} na direção e {actor} na frente. Vocês três deviam ter um grupo.",
+]
+medium = [
+  "Onde {director} vai, {actor} vai atrás, e olha você no terceiro banco. São {count} filmes, *{film}* é um deles.",
+  "{director} e {actor} fizeram {count} filmes que você viu. Tem banda que durou menos.",
+]
+light = [
+  "Você viu {actor} com {director} em {count} filmes. No dia em que um dos dois faltar, você vai estranhar.",
+  "Não sei se *{film}* foi o primeiro. Sei que agora são {count} filmes com {director} e {actor}, e você nem finge surpresa.",
+]
+short = [
+  "Você segura vela pra {director} e {actor}.",
+  "{director} e {actor} só começam quando você senta.",
+]
+
+[decade_home]
+strong = [
+  "Toda vez que eu rolava a lista caía nos {decade} de novo. {count} filmes, {share} de tudo. Você tem chave de lá?",
+  "{share} da sua lista é dos {decade}. São {count} filmes. Já podia votar pra síndico.",
+]
+medium = [
+  "Você podia ver filme de qualquer ano e vai nos {decade}. {count} vezes.",
+  "{share} dos filmes são dos {decade}, *{film}* entre eles. Eu chamaria de mania, com carinho.",
+]
+light = [
+  "Os {decade} têm lugar garantido aqui, {count} filmes. *{film}* sentou na janela.",
+  "Querendo ou sem querer, {share} da lista é dos {decade}.",
+]
+short = [
+  "Endereço fixo nos {decade}.",
+  "Se procurarem você, tá nos {decade}.",
+]
+
+[decade_gap]
+strong = [
+  "{total} filmes e nenhum dos {decade}. Nenhum. O que foi que os {decade} te fizeram?",
+  "Você pulou os {decade}. Eu procurei, rolei {total} filmes pra baixo, e só ouvi o vento.",
+]
+medium = [
+  "Os {decade} tão esperando visita. Você passou por {total} filmes e só acenou da estrada.",
+  "Tem um buraco na lista bem em cima dos {decade}. Cabe um sofá ali.",
+]
+light = [
+  "Faltam os {decade}. Sem cobrança, mas eu tenho umas sugestões.",
+  "Você viu {total} filmes e contornou os {decade} direitinho. Tinha cachorro bravo lá?",
+]
+short = [
+  "Sumiram os {decade}. Vistos pela última vez longe da sua lista.",
+  "Alguém apagou os {decade} da sua lista.",
+]
+
+[country_affair]
+strong = [
+  "{count} filmes {country:de} {country}. {count}. Já pode pedir a cidadania.",
+  "E {country}, hein. São {count} filmes. Você tem família lá ou foi por causa de *{film}*?",
+]
+medium = [
+  "{share} do que você vê vem {country:de} {country}. Começa com um filme e acaba com você olhando preço de passagem.",
+  "Eu contei {count} filmes e em todos tava escrito {country}. Arruma a mala de uma vez.",
+]
+light = [
+  "Você tem um carinho por filme {country:de} {country}. São {count}, e *{film}* eu roubaria da sua lista.",
+  "{count} filmes com o mesmo carimbo, {country}. Achou que eu não ia notar.",
+]
+short = [
+  "Lá {country:em} {country} já sabem o seu pedido.",
+  "Hoje tem {country} de novo na sua sala.",
+]
+
+[trait_loved]
+strong = [
+  "Quando é pra defender {trait}, você sobe na mesa. São {count} filmes com média {average}, e *{film}* você não empresta.",
+  "Se eu quiser te agradar já sei, é só pôr {trait:bare}. Funcionou em {count} filmes. Média {average}.",
+]
+medium = [
+  "Pode ter sido o pior dia do ano, você vê {trait:bare} na tela e passa. {count} filmes, média {average}.",
+  "Você amolece com {trait}. Vi *{film}*, vi a nota, vi as outras.",
+]
+light = [
+  "Com {trait} você fica de bom humor. Média {average} em {count} filmes.",
+  "Eu já sei como te ganhar. É com {trait}, e {count} filmes me dão razão.",
+]
+short = [
+  "Mexeu com {trait}, mexeu com você.",
+  "Cinco minutos sem {trait:bare} e você já tá com saudade.",
+]
+
+[trait_complaint]
+strong = [
+  "Com {trait} você segura a estrela. Média {average}. E são {count} filmes, então alguém aqui gosta de sofrer.",
+  "Você vê {trait:bare}, resmunga e jura que parou. Aí vê de novo. {count} filmes. *{film}* foi o mais perto de um elogio.",
+]
+medium = [
+  "Eu não entendo você com {trait}. Média {average} em {count} filmes. Chama isso de teimosia, eu chamaria.",
+  "Você e {trait}, que novela. Já são {count} filmes, sempre resmungando, e o próximo tá na fila.",
+]
+light = [
+  "Você implica com {trait} e não larga. {count} filmes até agora.",
+  "Olha, com {trait} ainda não deu liga. Média {average}. Mas você continua indo, vai que um dia dá certo.",
+]
+short = [
+  "Você na fila do SAC pra reclamar. Assunto, {trait:bare}.",
+  "{count} filmes e você ainda quer falar com o gerente.",
+]
+
+[trait_liked]
+strong = [
+  "Seu coraçãozinho tem endereço. Bateu o olho em {trait:bare}, curtiu. {count} vezes, achando que ninguém tava olhando.",
+  "Fui ler só o que você curtiu e dei de cara com {trait}. {count} vezes. Você se entrega fácil.",
+]
+medium = [
+  "Quando tem {trait:bare}, você curte. Foram {count} vezes, e imagino que antes dos créditos.",
+  "*{film}* ganhou curtida e eu não me espantei. Já tinha visto {trait:bare} em {count} das suas curtidas.",
+]
+light = [
+  "Entre as suas curtidas tem {trait:bare}, {count} vezes. Anotei pra quando precisar te dar um presente.",
+  "Você curte e segue a vida, mas eu fui atrás. Tem {trait:bare} em {count} dessas curtidas.",
+]
+short = [
+  "Seu dedo corre quando vê {trait}.",
+  "Até o algoritmo percebeu. Você quer {trait:bare}.",
+]
+
+[short_films]
+strong = [
+  "{count} curtas. Você lê até o rótulo do xampu, né?",
+  "Eu ia pular os curtas, mas são {count}. {count}. Aí eu vi *{film}*, e era só pra ser uma olhadinha.",
+]
+medium = [
+  "Você viu {count} curtas. *{film}* cabe inteiro no tempo que os outros levam escolhendo.",
+  "{count} curtas na lista. Você fala que só tem vinte minutos e tem mesmo.",
+]
+light = [
+  "Tem {count} curtas no meio, *{film}* é um deles. Ninguém avisa que curta também machuca.",
+  "Entre um longa e outro você encaixa um curta. Já foram {count}.",
+]
+short = [
+  "Você viu o filme inteiro enquanto o micro-ondas girava.",
+  "{count} curtas. Seu controle pediu descanso.",
+]
+
+[animation_abroad]
+strong = [
+  "{share} das suas animações vêm de longe de Hollywood. São {count}, com *{film}* na frente e você explicando que não é pra criança.",
+  "Falaram “desenhinho” perto de você e a festa acabou. São {count} animações de fora de Hollywood, você tem material.",
+]
+medium = [
+  "Das animações que você viu, {share} são de fora de Hollywood. Alguém te mostrou o caminho ou você achou *{film}* de madrugada?",
+  "{count} animações de outros cantos do mundo. Já imagino o sermão quando chamam de desenhinho.",
+]
+light = [
+  "Suas animações viajam, {count} delas nem passaram por Hollywood.",
+  "Tem *{film}* e mais um tanto de animação de longe, {count} no total. Combina com chuva.",
+]
+short = [
+  "Nem todo rato animado mora na Disney.",
+  "{share} da sua animação nunca ouviu falar no Mickey.",
+]
+
+[sequel_loyalty]
+strong = [
+  "{count} continuações. Você não consegue deixar ninguém ir embora.",
+  "Parte 2, parte 3, parte 7 no espaço. São {count} continuações, {share} da lista, e você ainda fica pra cena depois dos créditos.",
+]
+medium = [
+  "Contei {count} continuações. Se tem número no título, você já fez a pipoca.",
+  "*{film}* é continuação, e tem mais, {count} ao todo. Você quer saber o que aconteceu com eles. Eu também quero, mas tenho limite.",
+]
+light = [
+  "Você volta pra ver como eles tão. Já foram {count} continuações.",
+  "{count} continuações na lista. Alguém tem que terminar o que começa.",
+]
+short = [
+  "“Fim” é só uma sugestão.",
+  "Se fizerem o 9, você vai.",
+]

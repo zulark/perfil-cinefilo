@@ -1,0 +1,213 @@
+# {count} only exists when it's 2 or more: every list needs one variant without it.
+
+[directors]
+devoted = [
+  "{count} {director} movies. You've earned the right to complain about the endings at Thanksgiving.",
+  "{director} has {count} movies on your list. I was going to write “several”, but it deserved the number.",
+  "When {director} has a new movie, does somebody tell you or do you just know?",
+  "First by a mile, {director}. You probably know *{film}* by heart.",
+  "{count} {director} movies. If there were a sticker album, yours would be full.",
+  "There's a framed photo of {director} in your hallway, there has to be.",
+]
+circle = [
+  "{director} is ahead, but {second} is right there. I wouldn't want to sit at that table.",
+  "You never picked between {director} and {second}. You don't have to, it's a big couch.",
+  "{count} {director} movies, with {second} nearly tied. Somebody's going to get jealous.",
+  "{count} {director} movies. {second} has been counting and isn't happy.",
+  "If {director} and {second} called at the same time, I don't know who you'd pick up.",
+  "{director} sits at the head of the table with {second} right beside. Those chairs have dents in them by now.",
+]
+tied = [
+  "{director} and {second} are tied, {count} to {count}. Don't invite both to the same barbecue.",
+  "{count} from {director}, {count} from {second}. I'm backing out of this room slowly.",
+  "{director} and {second}, dead even. You'll have to watch one more from somebody.",
+]
+
+[decades]
+1920 = [
+  "{count} movies from the 1920s. You must find talkies a bit loud.",
+  "Your decade's the 1920s. Nobody says a word and you don't miss it.",
+]
+1930 = [
+  "{count} movies from the 1930s, and in every one somebody talks faster than I can read.",
+  "Your decade's the 1930s. If they're not tap dancing, there's something in the lab.",
+]
+1940 = [
+  "{count} movies from the 1940s. Open the blinds, it's daytime.",
+  "You live in the 1940s, where they wear hats indoors and nobody's telling the truth.",
+]
+1950 = [
+  "{count} movies from the 1950s. So many people dressed for dinner, nobody enjoying dinner.",
+  "The 1950s are yours. Widescreen, and a secret in the kitchen.",
+]
+1960 = [
+  "{count} movies from the 1960s. Sunglasses indoors, and you think that's normal.",
+  "Your decade's the 1960s. They drive off with no idea where they're going and you're in the back seat.",
+]
+1970 = [
+  "{count} movies from the 1970s. Everything's brown and the phone's tapped.",
+  "You live in the 1970s, where nobody ends the movie better off than they started.",
+]
+1980 = [
+  "That's {count} movies from the 1980s. You can say “back in my day” and nobody's going to check.",
+  "Your decade's the 1980s. I can hear the synths from here.",
+]
+1990 = [
+  "{count} movies from the 1990s. You still owe a late fee somewhere.",
+  "You live in the 1990s, and the answering machine's blinking. Get it, it could be important.",
+  "{count} movies from the 1990s. One cell phone and half of these plots are over.",
+]
+2000 = [
+  "{count} movies from the 2000s. If I checked under your couch I'd find a scratched DVD.",
+  "Your decade's the 2000s. Phones still flipped shut, and that's how you hung up on somebody.",
+  "The 2000s are home. Low-rise jeans, and somebody waiting for the internet to connect.",
+  "{count} movies from the 2000s. You rented at least one of those, you can say it.",
+]
+2010 = [
+  "{count} movies from the 2010s. It was yesterday, I know, but people are throwing theme parties.",
+  "Your decade's the 2010s, with the phone face down on the table and somebody hiding something.",
+  "{count} movies from the 2010s. In half of them somebody finds out from a text that popped up on a screen.",
+  "You live in the 2010s. Everybody has a beard and nobody picks up the phone.",
+  "The 2010s won. That blue light on everyone's face is a phone, I checked.",
+  "{count} movies from the 2010s. That's when you learned not to get up during the credits.",
+  "{count} movies from the 2010s. You watched half of them on a laptop with the brightness all the way up.",
+  "Your decade's the 2010s. Every trailer had an old song sung very, very slowly.",
+  "{count} movies from the 2010s. There's a drone shot in all of them, have you seen?",
+  "You live in the 2010s, on somebody else's streaming password.",
+]
+2020 = [
+  "{count} movies from the 2020s, and the decade's not even over. Get some sleep.",
+  "You live in the 2020s. The popcorn's still warm.",
+  "{count} movies from the 2020s. You were wearing a mask for at least one.",
+  "Your decade's the 2020s. Let it leave theaters before you start missing it.",
+  "{count} movies from the 2020s. You got to them before anybody could spoil them.",
+  "The 2020s are home. You haven't unpacked the boxes yet.",
+  "{count} movies from the 2020s. One of them's three hours long and you only got up once.",
+]
+other = [
+  "{count} movies from the {decade}. Somebody was still cranking the projector by hand.",
+  "Your decade's the {decade}. Bring a candle.",
+]
+
+[spans]
+long = [
+  "The oldest is *{oldest}*, from {year}. You had to ask the person in front to take off their hat.",
+  "And it goes back to {year}, with *{oldest}*. I had to double-check the date.",
+  "The furthest back you went was *{oldest}*. That's {span} years of movies, hope the remote has batteries.",
+]
+short = [
+  "Old movies aren't really you. The oldest one's *{oldest}*, from {year}.",
+  "The grandpa of this list is *{oldest}*. He still plays basketball.",
+]
+
+[countries]
+brief = [
+  "Just a layover in {country}. You didn't even have time to buy a magnet.",
+  "Your passport says {country}, stamped for one day.",
+  "You made a quick trip to {country} and didn't tell anybody.",
+]
+none = [
+  "It's all the United States. Not so much as a layover in Canada.",
+  "You never once left the United States. The roads are good, I get it.",
+]
+other = [
+  "{count} movies from {country}. There's got to be a postcard on your fridge.",
+  "There's a stamp that keeps repeating in your passport, and it says {country}.",
+  "And then, halfway down, {country}. More than once. I'd like to hear that story.",
+]
+GB = [
+  "{count} movies from the UK. Everybody's very polite and there's a dead man in the library.",
+  "There's a lot of UK in here. Whenever somebody doesn't want to answer, they put the kettle on.",
+  "The UK came up so much I went and got an umbrella.",
+  "{count} movies from the UK. A man says sorry, and then there's a war.",
+  "You're in the UK a lot. It's always drizzling and somebody's inherited the house.",
+]
+FR = [
+  "{count} movies from France. Somebody's smoking at a window in, I don't know, {count} of them.",
+  "You're in France a lot. Dinner lasts the whole movie and nobody passes the cheese.",
+  "There's so much France in here that I've started answering with a shrug.",
+  "{count} movies from France. They break up, run into each other at the bakery, and break up again.",
+]
+JP = [
+  "{count} movies from Japan. You take your shoes off to watch them.",
+  "Japan's all over this list. Sometimes it's swords, sometimes it's a family eating in silence, and the silence is worse.",
+  "{count} movies from Japan. In some of them a thing comes out of the sea, in others nobody admits they're sad.",
+  "Japan comes up a lot here. It made me want to have lunch by a train window.",
+]
+IT = [
+  "{count} movies from Italy. I can hear the argument from here.",
+  "Italy comes up plenty, everyone talking at once and you following just fine.",
+]
+KR = [
+  "{count} movies from South Korea. It starts with a family dinner and ends with you staring at the wall.",
+  "There's a lot of South Korea here. Not one of them ended the way it started.",
+]
+BR = [
+  "{count} movies from Brazil. At some point somebody dances and somebody loses everything, and it's the same guy.",
+  "There's plenty of Brazil on this list. You can feel the humidity.",
+  "{count} movies from Brazil. There's one you've recommended to everyone at work.",
+  "Brazil comes up a lot. Somebody yells from the front gate and you nearly answer.",
+  "{count} movies from Brazil. Nobody in them has ever eaten lunch quietly.",
+]
+DE = [
+  "{count} movies from Germany. That's a lot of long shadows, and you find them cozy.",
+  "Germany keeps coming up, always with somebody standing very still on a staircase.",
+]
+CA = [
+  "{count} movies from Canada. They apologize first, and then something horrible happens.",
+  "You're in Canada a fair bit. Bring a coat, and don't shake hands with any doctors.",
+]
+HK = [
+  "{count} movies from Hong Kong. If nobody's kicking, somebody's eating noodles at three in the morning.",
+  "Hong Kong came up so much that I'm hungry.",
+]
+ES = [
+  "{count} movies from Spain. The kitchen's red and the neighbor already knows.",
+  "Spain comes up a lot. Somebody shows up around dessert and tells everyone.",
+]
+IN = [
+  "{count} movies from India. At three hours each, you do the math.",
+  "There's plenty of India here. Move the coffee table, there's going to be dancing.",
+]
+MX = [
+  "{count} movies from Mexico. In a few of them the dead guy does most of the talking.",
+  "There's a fair amount of Mexico here, people fighting and setting the table at the same time.",
+]
+AR = [
+  "{count} movies from Argentina. The couple at the next table is breaking up and you've stopped eating to listen.",
+  "Argentina comes up a lot. Somebody orders a coffee and there goes the afternoon.",
+]
+SE = [
+  "{count} movies from Sweden. Gorgeous island, and somebody asks a hard question over coffee.",
+  "There's a lot of Sweden here. If a clock starts ticking, brace yourself.",
+]
+DK = [
+  "{count} movies from Denmark. If anybody taps a glass to make a speech, run.",
+  "Denmark comes up a lot. You keep accepting the party invitation, knowing what you know.",
+]
+AU = [
+  "{count} movies from Australia. The road's straight, and you trusted it.",
+  "There's plenty of Australia here. Fill the tank before you go.",
+]
+TW = [
+  "{count} movies from Taiwan. The rain has more lines than the cast.",
+  "Taiwan comes up a lot. Nobody's in a hurry, not even the traffic lights.",
+]
+IR = [
+  "{count} movies from Iran. A kid loses a notebook and you don't breathe for ninety minutes.",
+  "There's plenty of Iran here. The whole conversation's in the car, and I took the back seat.",
+]
+SU = [
+  "{count} movies from the Soviet Union. In at least one it rained indoors and nobody mentioned it.",
+  "There's a fair amount of Soviet Union here. Bring boots.",
+]
+
+[country_counts]
+few = [
+  "{count} countries. You could do it with a carry-on.",
+  "{count} countries, all told. You like the neighborhood.",
+]
+many = [
+  "You've been to {count} countries from that couch. Who waters your plants?",
+  "{count} countries, all told, and I had to look up about three of them.",
+]

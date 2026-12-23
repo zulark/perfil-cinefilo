@@ -11,6 +11,13 @@ class ErrorCode(StrEnum):
     FEED_INVALID = "feed_invalid"
     CATALOG_UNAVAILABLE = "catalog_unavailable"
     REFERENCE_UNAVAILABLE = "reference_unavailable"
+    CATALOG_ACCESS_DENIED = "catalog_access_denied"
+    TOO_FEW_FILMS = "too_few_films"
+    TOO_MANY_ANALYSES = "too_many_analyses"
+    ANALYSIS_NOT_FOUND = "analysis_not_found"
+    REQUEST_INVALID = "request_invalid"
+    PAGE_NOT_FOUND = "page_not_found"
+    INTERNAL_ERROR = "internal_error"
 
 
 class InputError(Exception):

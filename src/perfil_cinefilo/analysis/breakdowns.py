@@ -1,6 +1,6 @@
 import statistics
 from collections import Counter, defaultdict
-from collections.abc import Hashable, Iterable, Sequence
+from collections.abc import Hashable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
 from perfil_cinefilo.analysis.movements import MovementRule, movements_of
@@ -43,6 +43,16 @@ def presence_counts[Key: Hashable](groups: Iterable[Sequence[Key]]) -> dict[Key,
 
 def decade_of(year: int) -> int:
     return year - year % 10
+
+
+def home_decade(film_counts: Mapping[int, int]) -> int:
+    # A década com mais filmes; no empate, a mais antiga
+    return min(film_counts, key=lambda decade: (-film_counts[decade], decade))
+
+
+def oldest_of(dated: Iterable[Film]) -> Film:
+    # No mesmo ano, o mais conhecido
+    return min(dated, key=lambda film: (film.release_year or 0, -film.vote_count, film.tmdb_id))
 
 
 def breakdown(films: Iterable[Film], movement_rule: MovementRule | None = None) -> Breakdown:

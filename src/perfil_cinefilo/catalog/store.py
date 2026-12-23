@@ -1,4 +1,5 @@
 import sqlite3
+import threading
 from collections import defaultdict
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
@@ -18,6 +19,10 @@ from perfil_cinefilo.domain.film import (
 )
 
 SQLITE_PARAMETER_CHUNK = 500
+# Análises simultâneas gravam no mesmo arquivo, cada uma pela sua conexão
+SQLITE_BUSY_SECONDS = 30.0
+# A troca para WAL num catálogo novo não respeita o tempo de espera do SQLite: uma abertura por vez
+OPENING = threading.Lock()
 NAMED_LINKS = (("keyword", "movie_keyword", "keyword_id"), ("company", "movie_company", "company_id"))
 WIKIDATA_LINKS = (("movie_movement", "movement_qid"), ("movie_award", "award_qid"))
 
@@ -48,9 +53,10 @@ class CatalogStore:
     @classmethod
     def open(cls, path: Path) -> CatalogStore:
         path.parent.mkdir(parents=True, exist_ok=True)
-        connection = sqlite3.connect(path)
-        connection.execute("PRAGMA journal_mode = WAL")
-        return cls(connection)
+        with OPENING:
+            connection = sqlite3.connect(path, timeout=SQLITE_BUSY_SECONDS)
+            connection.execute("PRAGMA journal_mode = WAL")
+            return cls(connection)
 
     @classmethod
     def in_memory(cls) -> CatalogStore:
@@ -251,6 +257,27 @@ class CatalogStore:
                 "INSERT OR REPLACE INTO letterboxd_film (slug, tmdb_id, checked_at) VALUES (?, ?, ?)",
                 [(slug, tmdb_id, checked_at.isoformat()) for slug, tmdb_id in matches.items()],
             )
+
+    def person_photos(self, person_ids: Iterable[int]) -> dict[int, str | None]:
+        # None guarda uma pessoa já consultada que não tem foto; quem falta nunca foi consultado
+        photos: dict[int, str | None] = {}
+        for chunk in _chunks(person_ids):
+            photos.update(
+                self._select(
+                    "SELECT person_id, photo_path FROM person_photo WHERE person_id IN ({ids})", chunk
+                )
+            )
+        return photos
+
+    def save_person_photo(self, person_id: int, photo_path: str | None, checked_at: datetime) -> None:
+        with self._connection as connection:
+            connection.execute(
+                "INSERT OR REPLACE INTO person_photo (person_id, photo_path, checked_at) VALUES (?, ?, ?)",
+                [person_id, photo_path, checked_at.isoformat()],
+            )
+
+    def film_count(self) -> int:
+        return int(self._connection.execute("SELECT COUNT(*) FROM movie").fetchone()[0])
 
     def films(self, movie_ids: Iterable[int]) -> dict[int, Film]:
         films: dict[int, Film] = {}

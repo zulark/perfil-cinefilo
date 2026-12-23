@@ -3,11 +3,25 @@ export_invalid = "Esse arquivo não parece a exportação do Letterboxd. É o .z
 export_too_large = "Esse arquivo é maior do que uma exportação do Letterboxd costuma ser."
 export_corrupted = "Não deu pra abrir esse .zip. Baixa a exportação de novo e tenta outra vez."
 username_invalid = "Esse não parece um usuário do Letterboxd: são de 2 a 15 caracteres, só letras, números e _."
-profile_not_found = "Não achamos esse perfil. Confere o nome ou manda a exportação completa."
-letterboxd_unavailable = "O Letterboxd não respondeu agora. Tenta de novo, ou manda a exportação completa."
+profile_not_found = "Não achamos esse perfil, ou ele é privado. Confere o nome e tenta de novo."
+letterboxd_unavailable = "O Letterboxd não respondeu agora. Tenta de novo em alguns minutos."
 feed_invalid = "O Letterboxd mandou uma resposta que a gente não entendeu. Tenta de novo daqui a pouco."
 catalog_unavailable = "O catálogo de filmes não respondeu. Tenta de novo em um minuto."
 reference_unavailable = "A base de movimentos e prêmios não respondeu. O perfil sai sem essa parte por enquanto."
+catalog_access_denied = "O catálogo de filmes não liberou o acesso. É um problema nosso, não do seu perfil."
+too_few_films = "Reconhecemos poucos filmes na sua lista. Marca mais alguns no Letterboxd e volta aqui."
+too_many_analyses = "Tem gente demais na fila agora. Tenta de novo em um minuto."
+analysis_not_found = "Essa análise não existe mais. Faz de novo: o que já foi lido fica guardado e sai bem mais rápido."
+request_invalid = "O pedido chegou incompleto. Manda pelo menos o nome de usuário."
+page_not_found = "Essa página não existe."
+internal_error = "Alguma coisa quebrou aqui do nosso lado. Tenta de novo; se repetir, é com a gente."
+
+# Versões com os números, usadas quando o erro traz os detalhes
+[errors.detailed]
+too_few_films = "Só {count} filmes reconhecidos; a análise precisa de pelo menos {minimum}."
+
+[warnings]
+unmatched_films = "{count} filmes não foram reconhecidos e ficaram de fora."
 
 [cli]
 file_not_found = "Arquivo não encontrado: {path}"
@@ -82,16 +96,22 @@ no_population = "Ainda não há população calibrada. Rode a calibração prime
 reading = "{name}: {value} · percentil {percentile} · {pole} (força {strength})"
 small_sample = "{name}: sem valor (amostra de {sample}, mínimo {minimum})"
 not_calibrated = "{name}: {value} · sem população para comparar"
-too_few_films = "Só {count} filmes reconhecidos; a análise precisa de pelo menos {minimum}."
 
 [cli.calibrate]
 summary = "Perfis usados: {used} de {listed} com lista de filmes (fora: {skipped} com menos de {minimum} filmes)"
 written = "População {version} gravada em {path}"
 axis_title = "Distribuição por eixo (n · p10 · p50 · p90)"
 axis_line = "{name}: {sample} · {p10} · {p50} · {p90}"
-titles_title = "Títulos na população ({profiles} perfis; meta RN-46: até 12% cada, Sem Rótulo até 8%)"
+titles_title = "Polo mais forte de cada perfil ({profiles} perfis; referência: até 12% cada, Sem Rótulo até 8%)"
+leaders_title = "Temperamento na frente"
+conflicts_title = "Pares em conflito (os mais comuns)"
+no_conflict = "Sem conflito"
 detectors_title = "Taxa de disparo por detector (meta RN-58: entre 0,5% e 50%)"
 eligible = "Observações elegíveis por perfil: mediana {median}; perfis curtos (RN-59): {short} de {profiles}"
+selected = "Observações escolhidas por perfil: mediana {median}"
+
+[cli.serve]
+listening = "Lettergraph no ar em {address}. Ctrl+C para parar."
 
 [genres]
 28 = "Ação"
@@ -115,29 +135,15 @@ eligible = "Observações elegíveis por perfil: mediana {median}; perfis curtos
 37 = "Faroeste"
 
 [cli.analyze]
-title = "{title}"
-title_with_complement = "{title} · {complement}"
-untitled = "Sem Rótulo"
+findings_title = "Observações"
 short = "Perfil curto: só {count} observações passaram na régua."
 provisional = "Sem população calibrada: as surpresas são provisórias."
+traits_title = "Traços na frente (filmes · fatia · força)"
+trait_line = "{name} ({trait}): {count} · {share} · {strength}"
+temperaments_title = "Temperamentos (altura no radar · fatia · filmes)"
+temperament_line = "{name}: {level} · {share} · {count}"
 explain_title = "Todas as observações candidatas (surpresa · confiança · pontuação)"
 explain_line = "{mark} {detector}: {surprise} · {confidence} · {score} · {text}"
-
-[findings]
-director_never_disappoints = "Nunca deu menos de {lowest} pra {director}. {count} filmes, zero decepções."
-director_grudge = "{count} filmes de {director}, média {average}. E você continua vendo."
-women_directors = "{share} dos seus filmes têm direção de mulheres ({count} de {total})."
-hidden_treasure = "{film}: quase ninguém viu, e você deu {rating}. Alguém precisa espalhar a palavra."
-obscure_share = "{share} dos seus filmes são daqueles que quase ninguém viu."
-personal_canon = "O filme que só você ama: {film}. Você deu {rating}, e quase ninguém concorda."
-personal_heresy = "{rating} pra {film}, um dos queridinhos do público. Alguém precisava ter coragem."
-country_count = "{count} países em {total} filmes. Você já deu a volta ao mundo."
-language_count = "Seus filmes falam {count} idiomas. Legenda nunca foi problema."
-oldest_film = "Seu filme mais antigo é de {year}: {film}."
-silent_era = "{count} filmes mudos, a começar por {film}. Você escuta o que ninguém fala."
-longest_film = "{film}, {runtime}. Respeito."
-movement_passport = "Passou por {count} movimentos do cinema, de {first} a {second}."
-highbrow_lowbrow = "{highbrow}, 5 estrelas. {lowbrow}, 5 estrelas. Você contém multidões."
 
 [titles]
 untitled = "Sem Rótulo"

@@ -1,4 +1,5 @@
 import asyncio
+import threading
 
 import httpx
 import pytest
@@ -81,6 +82,45 @@ def test_gives_up_after_the_last_attempt():
 def test_rejected_token_is_a_configuration_error():
     with pytest.raises(TmdbAuthenticationError):
         details([httpx.Response(401)])
+
+
+def test_person_details_come_from_the_person_endpoint():
+    async def run():
+        async with httpx.AsyncClient() as http:
+            client = TmdbClient(http, "token-de-teste", RateLimiter(1000), max_attempts=1)
+            return await client.person_details(100), await client.person_details(404)
+
+    with respx.mock as router:
+        router.get(f"{API_BASE_URL}/person/100").mock(
+            return_value=httpx.Response(200, json={"id": 100, "profile_path": "/rosto.jpg"})
+        )
+        router.get(f"{API_BASE_URL}/person/404").mock(return_value=httpx.Response(404))
+        found, missing = asyncio.run(run())
+
+    assert found is not None and found["profile_path"] == "/rosto.jpg"
+    assert missing is None
+
+
+def test_rate_limiter_is_shared_by_event_loops_in_different_threads():
+    waits: list[float] = []
+
+    async def sleep(seconds: float) -> None:
+        waits.append(seconds)
+
+    limiter = RateLimiter(2, clock=lambda: 0.0, sleep=sleep)
+
+    async def take_two() -> None:
+        await limiter.acquire()
+        await limiter.acquire()
+
+    threads = [threading.Thread(target=lambda: asyncio.run(take_two())) for _ in range(3)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+
+    # Seis pedidos, duas fichas: os outros quatro reservam as próximas, uma a cada meio segundo
+    assert sorted(waits) == [0.5, 1.0, 1.5, 2.0]
 
 
 def test_rate_limiter_waits_when_the_bucket_is_empty():

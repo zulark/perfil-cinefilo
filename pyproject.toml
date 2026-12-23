@@ -5,8 +5,10 @@ description = "Perfil de cinéfilo a partir da exportação e do RSS do Letterbo
 requires-python = ">=3.14"
 dependencies = [
     "defusedxml>=0.7.1",
+    "fastapi>=0.121",
     "httpx>=0.28",
     "typer>=0.16",
+    "uvicorn>=0.38",
 ]
 
 [project.scripts]
@@ -52,6 +54,8 @@ strict = [
     "src/perfil_cinefilo/ingest",
     "src/perfil_cinefilo/tmdb",
     "src/perfil_cinefilo/enrich",
+    "src/perfil_cinefilo/presentation",
+    "src/perfil_cinefilo/service",
 ]
 
 [tool.importlinter]
@@ -73,6 +77,10 @@ forbidden_modules = [
     "perfil_cinefilo.tmdb",
     "perfil_cinefilo.cli",
     "perfil_cinefilo.settings",
+    "perfil_cinefilo.service",
+    "perfil_cinefilo.api",
+    "perfil_cinefilo.presentation",
+    "fastapi",
     "httpx",
     "typer",
     "defusedxml",

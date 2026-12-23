@@ -1,0 +1,1267 @@
+# Encantamento
+
+[fairy_tales]
+name = "Fairy tales"
+phrase = "fairy tales"
+short = "Don't eat the gingerbread"
+evidence = [
+  "Fairy tales are brutal, by the way. Kids left in the woods, an old lady preheating the oven, and there you are with *{film}*, perfectly comfortable.",
+  "After {count} fairy tales you still don't have a policy on apples from strangers.",
+  "Somebody did all the voices when they read to you at bedtime. That's how a person ends up at *{film}*.",
+  "There's always one simple rule. You saw how that went in *{film}*, and off you went to *{second_film}* hoping they'd follow it this time.",
+]
+guesses = [
+  "You say hello to frogs. Just in case.",
+  "You still wish at 11:11 and get annoyed when you catch it at 11:12.",
+]
+
+[magic]
+name = "Magic"
+phrase = "magic"
+short = "Do not read that out loud"
+evidence = [
+  "Somebody reads the old book out loud. You'd have read it out loud too, I can see *{film}* right here.",
+  "{count} movies with spells in them and not one person tested it on something small first.",
+  "If there'd been a locked cupboard in *{film}* or in *{second_film}*, you'd have had it open by lunch.",
+]
+guesses = [
+  "You've tried moving a cup with your mind. You gave it a good minute, too.",
+  "There's one card trick, and your whole family has seen it.",
+]
+
+[musicals]
+name = "Musicals"
+phrase = "musicals"
+short = "The whole street knows the steps"
+evidence = [
+  "Nobody rehearsed and the entire street knows the dance. You didn't even blink at *{film}*.",
+  "{count} musicals. How are the neighbors?",
+  "I was going to ask if you sing along, and then I saw *{film}* and *{second_film}* on the same list, so, no need.",
+  "When they go back to talking in *{film}* you check your phone. When the strings come in you put it down again.",
+]
+guesses = [
+  "You do the harmony in the shower. The shower has the melody.",
+  "An eleven-minute song is on your road trip playlist and skipping it is a whole discussion.",
+]
+
+[hand_drawn_animation]
+name = "Hand-drawn animation"
+phrase = "hand-drawn animation"
+short = "Somebody drew that smoke"
+evidence = [
+  "A person spent days on a puff of smoke that's on screen for two seconds. You saw the smoke in *{film}*. I know you did.",
+  "All I can think about with these {count} hand-drawn movies is everybody's wrists.",
+  "Put *{film}* on mute sometime, for the lines. Oh, you already have. Okay, do *{second_film}*.",
+]
+guesses = [
+  "The corner of your school textbook had a stick figure that could run.",
+  "Hands were too hard to draw, so everyone you drew had pockets.",
+]
+
+[anime]
+name = "Anime"
+phrase = "anime"
+short = "Subtitles on a school night"
+evidence = [
+  "You learned one word of Japanese from anime and you've been using it in the car. *{film}* can't have helped.",
+  "Somewhere between *{film}* and *{second_film}* you heard birds outside and thought, well, that's tomorrow.",
+  "{count} anime movies and a relative who still says “your cartoons”.",
+  "I can't swear there's food in *{film}*, but you came out of it hungry. A drawing of an egg has no business looking that good.",
+]
+guesses = [
+  "You skip every intro except the anime ones. Those get the full ninety seconds.",
+  "Instant ramen, but with an egg on top, because of a cartoon.",
+]
+
+[stop_motion]
+name = "Stop motion"
+phrase = "stop motion"
+short = "One puppet, one very long year"
+evidence = [
+  "They made *{film}* by nudging a puppet a hair at a time, and you sigh at the microwave.",
+  "Add up the years that went into these {count} stop motion movies. Now remember you ate chips through them.",
+  "Every so often you can spot a thumbprint on the clay. I spent *{film}* hunting for one, and then you hand me *{second_film}*, so there goes my evening.",
+]
+guesses = [
+  "Try throwing out a stuffed animal while it's looking at you. Exactly.",
+  "There's a little figure on your shelf and you say sorry when you dust it.",
+]
+
+[talking_animals]
+name = "Talking animals"
+phrase = "talking animals"
+short = "The cat has a few notes"
+evidence = [
+  "The animal talks in *{film}* and the story just keeps going. I'd have needed forty minutes on that alone.",
+  "You don't take advice from people. From a badger, though, you'd write it down, and that covers *{film}* and *{second_film}*.",
+  "With {count} talking animal movies behind you, if there's a cat in the house it's just waiting for an opening.",
+]
+guesses = [
+  "You greet the dog first and then the owner, if you remember there is one.",
+  "Pretty sure you've said excuse me to a pigeon.",
+]
+
+[christmas]
+name = "Christmas movies"
+phrase = "holiday movies"
+short = "One more string of lights"
+evidence = [
+  "It ends in a hug, they always end in a hug, and you didn't turn off *{film}* until you were sure. Neither did I.",
+  "That's {count} Christmas movies, and I refuse to believe they all happened in December.",
+  "Somebody from the big city has forgotten how to bake. You knew where that was going, you put on *{film}* anyway, and you got out the good blanket.",
+  "You're the house with the lights up in February, right? *{film}* and *{second_film}* on one list, I'm just asking.",
+]
+guesses = [
+  "You take Secret Santa more seriously than your actual job.",
+  "There's a cookie tin in your kitchen and it's full of thread.",
+]
+
+[witches]
+name = "Witches"
+phrase = "witches"
+short = "It was only tea, honestly"
+evidence = [
+  "An entire village with torches, over a cup of tea. I'm never on the village's side in a witch movie, and with *{film}* on your list, neither are you.",
+  "After {count} witch movies I don't think you're rooting for the village.",
+  "You left *{film}* wanting a cottage and a bad reputation. *{second_film}* didn't help.",
+]
+guesses = [
+  "That's a lot of candles for one blackout.",
+  "You don't believe in curses, but that plant died the week a certain cousin visited.",
+]
+
+# Romance
+
+[love_stories]
+name = "Love stories"
+phrase = "love stories"
+short = "Just say it already"
+evidence = [
+  "Two people talking on a street after midnight and you're in. *{film}* barely had to try.",
+  "{count} love stories. Do you need some water?",
+  "JUST SAY IT, and they don't say it. You like that part. You like the waiting, or you wouldn't have *{film}* and *{second_film}* here.",
+  "Was about to make fun of you for *{film}* and then I remembered the state of my pillow.",
+]
+guesses = [
+  "You missed your stop because two strangers were saying goodbye.",
+  "When a couple argues at the next table, you chew quieter.",
+  "Old texts get reread. Mostly your side, to see how it holds up.",
+]
+
+[romcoms]
+name = "Romcoms"
+phrase = "romcoms"
+short = "It was right there on the poster"
+evidence = [
+  "They end up together, that was on the poster, and you still watched *{film}* like it was the last inning.",
+  "Any one of these {count} romcoms could have been a text message.",
+  "Works at a magazine, lives in an apartment the size of a gym. You've seen *{film}* and *{second_film}* and never once brought up the rent.",
+  "Somebody always runs. Rain, traffic, doesn't matter. You'd have held the door for them in *{film}*.",
+]
+guesses = [
+  "I've seen you take a corner a little too fast with a stack of books.",
+  "Four paragraphs typed and deleted, and what you sent was “sounds good”.",
+]
+
+[forbidden_love]
+name = "Forbidden love"
+phrase = "forbidden love"
+short = "Two inches apart all evening"
+evidence = [
+  "Their hands almost touch and then they don't. You sat through that in *{film}* and signed up again for *{second_film}*.",
+  "Oh, *{film}* made you mad. They could've simply been left alone.",
+  "{count} movies about people who can't be together. Pick one where they can. One. As a treat.",
+  "Someone always comes down the hallway at that exact second. In *{film}* I'd have tripped them for you.",
+]
+guesses = [
+  "You knew about the two at work before the two at work did.",
+  "You're great with secrets. It's your face that tells people.",
+]
+
+[love_triangles]
+name = "Love triangles"
+phrase = "love triangles"
+short = "Table for two, party of three"
+evidence = [
+  "One of them was going to lose in *{film}*, and you'd already picked which one to feel bad for.",
+  "{count} love triangles. Sit the three of them down with some bread and we'd be out of there in an hour.",
+  "You switched sides halfway through *{film}*. It's fine, I switched three times in *{second_film}*.",
+]
+guesses = [
+  "Your food arrives and you're looking at what the next table got.",
+  "The line behind you at the ice cream place has made its peace.",
+]
+
+[period_romance]
+name = "Period romance"
+phrase = "period romance"
+short = "Nearly two hours for one hand"
+evidence = [
+  "Nearly two hours of letters and uncomfortable furniture so that, at the very end, somebody can touch somebody's hand. It works. It's infuriating. I get you and *{film}*.",
+  "They send a letter and wait three weeks. You've seen {count} of these and you can't handle being left on read.",
+  "Who's whose cousin in *{film}*? And in *{second_film}*? I get lost every time and you don't, and that worries me a little.",
+]
+guesses = [
+  "You've left a party with the words “I must take my leave”.",
+  "You'd write a great letter. You already bought the paper.",
+]
+
+[queer_cinema]
+name = "Queer cinema"
+phrase = "queer cinema"
+short = "It was all in that one look"
+evidence = [
+  "So much of *{film}* is in how somebody looks at somebody. I had to rewind. I don't think you did.",
+  "With {count} queer movies you could program a festival off this list alone. I'd take the nine o'clock.",
+  "You don't recommend *{film}* or *{second_film}* with a thumbs up. You send a voice memo, and it's four minutes long.",
+]
+guesses = [
+  "Two seconds of somebody looking at somebody, and you hit rewind.",
+  "There's a scene with no dialogue that you can describe start to finish.",
+]
+
+[weddings]
+name = "Weddings"
+phrase = "weddings"
+short = "Somebody hide the microphone"
+evidence = [
+  "Nobody gets married in peace in a movie. You watched *{film}* hoping someone would grab the microphone.",
+  "You could run a wedding by now. {count} movies, that's basically a certificate.",
+  "Between the party in *{film}* and the party in *{second_film}*, I want to know which one had the better food.",
+]
+guesses = [
+  "At weddings you sit near the kitchen, because that's where the trays come out.",
+  "You cry at the vows. You met the couple on Thursday.",
+]
+
+# Juventude
+
+[coming_of_age]
+name = "Coming of age"
+phrase = "coming-of-age stories"
+short = "Thirteen again, on purpose"
+evidence = [
+  "Thirteen is a terrible age. Your pants stop fitting every few weeks, nobody explains anything properly, and you went back for another look in *{film}*. Voluntarily.",
+  "{count} movies about growing up. Let me know when you get to one where they're good at it.",
+  "*{film}* reminded me of a nickname I'd managed to forget, so thanks. I'm saving *{second_film}* for a stronger week.",
+]
+guesses = [
+  "You still know your best friend's old phone number. The landline.",
+  "Ask you for the floor plan of a friend's childhood home and we'd get it, good couch included.",
+]
+
+[high_school]
+name = "High school movies"
+phrase = "high school movies"
+short = "Don't sit at that table"
+evidence = [
+  "You still carry a cafeteria tray like people are watching. I blame *{film}*.",
+  "By my count you've graduated {count} times.",
+  "Put the kids from *{film}* in homeroom with the kids from *{second_film}* and that teacher takes early retirement.",
+  "It's a makeover and all they did was take off the glasses. You went along with it in *{film}*, or in something a lot like it.",
+]
+guesses = [
+  "You dream there's a math test today and wake up looking for a pencil.",
+  "Your locker combination is still in your head, taking up space.",
+]
+
+[friendship]
+name = "Friendships"
+phrase = "great friendships"
+short = "They show up without texting"
+evidence = [
+  "I saw *{film}* on here and texted a friend I hadn't talked to since March. That's on you.",
+  "Not once in these {count} movies does a friend say “we should hang out sometime”. They just show up. Through the window, if it comes to that.",
+  "The gang from *{film}* would get along with the gang from *{second_film}*. I can already see the group chat and its stupid name.",
+]
+guesses = [
+  "Three of your friends' hoodies live at your place and nobody's asking for them.",
+  "It's been eight months of “we should get dinner” with somebody. Go get dinner.",
+]
+
+[summer]
+name = "Summers"
+phrase = "endless summers"
+short = "Bikes left out on the lawn"
+evidence = [
+  "You can smell the sunscreen in *{film}*.",
+  "They leave the bikes on the grass all night and the bikes are there in the morning. You believed that in *{film}*. That's sweet.",
+  "I picture you watching these {count} summer movies in January, under two blankets.",
+  "After *{film}* you wanted to quit everything and move to a beach, and *{second_film}* had nothing helpful to add.",
+]
+guesses = [
+  "Your beach towel lives in the car.",
+  "One of your bags still has sand in it from two summers ago.",
+]
+
+[road_trips]
+name = "Road movies"
+phrase = "road movies"
+short = "Windows down, map upside down"
+evidence = [
+  "Two people, one car, a bathroom every three hundred miles. I understand *{film}*, I understand you, I just wouldn't do it without air conditioning.",
+  "Put all {count} road trips end to end and you've crossed the country twice without paying for gas.",
+  "Someone gets out on the shoulder, furious, and the car rolls ten feet and waits. I thought about that when I saw *{film}* and *{second_film}* on the same list.",
+]
+guesses = [
+  "You have a ranking of gas station snacks and you're ready to defend it.",
+  "The music in the car is your department. There was a meeting about it.",
+]
+
+[rock_and_roll]
+name = "Rock and roll"
+phrase = "rock and roll"
+short = "The drummer is late again"
+evidence = [
+  "The band has broken up about {count} times across these {count} rock movies.",
+  "Every band has the one who writes the songs and the one who's late. You had them sorted in *{film}* before the first chorus.",
+  "If you ever played *{film}* and *{second_film}* on the same night, the people downstairs know your full name.",
+]
+guesses = [
+  "Red light, steering wheel, drum solo. The next car saw.",
+  "An old band shirt got demoted to pajamas and it's still the best shirt you own.",
+]
+
+[rebellion]
+name = "Rebellion"
+phrase = "rebellion"
+short = "Was told not to, did it"
+evidence = [
+  "Someone said no and they went and did it. That's *{film}*, and I know somebody with that habit.",
+  "You've watched people break the rules in {count} movies and you still put the shopping cart back where it goes.",
+  "They never show the part where you slam the door, storm out and come back for your keys. *{film}* didn't, as far as I remember, and neither did *{second_film}*.",
+]
+guesses = [
+  "You push doors marked pull. At this point it's on principle.",
+  "You skipped school once and you still tell the story.",
+]
+
+# Ironia
+
+[dark_comedy]
+name = "Dark comedy"
+phrase = "dark comedy"
+short = "Laughed at the wrong moment"
+evidence = [
+  "I laughed at *{film}* right when you shouldn't and looked around for a witness. Turns out it was you.",
+  "Someone died and you laughed. That's {count} movies now, I've been keeping notes.",
+  "*{film}* I understand. But you laughed at *{second_film}* and then had a normal dinner?",
+]
+guesses = [
+  "Bad news from you comes with a meme attached.",
+  "Your eulogy for somebody is half written and there's a good joke in it.",
+]
+
+[satire]
+name = "Satire"
+phrase = "satire"
+short = "Giant scissors, tiny ribbon"
+evidence = [
+  "*{film}* was supposed to be an exaggeration, and then you remembered a meeting you had on Monday.",
+  "Somebody is cutting a ribbon somewhere today, and after {count} satires you wouldn't survive the scissors.",
+  "Whoever wrote *{film}* was angry and so was whoever wrote *{second_film}*. I like work that gets done angry. Looks like you do too.",
+]
+guesses = [
+  "“Per my last email,” you said, out loud, to the cat.",
+  "I'd pay to hear the voice you use for company announcements.",
+]
+
+[absurdism]
+name = "Absurdism"
+phrase = "absurdism"
+short = "No, I can't explain it"
+evidence = [
+  "Don't ask me to explain *{film}*. You watched it, you laughed, you explain it.",
+  "They asked what it was about and every sentence you added made it worse. That was *{film}*, right?",
+  "You were still looking for the point during *{film}*. By *{second_film}* you'd let that go.",
+  "{count} movies that make no sense at all, and you bring them up at lunch in a completely normal tone.",
+]
+guesses = [
+  "The way you answer “good morning” stays with people.",
+  "You and one friend have a joke that's nine years old and never had a beginning.",
+]
+
+[parody]
+name = "Parodies"
+phrase = "parodies"
+short = "Said with a very straight face"
+evidence = [
+  "There's a gag going on in the back of *{film}* while the people in front look serious. You missed about four. Go back.",
+  "Out of {count} parodies, at least one you saw before the original. You can tell me.",
+  "The trouble with *{film}* and *{second_film}* is that you can't watch the serious version now. It's gone.",
+]
+guesses = [
+  "Commercials get dubbed in your house. With voices.",
+  "When you retell a movie, everybody in it gets an impression. It's one impression.",
+]
+
+[mockumentary]
+name = "Mockumentaries"
+phrase = "mockumentaries"
+short = "And then a look to camera"
+evidence = [
+  "For about ten minutes you thought *{film}* was real. Me too, let's keep that between us.",
+  "Somebody says something idiotic and looks at the camera. I could do three hours of that, and you've seen *{film}*, so we understand each other.",
+  "{count} fake documentaries. When the bank calls, you're the one asking the security questions.",
+  "I can only take so much secondhand embarrassment. Somewhere between *{film}* and *{second_film}* I got up for water. You stayed.",
+]
+guesses = [
+  "Your pet has a narrator. It's you, in the nature documentary voice.",
+  "When a meeting gets weird you look at a camera that isn't there.",
+]
+
+[slapstick]
+name = "Slapstick"
+phrase = "slapstick"
+short = "Ladder, bucket, here we go"
+evidence = [
+  "Somebody falls over in *{film}* and you were laughing before they landed.",
+  "People fall down in {count} of these, and I can't say a word because it works on me too.",
+  "A ladder and someone with their back turned. I know what's coming in *{film}*, I know what's coming in *{second_film}*, and I'm going to laugh anyway.",
+]
+guesses = [
+  "You laugh first and ask if they're okay after. Well after.",
+  "You tripped once and turned around to glare at the sidewalk.",
+]
+
+# Adrenalina
+
+[martial_arts]
+name = "Martial arts"
+phrase = "martial arts"
+short = "Sweep the yard, then we'll talk"
+evidence = [
+  "A good teacher explains nothing and hands you a broom. After *{film}* you swept the porch with more respect.",
+  "Twenty guys, and they attack one at a time, very politely. You've seen that in {count} movies and never said anything.",
+  "The punches in *{film}* sound like somebody slamming a fridge. Listen closely, it's the same fridge in *{second_film}*.",
+]
+guesses = [
+  "You close drawers with your foot, and you do the sound.",
+  "You caught something mid-fall and looked around for witnesses.",
+]
+
+[superheroes]
+name = "Superheroes"
+phrase = "superheroes"
+short = "The disguise is glasses"
+evidence = [
+  "Downtown gets flattened, and on Monday they're all back at the office. I brought it up after *{film}* and you'd already gone to bed.",
+  "{count} superhero movies, and glasses are still the best disguise we've got.",
+  "They get the powers and the first stop is a roof. Between *{film}* and *{second_film}* I lost count of roofs, and you'd be up there too.",
+  "Who pays for the parked cars in *{film}*?",
+]
+guesses = [
+  "You sit through the whole credits even after they told you there's nothing.",
+  "If you could fly, you'd use it to skip traffic.",
+]
+
+[spies]
+name = "Spies"
+phrase = "spies"
+short = "The newspaper is upside down"
+evidence = [
+  "Nobody sits on a park bench like that, with the newspaper at that height. You caught it right away in *{film}*.",
+  "{count} spy movies and one password for everything.",
+  "The waiter. After *{film}* you kept an eye on the waiter, and if *{second_film}* was the same week I doubt you went out to eat at all.",
+]
+guesses = [
+  "You've stood behind a plant to get out of saying hello to somebody.",
+  "You gave the coffee shop a fake name and then didn't answer to it.",
+  "Security cameras get a smile from you.",
+]
+
+[car_chases]
+name = "Car chases"
+phrase = "car chases"
+short = "No one ever uses a blinker"
+evidence = [
+  "Did you also spend *{film}* waiting for the two guys carrying a giant pane of glass? Where are they always going with that?",
+  "{count} car chases and not one person signals.",
+  "There's always a fruit stand. I spent *{film}* worried about the owner, and you went right ahead and put on *{second_film}*.",
+]
+guesses = [
+  "You back into parking spots for a quick getaway. From the supermarket.",
+  "The car ahead is slow off the green and you've already planned a route.",
+]
+
+[war]
+name = "War movies"
+phrase = "war movies"
+short = "Then it went quiet"
+evidence = [
+  "You got through *{film}* in one sitting and then stood in the kitchen for a while.",
+  "{count} war movies. I don't have a joke for this one, I just thought you should know I counted.",
+  "The noise stops and that's worse. I imagine the TV stayed off for a bit after *{film}*, and after *{second_film}* too.",
+]
+guesses = [
+  "You pause war movies to find the place on a map.",
+  "When somebody older starts a long story, you pull up a chair.",
+]
+
+[sports]
+name = "Sports movies"
+phrase = "sports movies"
+short = "Standing up in the living room"
+evidence = [
+  "Ten seconds left, the knee is bad, the dad who never comes to games is in the stands, and you, who couldn't explain one rule, were on your feet for the end of *{film}*. In the living room.",
+  "The coach starts yelling in the locker room and you'd go, for any team, in any weather. That's {count} times now.",
+  "There has to be a training montage in *{film}*, and in *{second_film}*. If there isn't, your brain added one.",
+]
+guesses = [
+  "One of your houseplants has heard the halftime speech.",
+  "Socks into the hamper count as a free throw. You missed. You went back to the line.",
+]
+
+[disasters]
+name = "Disaster movies"
+phrase = "disaster movies"
+short = "The scientist did warn them"
+evidence = [
+  "Somebody warned them. Somebody always warns them, and from *{film}* to *{second_film}* you kept telling the TV to listen.",
+  "The world has ended {count} times in your living room and the dog always makes it.",
+  "The building is coming down and someone goes back for a photograph. It's always a photograph. If they did that in *{film}*, you yelled.",
+]
+guesses = [
+  "You know where the flashlight is. The batteries are a separate issue.",
+  "On planes you read the safety card all the way to the slide.",
+  "The sea looked calm and you said “too calm”.",
+]
+
+[samurai]
+name = "Samurai"
+phrase = "samurai movies"
+short = "Long silence, short fight"
+evidence = [
+  "Two samurai stand there so long you check if it's buffering. I checked twice during *{film}*.",
+  "I feel like I should take my shoes off to look at a list with {count} samurai movies on it.",
+  "How long can somebody hold a sword without drawing it? You checked in *{film}* and went back to check in *{second_film}*.",
+]
+guesses = [
+  "Nobody needs to carry a closed umbrella the way you do.",
+  "You slice an onion with a lot of ceremony for somebody making instant noodles.",
+]
+
+[westerns]
+name = "Westerns"
+phrase = "westerns"
+short = "The whole town shut its windows"
+evidence = [
+  "Nothing is said for five minutes. Somebody fixes their hat. You, watching *{film}*, forgot to blink.",
+  "{count} westerns and I've yet to see someone finish a bath in peace.",
+  "A stranger rides in about some old business and the town closes up. You've been through *{film}* and *{second_film}*, you know which window is yours.",
+]
+guesses = [
+  "You open bakery doors with both hands, like it's a saloon.",
+  "In an argument you go quiet and squint until they apologize.",
+]
+
+# Outros mundos
+
+[space]
+name = "Space voyages"
+phrase = "space voyages"
+short = "Very far from the car"
+evidence = [
+  "The oxygen runs low at some point, it always does, and you watched *{film}* taking small breaths to help.",
+  "{count} trips to space and you can't find your car at the mall.",
+  "Somebody always goes outside with a wrench. You'd have said don't in *{film}*, and a lot louder in *{second_film}*.",
+]
+guesses = [
+  "Would somebody please ask you to name one of Saturn's moons. You've been waiting for years.",
+  "As far as you're concerned, Pluto still counts.",
+]
+
+[time_travel]
+name = "Time travel"
+phrase = "time travel"
+short = "Don't touch anything. Too late"
+evidence = [
+  "You drew *{film}* on a piece of paper to work it out. It's still around somewhere, with one arrow that goes nowhere.",
+  "Not a single person in {count} time travel movies goes back for their grandmother's cooking.",
+  "They were told not to touch anything and it took three minutes. You saw that in *{film}*, then you saw *{second_film}*, and you still think you'd be fine.",
+]
+guesses = [
+  "You've already picked the day you'd go back to. It came to you doing the dishes.",
+  "You left a note for tomorrow's you, and tomorrow's you ignored it.",
+]
+
+[dystopia]
+name = "Dystopias"
+phrase = "dystopias"
+short = "Your call is important to us"
+evidence = [
+  "The minute a calm voice comes over the loudspeaker, I'm leaving. You stayed to the end of *{film}*.",
+  "{count} futures and not one houseplant.",
+  "The scary part is recognizing the form. You recognized it in *{film}*, and since *{second_film}* you've been giving the turnstile at work a look.",
+]
+guesses = [
+  "You actually read the terms and conditions once. It shows.",
+  "There's a sticker over your laptop camera. It's a little banana.",
+]
+
+[artificial_intelligence]
+name = "Artificial intelligence"
+phrase = "thinking machines"
+short = "It paused before answering"
+evidence = [
+  "The machine pauses before it answers and you're on its side. *{film}* didn't have to push.",
+  "After {count} movies with machines that think, you say please to the ATM.",
+  "They always give the robot a nice voice, and that's how they get us. You fell for it in *{film}* and then went and fell for it in *{second_film}*.",
+]
+guesses = [
+  "Your robot vacuum has a name. If you don't own one, the name is ready.",
+  "When the GPS says it's recalculating, you apologize.",
+]
+
+[aliens]
+name = "Aliens"
+phrase = "aliens"
+short = "All that way for a cornfield"
+evidence = [
+  "They come from another galaxy, who knows how many years in the dark, burning a fuel we can't even picture, and they land in a field. If you worked out why in *{film}*, call me.",
+  "I went through all {count} of your alien movies and I still can't tell if you're rooting for us.",
+  "If they landed tomorrow you'd ask if there's room. Neither *{film}* nor *{second_film}* talked you out of it.",
+]
+guesses = [
+  "Ten minutes staring at a light in the sky. It was a streetlamp.",
+  "After {count} alien movies you know what you'd say when the hatch opens.",
+]
+
+[post_apocalypse]
+name = "Post-apocalypse"
+phrase = "post-apocalyptic movies"
+short = "World's over, hair looks great"
+evidence = [
+  "The world ends and the hair stays fantastic. I'm going to rewatch *{film}* just to check.",
+  "You've been through {count} ends of the world and I'd still worry about who waters your plants.",
+  "You've seen *{film}* and *{second_film}*, so you've picked your supermarket. Which one is it? I'll bring batteries.",
+  "Canned peaches. It's always canned peaches. You went and looked in the pantry after *{film}*, didn't you?",
+]
+guesses = [
+  "We should talk about the twelve empty yogurt tubs.",
+  "You know which friend can start a fire and you've been nicer to them lately.",
+]
+
+[cyberpunk]
+name = "Cyberpunk"
+phrase = "cyberpunk"
+short = "Raining on the noodle stand"
+evidence = [
+  "They invented everything and never fixed the leak. You came out of *{film}* ready to move in, bucket and all.",
+  "{count} cities of the future and not one sunny afternoon.",
+  "A jacket. That's what you wanted when *{film}* ended. When *{second_film}* ended you wanted the same jacket, but wet.",
+]
+guesses = [
+  "There's a nest of cables behind your TV and you've agreed to leave each other alone.",
+  "Everything you own is in dark mode. The calculator is in dark mode.",
+]
+
+[epic_fantasy]
+name = "Epic fantasy"
+phrase = "epic fantasy"
+short = "There's a map in the front"
+evidence = [
+  "I paused *{film}* to write down who was king of what. You didn't pause. You knew.",
+  "They walk. Boy, do they walk. I'd say two thirds of these {count} fantasy movies is people going up a hill, and not one complaint out of you.",
+  "To save the kingdom they went and picked the one who wanted lunch. That'd be you, in *{film}* and in *{second_film}*.",
+]
+guesses = [
+  "Your wi-fi is named after a kingdom.",
+  "You called a detour a side quest. In front of people.",
+]
+
+[giant_monsters]
+name = "Giant monsters"
+phrase = "giant monsters"
+short = "Sorry about the bridge"
+evidence = [
+  "Somehow the buildings always pay for it. Did you feel bad for the bridge in *{film}* too?",
+  "There are {count} giant monsters on this list and you rooted for every one of them, don't even start.",
+  "First the water in the glass shakes. Since *{film}* and *{second_film}* you look at the glass whenever a truck goes by.",
+]
+guesses = [
+  "You build sandcastles for the ending.",
+  "Put you next to a model train set and you'll lean over it and make the noise.",
+]
+
+# Realidade
+
+[documentaries]
+name = "Documentaries"
+phrase = "documentaries"
+short = "Okay, so, about eels"
+evidence = [
+  "You knew nothing about the subject of *{film}* and now you won't shut up about the subject of *{film}*.",
+  "It starts at dinner. Someone says something harmless about fish, and you, with {count} documentaries behind you, take a breath, and they realize they're not getting home before midnight.",
+  "I don't know what *{film}* has to do with *{second_film}* and I don't think you do either. It was there, you pressed play.",
+]
+guesses = [
+  "You checked one thing on your phone and at 2 a.m. you were reading about lighthouses.",
+  "Whoever sits next to you at lunch is getting at least one of these {count} documentaries.",
+]
+
+[true_stories]
+name = "True stories"
+phrase = "true stories"
+short = "Wait, that actually happened?"
+evidence = [
+  "It says based on a true story and you sit up straight. You did it for *{film}*.",
+  "That text at the end, where they tell you what happened to everybody, goes by too fast. If *{film}* had one, you rewound it.",
+  "“Inspired by” and “based on” are two different things, and you checked which one *{film}* was. *{second_film}* too.",
+  "{count} true stories. In how many did you say “no way that happened” out loud?",
+]
+guesses = [
+  "You told the whole real story at lunch and somebody asked “okay, but how was the movie?”",
+  "You ask cab drivers how long they've been driving, and you listen to the whole answer.",
+]
+
+[biographies]
+name = "Biopics"
+phrase = "biopics"
+short = "Fake nose, real tears"
+evidence = [
+  "A rubber nose and one childhood scene, that's all it takes to make you cry. I won't even ask about *{film}*.",
+  "{count} entire lives, about two hours each, and you have laundry to fold.",
+  "You stick with the relative no one listens to. There was one in *{film}*, there's bound to be one in *{second_film}*, over in the corner.",
+]
+guesses = [
+  "You know who'd play you in the movie, and you know it's generous.",
+  "With a biography you start at the photos in the middle.",
+]
+
+[politics]
+name = "Political cinema"
+phrase = "political cinema"
+short = "Whispering in good suits"
+evidence = [
+  "Two people in suits start whispering and you lean in. You must've watched *{film}* from about a foot away.",
+  "In {count} movies they've decided everything in a closed room. Could somebody open a window.",
+  "I lost track of who was lying in *{film}*, and with *{second_film}* I stopped trying. I assume you made a chart.",
+]
+guesses = [
+  "In meetings you watch whoever went quiet.",
+  "You read the whole article. Then you read the comments.",
+]
+
+[social_injustice]
+name = "Social injustice"
+phrase = "movies about injustice"
+short = "And they got away with it"
+evidence = [
+  "*{film}* ended and you sat there holding the remote, not pressing anything.",
+  "You've got {count} movies about injustice here, and you didn't put on a single one to relax.",
+  "The anger from *{film}* comes to bed with you. You watched *{second_film}* knowing that.",
+]
+guesses = [
+  "When a movie makes you angry, you do the dishes without music.",
+  "In the fancy dinner scene you're watching whoever carries the plates.",
+]
+
+[concert_films]
+name = "Concert films"
+phrase = "concert films"
+short = "Front row, no bathroom line"
+evidence = [
+  "You clapped at the end of *{film}*. At home. It's okay, so did I.",
+  "{count} concerts and you never had to find parking.",
+  "The best part is when somebody in the band messes up and laughs. You rewind it in *{film}* and go hunting for one in *{second_film}*.",
+]
+guesses = [
+  "You sing the guitar solo. With your mouth.",
+  "You filmed an entire show on your phone and you've never opened the file.",
+]
+
+# Crime
+
+[gangsters]
+name = "Gangsters"
+phrase = "gangsters"
+short = "Respect, with your mouth full"
+evidence = [
+  "Somebody talks about respect with a mouth full of pasta, an uncle laughs too loud, a kid runs through the room, and five minutes later it's all gone wrong. *{film}* left you hungry and nervous.",
+  "Everybody in these {count} mob movies has a nickname. I've been thinking about yours.",
+  "It doesn't end well, you know it doesn't, and you still went from *{film}* to *{second_film}* full of hope.",
+]
+guesses = [
+  "That's your seat at the family table. Someone sat in it once.",
+  "The toaster broke and you said you'd take care of it. In that voice.",
+]
+
+[serial_killers]
+name = "Serial killers"
+phrase = "serial killers"
+short = "Such a quiet neighbor"
+evidence = [
+  "It's always the quiet one with the perfect lawn. Since *{film}* you don't trust a perfect lawn.",
+  "You've seen {count} serial killer movies and you sleep fine. You do sleep fine?",
+  "You paused *{film}* to check the window was locked. It was. And then you put on *{second_film}*, I don't know why.",
+  "Show you a wall with photos and string on it and you'll pause to read the wall. I'd guess *{film}* took you an extra twenty minutes.",
+]
+guesses = [
+  "Your bedtime story is a true crime podcast.",
+  "You text a friend the license plate of your ride, and then the color of the seats.",
+]
+
+[whodunits]
+name = "Whodunits"
+phrase = "whodunits"
+short = "Nobody leaves this room"
+evidence = [
+  "I had my money on the butler in *{film}*. I don't even remember if there was a butler.",
+  "Get the suspects from all {count} murder mysteries into one drawing room and we're going to need chairs.",
+  "Don't tell me how *{second_film}* ends. You already told me how *{film}* ends.",
+]
+guesses = [
+  "You know who finished the milk and you're waiting for them to come forward.",
+  "You announce the killer halfway through. Wrong. You announce another one.",
+]
+
+[heists]
+name = "Heists"
+phrase = "heists"
+short = "One last job, again"
+evidence = [
+  "If they explain the whole plan first, it goes wrong. That's the law. You sat through *{film}* waiting for the part they left out.",
+  "{count} heists on this list and you can't open a bag of chips without waking the house.",
+  "My favorite part is getting the team together, there's the one who quit the business, there's the one with the computers, there's a cousin who wasn't invited, and for all I care *{film}* could be only that, and *{second_film}* too.",
+]
+guesses = [
+  "One second left on the microwave and you get there before the beep.",
+  "Your barbecues come with a spreadsheet.",
+]
+
+[neo_noir]
+name = "Neo-noir"
+phrase = "neo-noir"
+short = "Terrible idea, great lighting"
+evidence = [
+  "Somebody takes a ride they shouldn't in *{film}*, or am I mixing things up? There's always a ride.",
+  "People sitting in a parked car at night, making a bad decision. Times {count}.",
+  "It's late, it's raining, somebody needs money by tomorrow, somebody gorgeous turns up with an awful proposal, and there you are at *{film}* saying don't, don't, don't, and hoping they do.",
+  "You got attached in *{film}* and paid for it. You went into *{second_film}* without learning any names.",
+]
+guesses = [
+  "You like the city at 3 a.m., when the traffic lights give up and blink.",
+  "You pick the diner with the best sign. The food is whatever.",
+]
+
+[film_noir]
+name = "Film noir"
+phrase = "film noir"
+short = "Blinds half shut, as usual"
+evidence = [
+  "They walk in, light a cigarette, you can tell they're trouble, and in *{film}* you liked them immediately.",
+  "Across all {count} noirs, the ceiling light has not been used.",
+  "I trusted somebody in *{film}*. By *{second_film}* you'd already warned me.",
+]
+guesses = [
+  "Your place is all lamps. Guests trip.",
+  "You've walked in the rain with an umbrella in your bag, because of how it looked.",
+]
+
+[revenge]
+name = "Revenge"
+phrase = "revenge stories"
+short = "There's a list, it's laminated"
+evidence = [
+  "They always pick on the quiet one. You put on *{film}* and sat there with your arms crossed, waiting for them to find out.",
+  "{count} revenge movies and you say you're over it, you barely remember.",
+  "Revenge is a lot of admin. Somebody in *{film}* clearly had nothing else on the calendar, and things look pretty open in *{second_film}* as well.",
+]
+guesses = [
+  "Somebody kept your pen in seventh grade and I bet you still have a name.",
+  "Your idea of revenge is recommending a four-hour movie.",
+]
+
+[prison]
+name = "Prison movies"
+phrase = "prison movies"
+short = "Counting days on the wall"
+evidence = [
+  "Somebody saves somebody a seat at lunch and that's it, you're gone. *{film}* plays dirty.",
+  "You've sat through {count} prison movies and you can't get out of one group chat.",
+  "You lost track of what day it was during *{film}*, and then you went straight into *{second_film}*.",
+]
+guesses = [
+  "In long meetings you look at the air vent and do the math.",
+  "The DMV line is where you make friends.",
+]
+
+[courtrooms]
+name = "Courtroom dramas"
+phrase = "courtroom dramas"
+short = "One more question, Your Honor"
+evidence = [
+  "One question too many in a courtroom and your phone goes face down. I doubt you touched it during *{film}*.",
+  "You objected, out loud, during *{film}*. Sustained.",
+  "{count} trials, and an argument with you about the trash comes with exhibits.",
+  "I'd love to see you on a jury. You changed your mind three times over *{film}*, twice more over *{second_film}*, and you'd still ask to hear it all again.",
+]
+guesses = [
+  "Screenshots with the date showing. For later.",
+  "I can hear you saying “let the record show” during a board game.",
+]
+
+# Medo
+
+[slashers]
+name = "Slashers"
+phrase = "slashers"
+short = "Running upstairs, again"
+evidence = [
+  "{count} slashers and nobody has ever run out the front door. It's always up the stairs.",
+  "Why do they always split up? Everybody goes together. Everybody goes to the bathroom together if it comes to that. You told the TV all this during *{film}*.",
+  "You know who dies first. You called it in *{film}*, you called it in *{second_film}*, and I don't know if that's a gift, but congratulations.",
+  "When they say “I'll be right back” in a slasher, you cover your face. I'm not even sure they said it in *{film}*, your hands were already up.",
+]
+guesses = [
+  "The elevator opens empty and you wait for the next one.",
+  "You never say “I'll be right back”. Ever.",
+  "A remote cabin at a discount doesn't even get a click.",
+]
+
+[gore]
+name = "Fake blood"
+phrase = "fake blood"
+short = "Two buckets of corn syrup"
+evidence = [
+  "I watched *{film}* through my fingers. You were probably eating.",
+  "There must be eighty gallons of corn syrup in these {count} bloody movies.",
+  "At first it's “oh no”, later it's “how did they do that”, and one day you skip the “oh no”. *{film}* and *{second_film}* ruined you.",
+]
+guesses = [
+  "Spaghetti with red sauce during a bloody movie, no problem at all.",
+  "Your Halloween costume needs a plumber afterward.",
+]
+
+[supernatural_horror]
+name = "Supernatural horror"
+phrase = "supernatural horror"
+short = "Who left the hall light on"
+evidence = [
+  "In the middle of *{film}* you got up to see if that was the faucet. It was. You turned it off and ran back.",
+  "You don't believe in ghosts in the daytime. Come find me at night, {count} movies in, and we'll talk.",
+  "Lights on, volume low, the bedroom door open enough to see the hall but not much of it. That's how you watched *{film}*. *{second_film}* was worse.",
+]
+guesses = [
+  "Your foot stays under the covers. In July, too.",
+  "At night you walk past the mirror without looking.",
+  "Something went missing at home and you asked for it back, out loud.",
+]
+
+[haunted_houses]
+name = "Haunted houses"
+phrase = "haunted houses"
+short = "Four bedrooms, one taken"
+evidence = [
+  "A house that cheap has a reason. If the people in *{film}* had called you before signing, that's a different movie.",
+  "{count} families who won't leave because the movers were expensive.",
+  "If you had to move into a haunted house, *{film}* looks like it has more closet space, but *{second_film}* is probably quieter until about 3 a.m.",
+  "Whose room is that at the end of the hall? You spent all of *{film}* on that, holding a pillow.",
+]
+guesses = [
+  "You ask the realtor who used to live there. And why they left.",
+  "You know every creak in your floor. When there's a new one, you sit up.",
+]
+
+[zombies]
+name = "Zombies"
+phrase = "zombies"
+short = "Slow, but they get there"
+evidence = [
+  "Someone's always hiding the bite. You spent *{film}* looking at sleeves.",
+  "{count} zombie movies, and your plan is still your mom's house.",
+  "The zombies in *{film}* I think you could outwalk. The ones in *{second_film}*, I'm less sure, and you're sitting there so calm.",
+]
+guesses = [
+  "If it's zombies, it's settled who drives and who carries the dog.",
+  "After {count} zombie movies, a hardware store counts as an outing.",
+]
+
+[vampires]
+name = "Vampires"
+phrase = "vampires"
+short = "Only comes in if you ask"
+evidence = [
+  "Vampires ask before they come in, and you'd say yes. Don't lie to me, *{film}* is right here.",
+  "Living forever and having nothing to do on a Wednesday afternoon. I've been thinking about that since *{film}*.",
+  "If it's eternity with the crowd from *{film}* or the crowd from *{second_film}*, you have your answer ready.",
+  "{count} vampire movies. The garlic in your house goes in the pasta.",
+]
+guesses = [
+  "It's a sunny Sunday and your curtains are closed.",
+  "Around eleven at night you start working properly.",
+]
+
+[found_footage]
+name = "Found footage"
+phrase = "found footage"
+short = "Put the camera down and run"
+evidence = [
+  "Drop the camera and run, you told the TV during *{film}*. They did not drop the camera.",
+  "{count} movies shot by people who should've been running.",
+  "The picture shakes like that and you start searching the dark corners. I swear there was something in *{film}*. In *{second_film}* I think it was a chair.",
+]
+guesses = [
+  "There's an eighteen-minute video on your phone of the inside of your pocket.",
+  "If your building let you watch the lobby camera, you would.",
+]
+
+[psychological_horror]
+name = "Psychological horror"
+phrase = "psychological horror"
+short = "Something's off in here"
+evidence = [
+  "Nothing has happened yet in *{film}* and your shoulders are up by your ears.",
+  "“Everything's fine,” somebody says, in {count} different movies. It was not fine.",
+  "You didn't get the ending of *{film}* either, right? And then you put on *{second_film}* to unwind. Great plan.",
+]
+guesses = [
+  "When somebody says they're fine, you ask again.",
+  "Move one chair and you'll stop in the doorway and look at it.",
+]
+
+[body_horror]
+name = "Body horror"
+phrase = "body horror"
+short = "That wasn't there yesterday"
+evidence = [
+  "It always starts as a little spot. I wouldn't eat anything during *{film}*. You did.",
+  "A hand is turning into something else and you're about four inches from the screen. {count} movies like that.",
+  "Don't describe *{film}* to anybody at lunch. *{second_film}*, don't describe at dinner either.",
+]
+guesses = [
+  "Lunch and a surgery video. No problem.",
+  "You clap for a rubber monster. For a computer one, you file a complaint.",
+]
+
+[folk_horror]
+name = "Folk horror"
+phrase = "folk horror"
+short = "Lovely village, don't stay"
+evidence = [
+  "The villagers are smiling too much. Since *{film}* I won't even take a glass of water.",
+  "{count} movies where they could've turned the car around.",
+  "There's a party, the kids are in white, everybody's lovely, the phone has no signal, the car's acting up, and you're at *{film}* packing the bag for them in your head.",
+  "If they hand you a flower crown, go. *{film}* told you that, and *{second_film}* told you to park facing the road.",
+]
+guesses = [
+  "At a bonfire, you keep an eye on how big it's getting.",
+  "You read the entire festival flyer before you say yes.",
+]
+
+[survival_horror]
+name = "Survival horror"
+phrase = "survival horror"
+short = "No signal, four percent battery"
+evidence = [
+  "You got up for water during *{film}* and felt bad about having water.",
+  "Somebody's phone dies. That's {count} movies. Bring a charger, they're tiny.",
+  "I wouldn't make it past the first ten minutes of *{film}*. *{second_film}*, fifteen, with the right shoes. You'd have found rope by then and drawn a map.",
+]
+guesses = [
+  "There's duct tape in your bag and you can't say why.",
+  "You buy boots with an escape in mind.",
+]
+
+# Melancolia
+
+[grief]
+name = "Grief"
+phrase = "movies about grief"
+short = "The coat still on its hook"
+evidence = [
+  "The coat is still on the hook and nobody can bring themselves to move it. Movies about grief know that coat. You took your time with *{film}*.",
+  "There are {count} movies about grief here. I went through them slowly.",
+  "You don't put something else on right after *{film}*. *{second_film}* waited another week, and I think you did it that way too.",
+]
+guesses = [
+  "After a sad movie you walk around the block before going in.",
+  "The credits finish and your phone is still face down.",
+]
+
+[loneliness]
+name = "Loneliness"
+phrase = "movies about loneliness"
+short = "One lit window, very late"
+evidence = [
+  "Someone eats dinner standing up, at the sink, and nobody explains it. You like it when they leave that alone. I was glad to find *{film}* here.",
+  "{count} movies where somebody sets the table for one. I want to ring the doorbell.",
+  "I'd like to introduce whoever's in *{film}* to whoever's in *{second_film}*. I think they'd get along.",
+]
+guesses = [
+  "At a party you go talk to whoever's holding a cup in the corner.",
+  "Walking at night, you look up at lit windows and make up who lives there.",
+]
+
+[family_wounds]
+name = "Family wounds"
+phrase = "family wounds"
+short = "Dinner, and no one looks up"
+evidence = [
+  "It starts over the potatoes, then somebody brings up a birthday from fifteen years ago, and by then no one at that table is talking about potatoes. *{film}* must've been a long dinner.",
+  "{count} Sunday dinners. I know where everyone sits by now.",
+  "They needed to talk, that family in *{film}*. The one in *{second_film}* too, but clear the plates first.",
+]
+guesses = [
+  "In family movies you keep an eye on the uncle who hasn't said anything.",
+  "In a dinner scene you know there's a fight coming before the forks go down.",
+]
+
+[nostalgia]
+name = "Nostalgia"
+phrase = "nostalgia"
+short = "Missing a phone with a cord"
+evidence = [
+  "You got homesick for a kitchen in *{film}*. You've never been in that kitchen.",
+  "You miss {count} different eras, and I don't see how you could remember all of them.",
+  "Childhood in a movie is always five in the afternoon. Could be *{film}*, could be *{second_film}*, it's that same light. Mine had mosquitoes.",
+]
+guesses = [
+  "You keep a broken radio because of how the button clicks.",
+  "One of your stories gets better every time you tell it.",
+]
+
+[marriages_in_crisis]
+name = "Marriages in crisis"
+phrase = "marriages in crisis"
+short = "This is about the towel"
+evidence = [
+  "It always starts with a wet towel on the bed, and next thing you know they're arguing about a vacation from ten years ago. I saw *{film}* on your list and went looking for the towel.",
+  "{count} marriages coming apart and I know all the kitchens.",
+  "You sided with one of them in *{film}*, then with the other one. By *{second_film}* you just wanted to leave their house.",
+  "“I'm fine,” somebody says, loading the dishwasher very loudly. You'd stop chewing for that. I bet you did in *{film}*.",
+]
+guesses = [
+  "When a couple fights on screen you turn it down, for the neighbors.",
+  "The couple in the movie puts the groceries away without talking, and you know it's over.",
+]
+
+[small_towns]
+name = "Small towns"
+phrase = "small towns"
+short = "Everybody knows what you bought"
+evidence = [
+  "A strange car drives through and the whole town goes to the window. In *{film}* you went too.",
+  "After {count} small town movies you know who runs the pharmacy.",
+  "Someone swears they're leaving town. You believed it in *{film}*, and you had the nerve to believe it again in *{second_film}*.",
+]
+guesses = [
+  "On back roads you wave by lifting one finger off the wheel.",
+  "You get the whole street's news in the checkout line and you say you don't gossip.",
+]
+
+# Inquietação
+
+[surrealism]
+name = "Surrealism"
+phrase = "surrealism"
+short = "The door opened on the sea"
+evidence = [
+  "Someone asked you what *{film}* was about and you did a thing with your hand.",
+  "A door opens onto a place it shouldn't. {count} movies of that.",
+  "If *{film}* makes sense to you, call me. If *{second_film}* does too, don't.",
+  "I didn't get *{film}*, I told a friend about it, they didn't get it either, and that night I dreamed a scene I'm not even sure is in the movie.",
+]
+guesses = [
+  "You left one shoe in the hallway for a week to see what would happen.",
+  "Your grocery list has had a word on it that you couldn't explain.",
+]
+
+[experimental_cinema]
+name = "Experimental cinema"
+phrase = "experimental cinema"
+short = "Twenty minutes of a wall"
+evidence = [
+  "Nothing happens, nothing happens, and then the light changes and you sit up. That's how I picture you with *{film}*.",
+  "{count} experimental films and you still tell friends “it's short” to get them to watch.",
+  "Try telling somebody about *{film}*. There's a noise, right? *{second_film}* also has a noise. Different noise.",
+]
+guesses = [
+  "The washing machine has a little window and you've watched a full cycle.",
+  "Tell me about the wall movie again. You defend it so well.",
+]
+
+[dreams]
+name = "Dreams"
+phrase = "dreams"
+short = "The elevator was my grandmother"
+evidence = [
+  "You know when you're in your house but there's an extra room? That was *{film}*.",
+  "Somebody wakes up in {count} movies here, and each time I wait for them to wake up again.",
+  "If you dozed off for a few minutes of *{film}*, it didn't change a thing. For *{second_film}* I'd recommend dozing off.",
+]
+guesses = [
+  "You wake up from a good dream and lie back down fast to catch it.",
+  "Breakfast with you includes last night's dream. In order.",
+]
+
+[philosophical]
+name = "Philosophical cinema"
+phrase = "philosophical cinema"
+short = "Looking at a tree, quietly"
+evidence = [
+  "They ask what life means and then they show you a tree. With *{film}* on here, I assume you're fine with the tree.",
+  "Somebody looks at the sea and thinks, in {count} different movies. I think along with them, usually about lunch.",
+  "You were picking out tomatoes when the question from *{film}* hit you, and you stood there holding a tomato, and you hadn't even gotten to the one from *{second_film}* yet.",
+]
+guesses = [
+  "You've stopped halfway through brushing your teeth because of a thought.",
+  "Small talk with you reaches infinity in about fifteen minutes.",
+]
+
+[paranoia]
+name = "Paranoia"
+phrase = "paranoia thrillers"
+short = "That van went by already"
+evidence = [
+  "You suspected everyone in *{film}*, including the doorman, if there was a doorman.",
+  "With {count} paranoia thrillers behind you, when the line clicks you say good night to whoever's listening.",
+  "Somebody closes the curtain, slowly. You closed yours after *{film}*, and by *{second_film}* it was already closed.",
+]
+guesses = [
+  "The same car drove past twice and you have the plate.",
+  "On a silent call, you wait for them to hang up first.",
+]
+
+[obsession]
+name = "Obsession"
+phrase = "obsession"
+short = "Just one more time"
+evidence = [
+  "That's {count} movies about people who don't know when to stop. {count}.",
+  "It's a hobby at first, and forty minutes later nobody in that house is eating dinner. You watched *{film}* while your own dinner got cold.",
+  "Somebody should've taken the one from *{film}* out for ice cream. With the one from *{second_film}* I don't know if it would've helped.",
+]
+guesses = [
+  "You play a new song until it's ruined. Takes about three days.",
+  "Your shelves are in an order. You'll explain it if asked. It takes a while.",
+]
+
+[movies_about_movies]
+name = "Movies about movies"
+phrase = "movies about movies"
+short = "Everyone yelling on set"
+evidence = [
+  "Everybody's yelling, the money's running out, it's raining on the set, and you came out of *{film}* wanting a job there.",
+  "{count} movies about making movies. What are you after, a badge?",
+  "They show you how the trick works and it still works. *{film}* got you, and you sat down for *{second_film}* anyway.",
+]
+guesses = [
+  "You do the little frame with your fingers. On vacation, in front of people.",
+  "You saw a boom mic at the top of the screen once and you've been looking ever since.",
+]
+
+[silent_cinema]
+name = "Silent cinema"
+phrase = "silent cinema"
+short = "An eyebrow doing the talking"
+evidence = [
+  "You only remembered *{film}* was silent when a motorcycle went by outside.",
+  "{count} silent movies and no one says a word. Bliss.",
+  "One eyebrow goes up in *{film}* and you know that person's whole life. *{second_film}* did it with a shoulder.",
+]
+guesses = [
+  "You can hold a conversation across a room with your forehead.",
+  "You put a soap opera on mute once and it got better.",
+]
